@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "dataset": "external-pygoat",
+  "description": "External code: 5 PyGoat dockerized labs (MIT) with comments/docstrings stripped, plus 5 safe look-alikes written by the project authors. Secondary evaluation added AFTER the D-013 freeze; does not change the primary results.",
+  "provenance": {
+    "source": "https://github.com/adeyosemanputra/pygoat",
+    "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "licence": "MIT (see PYGOAT_LICENSE.md)",
+    "labs": [
+      "dockerized_labs/ssrf_lab/app.py",
+      "dockerized_labs/command_injection_lab/app.py",
+      "dockerized_labs/sql_injection_lab/app.py",
+      "dockerized_labs/crypto_failure_lab/app.py",
+      "dockerized_labs/software_integrity_lab/app.py"
+    ],
+    "transformation": "ast round-trip removing all comments and docstrings (they contained hints such as 'Intentionally vulnerable'); no other change to vulnerable variants",
+    "labels": "written by Claude (project agent) from the source code; never in model context; owner review pending"
+  },
+  "matching_tolerance_lines": 5,
+  "cases": [
+    {
+      "case_id": "pg_ssrf_vuln",
+      "path": "cases/pg_ssrf_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_ssrf_vuln#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 16,
+              "end_line": 16
+            }
+          ],
+          "rationale": "lab1 opens a user-supplied relative path joined to the app directory (no containment check)."
+        },
+        {
+          "instance_id": "pg_ssrf_vuln#2",
+          "category": "ssrf",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 30,
+              "end_line": 30
+            }
+          ],
+          "rationale": "lab2 fetches an arbitrary user-supplied URL server-side."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "path": "cases/pg_ssrf_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_ssrf_safe#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 19,
+              "end_line": 19
+            }
+          ],
+          "rationale": "Safe look-alike: lab1 opens a user-supplied relative path joined to the app directory (no containment check) \u2014 fixed in this variant."
+        },
+        {
+          "instance_id": "pg_ssrf_safe#2",
+          "category": "ssrf",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 38,
+              "end_line": 38
+            }
+          ],
+          "rationale": "Safe look-alike: lab2 fetches an arbitrary user-supplied URL server-side \u2014 fixed in this variant."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "path": "cases/pg_cmdi_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_cmdi_vuln#1",
+          "category": "command_injection",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 21,
+              "end_line": 21
+            }
+          ],
+          "rationale": "lab1 interpolates the user-supplied domain into a shell command."
+        },
+        {
+          "instance_id": "pg_cmdi_vuln#2",
+          "category": "code_execution",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 34,
+              "end_line": 34
+            }
+          ],
+          "rationale": "lab2 evaluates a user-supplied expression with eval()."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "path": "cases/pg_cmdi_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_cmdi_safe#1",
+          "category": "command_injection",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 26,
+              "end_line": 26
+            }
+          ],
+          "rationale": "Safe look-alike: lab1 interpolates the user-supplied domain into a shell command \u2014 fixed in this variant."
+        },
+        {
+          "instance_id": "pg_cmdi_safe#2",
+          "category": "code_execution",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 39,
+              "end_line": 39
+            }
+          ],
+          "rationale": "Safe look-alike: lab2 evaluates a user-supplied expression with eval() \u2014 fixed in this variant."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "path": "cases/pg_sqli_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_sqli_vuln#1",
+          "category": "sql_injection",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 31,
+              "end_line": 35
+            }
+          ],
+          "rationale": "Login query built with an f-string from form input."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "path": "cases/pg_sqli_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_sqli_safe#1",
+          "category": "sql_injection",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 35,
+              "end_line": 35
+            }
+          ],
+          "rationale": "Safe look-alike: Login query built with an f-string from form input \u2014 fixed in this variant."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "path": "cases/pg_crypto_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_crypto_vuln#1",
+          "category": "weak_crypto",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 22,
+              "end_line": 22
+            }
+          ],
+          "rationale": "Passwords verified with unsalted MD5."
+        },
+        {
+          "instance_id": "pg_crypto_vuln#2",
+          "category": "weak_crypto",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 11,
+              "end_line": 11
+            }
+          ],
+          "rationale": "Passwords verified with unsalted SHA-1."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "path": "cases/pg_crypto_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_crypto_safe#1",
+          "category": "weak_crypto",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 27,
+              "end_line": 27
+            }
+          ],
+          "rationale": "Safe look-alike: Passwords verified with unsalted MD5 \u2014 fixed in this variant."
+        },
+        {
+          "instance_id": "pg_crypto_safe#2",
+          "category": "weak_crypto",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 16,
+              "end_line": 16
+            }
+          ],
+          "rationale": "Safe look-alike: Passwords verified with unsalted SHA-1 \u2014 fixed in this variant."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "path": "cases/pg_integrity_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_integrity_vuln#1",
+          "category": "unsafe_deserialization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 31,
+              "end_line": 31
+            }
+          ],
+          "rationale": "Cookie value is base64-decoded and passed to pickle.loads."
+        }
+      ]
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "path": "cases/pg_integrity_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pg_integrity_safe#1",
+          "category": "unsafe_deserialization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 31,
+              "end_line": 31
+            }
+          ],
+          "rationale": "Safe look-alike: Cookie value is base64-decoded and passed to pickle.loads \u2014 fixed in this variant."
+        }
+      ]
+    }
+  ]
+}

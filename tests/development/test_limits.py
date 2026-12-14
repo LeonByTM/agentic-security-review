@@ -166,7 +166,10 @@ def test_mid_session_env_change_has_no_effect(tmp_path, monkeypatch):
     adapter_mod = pytest.importorskip("devtools.adapter")
     from devtools.orchestrator import load_state, run_session
 
-    from .test_orchestrator import FakeStore, make_ticket
+    from .test_orchestrator import HOST_HAS_SANDBOX, NEEDS_MACOS_SANDBOX, FakeStore, make_ticket
+
+    if not HOST_HAS_SANDBOX:
+        pytest.skip(NEEDS_MACOS_SANDBOX)
 
     repo = tmp_path / "repo"
     (repo / "pkg").mkdir(parents=True)

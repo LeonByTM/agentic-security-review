@@ -139,6 +139,20 @@ def _existing_markers(owner: str, repo: str, number: int, bot: str) -> set[str]:
     return extract_markers(items, bot_login=bot)
 
 
+_SECRET_LIKE_RE = re.compile(r"(sk-[A-Za-z0-9_-]{6,}|gh[pousr]_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|"
+                             r"Bearer\s+\S+)")
+
+
+def _scrub(text: object, limit: int = 300) -> str:
+    """Run-failure text for the CI log: known secret values and key-like strings removed, length capped."""
+    out = str(text or "")
+    for name in ("OPENAI_API_KEY", "GITHUB_TOKEN"):
+        value = os.environ.get(name, "")
+        if len(value) >= 8:
+            out = out.replace(value, "[redacted]")
+    return _SECRET_LIKE_RE.sub("[redacted]", out)[:limit]
+
+
 def build_review(repo: str, number: int, *, expected_head: str | None, mode: str, fix: bool,
                  bot_login: str | None = None, settings: Settings | None = None) -> dict:
     """Analyse the PR head and return the (validated, unsent) review preview plus context."""
@@ -183,7 +197,8 @@ def build_review(repo: str, number: int, *, expected_head: str | None, mode: str
             preview["payload"]["body"] = (preview["payload"]["body"] + note)[:60000]
             preview["not_analysed"] = missing
         return {"preview": preview, "scope": scope, "owner": owner, "repo": name, "number": number,
-                "head_sha": ctx.head_sha, "mode": mode, "run_status": res.status}
+                "head_sha": ctx.head_sha, "mode": mode, "run_status": res.status,
+                "run_detail": _scrub(res.status_detail), "run_errors": [_scrub(e) for e in res.errors[:5]]}
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -245,7 +260,9 @@ def main(argv: list[str] | None = None) -> int:
                                     "blocking_reasons", "publishable")}
     if a.out:
         Path(a.out).write_text(json.dumps(prev, indent=2))
-    print(json.dumps({"mode": built["mode"], "run_status": built["run_status"], **summary}, indent=2))
+    print(json.dumps({"mode": built["mode"], "run_status": built["run_status"],
+                      "run_detail": built.get("run_detail", ""), "run_errors": built.get("run_errors", []),
+                      **summary}, indent=2))
     if not a.publish:
         print("preview only (pass --publish to post)")
         return 0

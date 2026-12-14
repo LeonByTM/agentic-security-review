@@ -172,3 +172,25 @@ def test_failed_run_reason_is_printed_without_secrets(monkeypatch, capsys):
     assert "every investigation failed with a model error" in out and "401 Unauthorized" in out
     assert "plain-secret-value-123" not in out and "abc.def.ghi" not in out and "sk-proj-AAAA" not in out
     assert out.count("[redacted]") >= 3 and "nothing publishable" in out
+
+
+def test_analysis_uses_the_pr_changed_line_scope(monkeypatch):
+    """The agent must see the PR scope, so a limited budget is spent on the change, not on unrelated files."""
+    import security_agent.pipeline as pipeline
+
+    from security_agent.github.scope import ChangedFileScope
+
+    Harness(monkeypatch, [])
+    seen = {}
+
+    def fake_run_mode(snap, mode, settings, *a, **k):
+        seen["snap"] = snap
+        return result([])
+
+    monkeypatch.setattr(pipeline, "run_mode", fake_run_mode)
+    assert publisher.main(["--repo", "owner/repo", "--pr", "7", "--expected-head", HEAD]) == 0
+    snap = seen["snap"]
+    assert snap.pr_scope_status == "ok" and snap.source_kind == "github_pr" and snap.head_sha == HEAD
+    assert "app/views.py" in snap.changed_files and snap.pr_number == 7
+    scope = ChangedFileScope.from_snapshot(snap)
+    assert scope is not None and "app/views.py" in scope.python_files

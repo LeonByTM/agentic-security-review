@@ -181,7 +181,13 @@ def build_review(repo: str, number: int, *, expected_head: str | None, mode: str
         missing = sorted(set(changed_py) - set(written))  # e.g. export-ignore, too large, unusable name
         from .pipeline import run_mode
         from .snapshot import snapshot_local
+        from .snapshot import pr_scope_metadata
         snap = snapshot_local(src, PROJECT_ROOT / ".devstate" / "snapshots", settings.limits)
+        # SEC-013 scope: the tarball is exactly ctx.head_sha (checked above), so the PR's changed lines can
+        # be used to investigate the change first and leave unrelated candidates out (no second API call).
+        for key, value in pr_scope_metadata(owner, name, number, ctx.head_sha, fetch=lambda *_: ctx).items():
+            setattr(snap, key, value)
+        snap.source_kind = "github_pr"
         snap.head_sha = ctx.head_sha
         res = run_mode(snap, mode, settings)
         if fix:

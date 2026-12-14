@@ -32,7 +32,7 @@
   "security_considerations": [
     "verify GitHub event/token behavior before enabling publishing"
   ],
-  "workflow_status": "review",
+  "workflow_status": "accepted",
   "verification": {
     "status": "passed",
     "evidence": [
@@ -51,7 +51,7 @@
   },
   "authorization": {
     "state": "authorized",
-    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
     "revision_hash": null,
     "expires_at": null
   },

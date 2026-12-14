@@ -1,0 +1,43 @@
+# Project-specific Semgrep candidate rules.
+# These are reported SEPARATELY from the stock baseline (ScannerRun.label == "custom")
+# and must be disclosed as custom rules in the evaluation (docs/EVALUATION.md).
+rules:
+  - id: open-with-request-derived-path
+    languages: [python]
+    severity: WARNING
+    message: >-
+      A filesystem operation receives a value derived from request data in the same function.
+      Check canonicalization and directory confinement (candidate, not a confirmed issue).
+    metadata:
+      cwe: ["CWE-22: Improper Limitation of a Pathname to a Restricted Directory"]
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $X = request.$ATTR.get(...)
+              ...
+              open(<... $X ...>, ...)
+          - pattern: |
+              $X = request.$ATTR[...]
+              ...
+              open(<... $X ...>, ...)
+          - pattern: |
+              $X = request.$ATTR.get(...)
+              ...
+              send_file(<... $X ...>, ...)
+
+  - id: random-used-for-token
+    languages: [python]
+    severity: WARNING
+    message: >-
+      The `random` module is used to build a value whose name suggests a security token.
+      `random` is not cryptographically secure; use `secrets`.
+    metadata:
+      cwe: ["CWE-330: Use of Insufficiently Random Values"]
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: $TOKEN = <... random.$F(...) ...>
+      - metavariable-regex:
+          metavariable: $TOKEN
+          regex: (?i).*(token|secret|password|nonce|otp|session|reset|api_?key).*

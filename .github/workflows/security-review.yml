@@ -1,0 +1,102 @@
+# security-review: UNTRUSTED analysis of pull-request code (SEC-015). NOT yet run on GitHub.
+#
+# Threat model
+# ------------
+# * Everything in a pull request is attacker-controlled: Python sources, tests, requirements.txt,
+#   scripts/, conftest.py, even this workflow file on the PR branch (for `pull_request` events
+#   GitHub runs the workflow definition from the PR merge ref). Installing dependencies or running
+#   pytest therefore EXECUTES PR code. The job is designed so that this is harmless:
+#     - trigger is `pull_request` (never `pull_request_target`): fork PRs get a read-only
+#       GITHUB_TOKEN and no repository secrets, by GitHub's design. This holds even if a fork edits
+#       this file, so the repository settings "Send write tokens / secrets to workflows from fork
+#       pull requests" (private repos) must stay DISABLED. Same-repo PR authors already have write
+#       access; the limits below protect against PR code, not against them;
+#     - `permissions` are reduced to `contents: read` for same-repository PRs as well;
+#     - no `secrets.*` are referenced anywhere in this file, and the model gate is pinned to the
+#       offline mock (LLM_PROVIDER=mock, ALLOW_PAID_API=false): no model keys, no paid calls;
+#     - `actions/checkout` uses `persist-credentials: false`, so the token is not left in .git/config
+#       for PR code to read;
+#     - untrusted event text (PR title, body, branch names) is never interpolated into `run:` scripts
+#       (script injection); only the numeric PR number and hex SHAs are passed, via `env:`.
+# * Output of this job (the uploaded artifact) is therefore also UNTRUSTED data.
+#
+# Publishing review comments (SEC-014) is NOT done here and is NOT implemented yet. If the owner
+# authorizes it, it must be a SEPARATE workflow triggered by `workflow_run` (runs the trusted
+# default-branch workflow definition) with only `pull-requests: write` (+ `actions: read` to download
+# the artifact). That workflow must never check out or execute PR code; it must treat the artifact as
+# untrusted data (download to $RUNNER_TEMP, size-limit), REBUILD the review payload from the
+# validated results with the default-branch code (never post the artifact's payload as-is), check it
+# with security_agent.github.review.validate_review_payload, take the PR number from the artifact
+# only after verifying that `GET pulls/<n>` reports head.sha == github.event.workflow_run.head_sha,
+# and skip findings whose marker already exists in a comment written BY THE BOT (extract_markers
+# with bot_login), never in comments by other users.
+# Model-backed modes (B/C) need secrets and must likewise never run in a job that executes PR code.
+#
+# Action pinning: every action is pinned to a full-length commit SHA (tag in the trailing comment).
+# Keep "Require approval for fork pull request workflows" enabled in the repository settings.
+name: security-review (analysis, read-only)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ["**/*.py", "requirements.txt", ".github/workflows/security-review.yml"]
+
+# Default for every job: no token permissions at all; jobs opt in to the minimum they need.
+permissions: {}
+
+concurrency:
+  group: security-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      LLM_PROVIDER: mock
+      ALLOW_PAID_API: "false"
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4, pinned 2026-12-14 (git ls-remote)
+        with:
+          # Analyze the PR head commit (the commit inline comments refer to), not the merge commit.
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5, pinned 2026-12-14 (git ls-remote)
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies (PR-controlled; runs without secrets)
+        run: pip install -r requirements.txt
+      - name: Fetch pinned Semgrep rules
+        run: python scripts/fetch_semgrep_rules.py
+      - name: Unit tests
+        run: python -m pytest
+      - name: Scanner review of the demo fixture (mode A)
+        # Replace the path with the directories you want reviewed on PRs.
+        run: python -m security_agent examples/demo_invoice_app --mode scanner --out review-output
+      - name: Dependency audit (pip-audit, pinned requirements only, nothing installed)
+        # Report only: a known-vulnerable dependency is shown in the artifact, it does not fail the job.
+        run: python -m security_agent.deps . --out review-output/dependencies.json || true
+      - name: Record PR metadata for a later (trusted) consumer
+        # Values come from the event via env (numeric / hex), never interpolated into the script.
+        run: |
+          python - <<'EOF'
+          import json, os, re
+          meta = {"pr_number": int(os.environ["PR_NUMBER"]),
+                  "head_sha": os.environ["PR_HEAD_SHA"], "base_sha": os.environ["PR_BASE_SHA"]}
+          assert all(re.fullmatch(r"[0-9a-f]{40}", meta[k]) for k in ("head_sha", "base_sha"))
+          os.makedirs("review-output", exist_ok=True)
+          with open("review-output/pr-meta.json", "w") as fh:
+              json.dump(meta, fh, indent=2)
+          EOF
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4, pinned 2026-12-14 (git ls-remote)
+        with:
+          name: security-review
+          path: review-output/
+          retention-days: 14
+          if-no-files-found: error

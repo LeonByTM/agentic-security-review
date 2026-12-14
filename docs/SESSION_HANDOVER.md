@@ -78,3 +78,18 @@ Owner deadline: Tuesday 15 Dec evening (course deadline 18 Dec). Progress is mir
 - DOC-001 reverted to `review` by Claude (it depends on SEC-015, still `testing`; Claude wrongly included it in the command). Authorization unchanged; owner re-accepts after SEC-015.
 - `devtools validate`: 0 errors, 1 expected warning (DOC-001 waiting on SEC-015). Offline suite: 487 passed.
 - Next (owner): Git name/email → `scripts/build_git_history.sh` → `check_before_push.sh` → push → test PR (SEC-015, incl. step 4b secrets/variables) → re-accept DOC-001 → DOC-002 report, DOC-003 demo.
+
+## 2026-12-15 night — first push
+- `git init -b main`; repo-local author "Leon Bytyqi" (owner's choice); `scripts/build_git_history.sh` → 15 commits incl. cited result runs.
+- `check_before_push.sh` stopped on PyGoat's fake AWS key `AKIA1234567890ABCDEF` (evaluation/external_pygoat_logic, deliberate fixture); exact string allowlisted, nothing else.
+- In-repo: 487 passed, `devtools validate` 0 errors. Pushed `main` to github.com/LeonByTM/agentic-security-review (PRIVATE) at the owner's request (needed `http.postBuffer` on retry).
+- Owner set: workflow token read-only, secret OPENAI_API_KEY, variables MODEL_NAME, SECURITY_REVIEW_PUBLISH=true.
+- Next: owner adds `main` ruleset (require PR); then SEC-015 test PR (`scripts/make_test_pr_branch.sh`).
+
+## 2026-12-15 night — SEC-015 done on GitHub
+- Repo public (owner's choice); ruleset `protect-main` active (PR required, no bypass).
+- Test PRs: #1 closed (contained the CI fix too); #4 clean, open, NOT to be merged — close after acceptance.
+- Fixes found by the real run, merged by the owner: #2 Linux skip of macOS-sandbox tests, #3 publisher prints failure
+  reason (redacted), #5 publisher passes PR scope to the pipeline.
+- Bot result on #4: COMMENT review with 2 inline comments on export.py:5 (near-duplicates; TECHNICAL_DEBT).
+- SEC-015 verification passed → status review. Owner: accept SEC-015 and DOC-001.

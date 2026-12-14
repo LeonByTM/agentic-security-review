@@ -54,3 +54,12 @@ Should-fix items from that review were fixed with tests; these minor items are d
   post fake bot markers from their own branch workflow to suppress a finding (bot identity is shared). Scanner-only
   runs post nothing (only agent-confirmed findings are eligible). No suggested changes in CI (no Linux sandbox);
   `python -m security_agent.publisher --fix` on macOS produces verified suggestions.
+
+## Found on the first real PR run (SEC-015, 2026-12-15)
+
+- Near-duplicate findings: two candidates for the same bug (Bandit B404 `import subprocess` and B602 `shell=True`
+  in `examples/demo_invoice_app/app/export.py`) can each be confirmed as the same command injection, giving two
+  almost identical inline comments. Fix idea: merge confirmed findings with the same category, path and
+  overlapping lines before building the review.
+- The publish job reviews on the default branch's code (by design, `workflow_run`); changes to the publisher only
+  take effect after they are merged to `main`.

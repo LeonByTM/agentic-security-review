@@ -117,7 +117,16 @@ def dead_pid():
     return proc.pid
 
 
+# Whether THIS host can run the macOS sandbox, read once at import (before any test monkeypatches
+# `sandbox.available`). Real sessions refuse to run without it unless `unsandboxed=True` is passed, by design;
+# on such hosts (e.g. the Linux CI runner) those end-to-end tests cannot run and are skipped, not weakened.
+HOST_HAS_SANDBOX = orc.sandbox.available()
+NEEDS_MACOS_SANDBOX = "needs the macOS sandbox (sandbox-exec); real runs refuse without it by design"
+
+
 def run(env, adapter, store, **kw):
+    if not HOST_HAS_SANDBOX and not kw.get("unsandboxed"):
+        pytest.skip(NEEDS_MACOS_SANDBOX)
     kw.setdefault("limits", SessionLimits())
     return run_session(adapter=adapter, store=store, repo_root=env.repo, tickets_dir=env.tickets_dir,
                        state_dir=env.state_dir, verification_timeout_s=120, **kw)

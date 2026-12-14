@@ -104,6 +104,10 @@ def test_pause_stop_resume_monitor_report(tmpenv, capsys):
 
 
 def test_run_mock_adapter_uses_isolated_state(tmpenv, capsys, monkeypatch):
+    from .test_orchestrator import HOST_HAS_SANDBOX, NEEDS_MACOS_SANDBOX
+
+    if not HOST_HAS_SANDBOX:
+        pytest.skip(NEEDS_MACOS_SANDBOX)
     t = json.loads((cli.TICKETS_DIR / "DEV-006.json").read_text())
     t["id"], t["dependencies"], t["workflow_status"], t["required_tests"] = "TST-001", [], "backlog", []
     monkeypatch.setattr(cli, "load_tickets", lambda: [t])

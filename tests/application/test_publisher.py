@@ -154,3 +154,21 @@ def test_publish_requires_expected_head_and_forks_never_get_the_model(monkeypatc
     s = dataclasses.replace(Settings.from_env(), provider="openai_compatible")
     with pytest.raises(publisher.PublishError, match="fork"):
         publisher.build_review("owner/repo", 7, expected_head=HEAD, mode="combined", fix=False, settings=s)
+
+
+def test_failed_run_reason_is_printed_without_secrets(monkeypatch, capsys):
+    """A failed analysis must say why in the CI log, without leaking the model key or a token."""
+    import security_agent.pipeline as pipeline
+
+    Harness(monkeypatch, [])
+    monkeypatch.setenv("OPENAI_API_KEY", "plain-secret-value-123")
+    failed = result([], status="failed")
+    failed.status_detail = "every investigation failed with a model error"
+    failed.errors = ["401 Unauthorized: Incorrect API key provided: plain-secret-value-123",
+                     "auth header Bearer abc.def.ghi rejected", "key sk-proj-AAAAAAAAAAAAAAAA invalid"]
+    monkeypatch.setattr(pipeline, "run_mode", lambda snap, mode, settings, *a, **k: failed)
+    assert publisher.main(["--repo", "owner/repo", "--pr", "7", "--expected-head", HEAD, "--publish"]) == 0
+    out = capsys.readouterr().out
+    assert "every investigation failed with a model error" in out and "401 Unauthorized" in out
+    assert "plain-secret-value-123" not in out and "abc.def.ghi" not in out and "sk-proj-AAAA" not in out
+    assert out.count("[redacted]") >= 3 and "nothing publishable" in out

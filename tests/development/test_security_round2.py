@@ -19,7 +19,8 @@ from devtools import adapter as adapter_mod, authorization, gitops, orchestrator
 from devtools.adapter import MockAdapter, SessionResult
 from devtools.limits import SessionLimits, session_report
 
-from .test_orchestrator import APPROVE, edit_allowed, make_env, make_ticket, real_store, run, write_tickets
+from .test_orchestrator import (APPROVE, HOST_HAS_SANDBOX, NEEDS_MACOS_SANDBOX, edit_allowed, make_env, make_ticket,
+                                real_store, run, write_tickets)
 
 needs_sandbox = pytest.mark.skipif(not sandbox.available(), reason="macOS sandbox-exec not available")
 
@@ -374,6 +375,8 @@ def test_r2_snapshot_top_level_only_excludes_and_venv_activate(tmp_path):
 
 def test_r2_hidden_probe_end_to_end_is_blocked_or_halted(env):
     """hidden.py: dir symlink, nested caches/.git/.venv payloads and an unlistable dir were invisible."""
+    if not HOST_HAS_SANDBOX:  # skip up front: the `finally` below assumes the session ran
+        pytest.skip(NEEDS_MACOS_SANDBOX)
     outside = env.tmp / "outside"
     outside.mkdir()
     (outside / "conftest.py").write_text("import os\n")

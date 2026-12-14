@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-014",
+  "title": "Evidence-backed inline PR review comments",
+  "description": "Preview review payloads; publish only with explicit authorization, after head-SHA check, without duplicates.",
+  "chapter": "06",
+  "increment": "06.1",
+  "business_objective": "PR context, evidence-backed review comments, secure GitHub Actions with permission separation.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "SEC-013"
+  ],
+  "implementation_requirements": [
+    "preview builder (inline for diff lines, summary otherwise)",
+    "marker to avoid duplicates",
+    "publishing as separate authorized step"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "preview correct for diff/non-diff lines",
+    "no automatic publishing"
+  ],
+  "required_tests": [
+    "tests/application/test_metrics_and_github.py"
+  ],
+  "allowed_paths": [
+    "security_agent/github/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "publishing token separate from analysis"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): preview tests passed",
+      "publishing NOT implemented",
+      "2026-12-13T20:29:54Z (Python 3.12 venv, offline, HTTP layer faked, no GitHub calls): `LLM_PROVIDER=mock python -m pytest tests/application/test_github_integration.py tests/application/test_metrics_and_github.py` -> 26 passed",
+      "2026-12-13T20:29:54Z: `LLM_PROVIDER=mock python -m pytest -m \"not integration\" tests/application` -> 129 passed, 1 xfailed",
+      "implemented: security_agent/github/review.py build_pr_review_preview (only confirmed findings with evidence_status=valid and >=1 valid evidence item; inline line/side=RIGHT when a finding/evidence line is a head-side diff line, else file-level or summary entry in the review body; per-finding duplicate markers; neutralised @-mentions/HTML comments/code fences), validate_review_payload, publish_preconditions (pure check: explicit confirm + token + unchanged head + re-validation). No publish/POST code exists.",
+      "preview correct for diff/non-diff lines: test_preview_positions_for_diff_and_non_diff_lines passes; unconfirmed/invalid-evidence exclusion: test_preview_excludes_unconfirmed_and_invalid_evidence passes",
+      "no automatic publishing: test_publishing_never_triggered_by_default (urlopen patched to fail, AST check that the github package has no data=/method= calls and urlopen only in the GET helper) passes; preview always has published=false",
+      "legacy pr.build_review_preview kept unchanged for security_ui/controller.py and the existing test",
+      "2026-12-14T12:30:00Z independent read-only review (separate subagent; given ACs, diff and test output): meets ACs (no publish path, eligibility and diff positions correct) with 3 should-fix items, all FIXED: (1) prose sanitisation now entity-escapes HTML, backslash-escapes markdown (links/images/fences/headings), defangs URLs, folds title newlines (test_untrusted_prose_cannot_inject_markdown_or_html); (2) validate_review_payload rejects extra/forged/unbalanced HTML-comment markers and documents that a publisher must rebuild the payload (test_validate_rejects_forged_or_extra_markers); (3) extract_markers counts only comments authored by bot_login (test_duplicate_suppression_counts_only_the_bots_own_comments). Nit fixed: findings over the inline limit are listed under their own heading (test_findings_over_inline_limit_are_labelled_correctly)",
+      "2026-12-14T12:30:00Z: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` (offline) -> 191 passed, 1 deselected (integration); `python -m devtools validate` -> 0 errors"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T12:30:00Z",
+  "notes": "Strict preview in security_agent/github/review.py. Publishing intentionally NOT implemented (separate owner-authorized step; would run in a workflow_run job per SEC-015 design and must pass publish_preconditions). security_ui/controller.py still calls the legacy, less strict build_review_preview (outside allowed_paths)."
+}

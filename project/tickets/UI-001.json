@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "UI-001",
+  "title": "Streamlit repository selector, snapshot intake and three-mode run controls",
+  "description": "Select demo/local/GitHub/PR source, pin snapshot, run A/B/C via the shared backend.",
+  "chapter": "10",
+  "increment": "10.1",
+  "business_objective": "User-facing Streamlit interface to pull authorized code, run A/B/C on one snapshot and compare real results.",
+  "priority": "medium",
+  "estimated_complexity": "medium",
+  "scope": "presentation_extension",
+  "dependencies": [
+    "SEC-004",
+    "SEC-012",
+    "SEC-013"
+  ],
+  "implementation_requirements": [
+    "controller calls security_agent.pipeline (no duplicate logic)",
+    "bind localhost",
+    "approved GitHub repos only"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "actual backend invoked on one pinned snapshot",
+    "mock and failure states tested"
+  ],
+  "required_tests": [
+    "tests/ui/test_controller.py",
+    "tests/ui/test_app_smoke.py"
+  ],
+  "allowed_paths": [
+    "security_ui/",
+    "tests/ui/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no secrets client-side; no unsafe HTML"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): UI controller + headless app tests passed",
+      "manual: headless AppTest run of 'Run comparison' on demo with real scanners completed without exceptions"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-13T10:15:00Z",
+  "notes": "Built before SEC-012/SEC-013 were complete, at the owner's explicit request (dashboard after a working backend). Dependencies not formally satisfied."
+}

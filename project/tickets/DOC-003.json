@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "DOC-003",
+  "title": "Presentation and working demonstration",
+  "description": "15-minute presentation + live/prerecorded demo with the Security Analysis Dashboard.",
+  "chapter": "09",
+  "increment": "09.1",
+  "business_objective": "Technical documentation, 10-page report, presentation and working demonstration.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "DOC-001",
+    "DOC-002"
+  ],
+  "implementation_requirements": [
+    "demo script",
+    "backup recording clearly labeled"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "demo runs from documented commands"
+  ],
+  "required_tests": [
+    "manual rehearsal"
+  ],
+  "allowed_paths": [
+    "docs/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no secrets on screen"
+  ],
+  "workflow_status": "backlog",
+  "verification": {
+    "status": "not_run",
+    "evidence": []
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 0,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-13T10:15:00Z",
+  "notes": ""
+}

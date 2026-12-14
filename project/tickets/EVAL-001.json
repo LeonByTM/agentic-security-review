@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "id": "EVAL-001",
+  "title": "Safe and vulnerable benchmark dataset",
+  "description": "Held-out benchmark separate from development fixtures.",
+  "chapter": "07",
+  "increment": "07.1",
+  "business_objective": "Benchmark dataset, ground truth and protocol, three-mode runner, metrics and reproducibility.",
+  "priority": "high",
+  "estimated_complexity": "high",
+  "scope": "required",
+  "dependencies": [
+    "SEC-009",
+    "SEC-010"
+  ],
+  "implementation_requirements": [
+    "target 10 vulnerable + 10 safe per primary category",
+    "provenance and licensing per case",
+    "PyGoat examples if suitable"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "benchmark frozen before final runs",
+    "no tuning on held-out cases"
+  ],
+  "required_tests": [
+    "schema validation of ground truth"
+  ],
+  "allowed_paths": [
+    "evaluation/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "synthetic/authorized code only"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "10 development cases + demo labels created",
+      "held-out benchmark is EMPTY",
+      "2026-12-13: held-out benchmark written by two separate AI agents (Claude) in parallel: cases/a01-a20 (missing_object_authorization) and cases/p01-p20 (path_traversal); labels in parts/idor.json and parts/path_traversal.json, merged into evaluation/benchmark/ground_truth.json",
+      "lead mechanical check (python3.12 script): 40 cases, 44 instances (IDOR 23 = 10 vulnerable/13 safe, 12 cross-file cases; PT 21 = 10 vulnerable/11 safe, 10 cross-file cases); 121 .py files, 0 syntax errors; 0 out-of-range locations; 0 hint-word hits; no label files inside case dirs; 0 duplicate case ids",
+      "NOT done: owner label review (ground_truth.json label_review.status = pending_owner_review); benchmark not yet frozen; no runs on it yet",
+      "validity note: the lead (who tunes prompts on evaluation/development) received the agents' per-case pattern summaries; no prompt change may target those patterns",
+      "2026-12-14T16:30:00Z: owner accepted all 40 benchmark labels as written, without case-by-case review (chat 'yes to both'); recorded in ground_truth.json label_review (status accepted_by_owner) and docs/DECISIONS.md D-013",
+      "2026-12-14T16:30:00Z: benchmark frozen before the primary run: ground_truth.json SHA-256 d48639e9d3caf0fd3d8a4dc8b74ead92629e6e06f757848ed2404d2d07929f3f recorded in docs/EVALUATION.md section 11; primary run started after the freeze",
+      "no tuning on held-out cases: no prompt/code/label change was made because of the pilot benchmark results (EVALUATION.md section 12 amendment); prompt 2026-12-13.4 was fixed on development data before any benchmark run",
+      "schema validation of ground truth: `python -m security_agent.evaluation` loads and validates it (40 cases, 44 instances) in both benchmark runs without error"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:30:00Z",
+  "notes": " Owner review items: a08 has two labelled methods 2 lines apart (tolerance 5 may mismatch nearby findings); p09 label depends on Python 3.12 tarfile default; p02 reaches sibling dirs only; p17 assumes client-controlled header; a09/a17/a18/a20 labels depend on framework semantics (see agent notes in docs/SESSION_HANDOVER.md)."
+}

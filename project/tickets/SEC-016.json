@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-016",
+  "title": "Structured patch generation",
+  "description": "Optional narrowly scoped patch for a confirmed finding.",
+  "chapter": "08",
+  "increment": "08.1",
+  "business_objective": "Optional structured patches verified in isolated workspaces.",
+  "priority": "low",
+  "estimated_complexity": "high",
+  "scope": "optional",
+  "dependencies": [
+    "SEC-012",
+    "EVAL-004"
+  ],
+  "implementation_requirements": [
+    "patch applies to pinned snapshot",
+    "changed paths inspected"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "never automatic production change"
+  ],
+  "required_tests": [
+    "planned"
+  ],
+  "allowed_paths": [
+    "security_agent/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "isolated copy only"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "2026-12-14T18:45:00Z: implemented security_agent/remediation.py: propose_patch(finding, snapshot_root, backend) for CONFIRMED findings with validated evidence only; diff may modify only the finding's file + validated evidence files; create/delete/rename, unsafe paths, binary, >8000 chars or >80 changed lines rejected; applied only to an isolated temporary copy (apply_to_isolated_copy) — the snapshot and the user's repository are never written (applied_to_snapshot always False); changed paths recorded; with_patch() puts an accepted proposal into Finding.patch",
+      "2026-12-14T18:45:00Z: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider tests/application/test_remediation.py` -> 14 passed (valid patch + snapshot unchanged, out-of-scope file rejected, malformed diffs, context mismatch, ineligible findings make no model call, model error/garbage/fenced replies, miscounted hunk headers recounted but context must match exactly)",
+      "2026-12-14T18:45:00Z: real model check (gpt-4.1-mini, development cases from run dev-gpt41mini-r4, NOT the benchmark): first attempt rejected all proposals because the model miscounts hunk headers; parser changed to recount headers and place hunks by exact context (as `patch` does). Re-run: pt_vuln_01, idor_vuln_01, idor_vuln_02_crossfile -> 3/3 proposed and applied to an isolated copy (440/232, 551/190, 792/316 prompt/completion tokens). Manual look: the cross-file proposal calls `authenticated.current_user()`, which may not exist — proposals are unverified suggestions (SEC-017 scope)",
+      "2026-12-14T18:45:00Z: full offline suite `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` -> 385 passed, 2 deselected; no CLI/dashboard integration yet (API only)",
+      "2026-12-14T19:30:00Z independent read-only review: meets ACs with should-fix items, both FIXED: (1) the stored diff was the raw model text while a recounted/relocated interpretation was checked (git apply/patch could half-apply it) -> the proposal now stores a canonical diff rebuilt with difflib from the checked result; repeated file headers, out-of-order/overlapping hunks, hunks without a context line and hunks >20 lines from their header are rejected; (2) the prompt builder followed symlinks -> files are opened via safety.resolve_under (lstat on every component) and size-checked by stat before any model call. Nits -> docs/TECHNICAL_DEBT.md",
+      "2026-12-14T19:30:00Z: tests/application/test_remediation.py -> 20 passed (new: stored diff applies with the real `patch` tool to exactly the checked result; repeated header / overlap / no-context / far placement rejected; symlinked file never read into the prompt)",
+      "2026-12-14T19:30:00Z: real model re-check (gpt-4.1-mini, development cases): pt_vuln_01, idor_vuln_01, idor_vuln_02_crossfile -> 3/3 proposed; each stored diff passes `patch -p1 --dry-run` on a copy of the snapshot",
+      "2026-12-14T19:30:00Z: full offline suite -> 391 passed, 2 deselected",
+      "2026-12-14T15:40:00Z: change after review, driven by the remediation demo set (evaluation/remediation_demo, authored cases, NOT the benchmark): _apply_hunks accepts a hunk without context lines only when its removed lines occur exactly once in the file (pure insertions without context still rejected); an unprefixed line inside a hunk is treated as context and must still match exactly; REMEDIATION_SYSTEM adds 'use only the standard library and packages the file already imports'. Tests: test_hunk_without_context_is_accepted_only_when_removed_lines_are_unique, test_context_line_missing_its_leading_space_must_still_match; full suite 464 passed. Demo effect: patches proposed 6/14 -> 10/14",
+      "2026-12-14T15:50:00Z: verification set back to incomplete: code changed after the passed review (SEC-016 parser now accepts unique context-free hunks and unprefixed context lines; remediation prompt; SEC-017 'patch breaks import' verdict). A focused independent re-review is running; will be set to passed only after it",
+      "2026-12-14T16:10:00Z: focused independent re-review of the post-review changes: PASS, no blockers (context-free hunks need a unique contiguous removed block, still bounded by MAX_HUNK_OFFSET and the order check; pure insertions still rejected; unprefixed lines must match the snapshot; no header smuggling; canonical_diff still stored). Should-fix applied: the 'patched code does not import' verdict now requires a ModuleNotFoundError on the patched copy that the original did not have (a test importing a name the patch renamed stays not_verified and retryable; test_test_importing_a_name_the_patch_renamed_stays_retryable); timeout on the patched copy has its own wording; a context-free hunk whose lines are absent reports 'does not match'. Full offline suite 465 passed, 2 deselected. Verification set back to passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 0,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:10:00Z",
+  "notes": ""
+}

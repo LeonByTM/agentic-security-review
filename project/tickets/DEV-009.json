@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "id": "DEV-009",
+  "title": "Runtime limits, reports and optional notification interface",
+  "description": "Session limits, generated session reports, optional notifications disabled by default.",
+  "chapter": "02",
+  "increment": "02.1",
+  "business_objective": "Deterministic orchestrator that runs owner-authorized tickets through implementation, testing, independent review and local checkpoints.",
+  "priority": "medium",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "DEV-006",
+    "DEV-007",
+    "DEV-008"
+  ],
+  "implementation_requirements": [
+    "12 iterations / 8 h / 3 attempts defaults; paid budget USD 0 for the course",
+    "session report from actual records",
+    "notifications off until authorized"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "reports derived programmatically",
+    "limits enforced"
+  ],
+  "required_tests": [
+    "tests/development/test_limits.py"
+  ],
+  "allowed_paths": [
+    "devtools/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "never send source or secrets in notifications"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "2026-12-14T22:00:00Z: implemented in devtools/ (authorization, adapter, orchestrator, review, gitops, limits, sandbox, startup_check, __main__); see docs/AUTONOMOUS_DEVELOPMENT.md",
+      "2026-12-14T22:00:00Z: four independent read-only review rounds (separate subagents given ACs, code and actual test output, no implementer conclusions). Round 1: 3 blockers (forged diff via in-repo state, ticket tampering, store re-signing from verification); round 2: 3 (parent-folder rename, blind snapshot/late processes, git config programs); round 3: 2 (temp git index race, planted pyc/stdlib shadow run by the orchestrator); round 4: 1 (planted third-party package imported by `devtools validate`). All fixed; each attack is a regression test (tests/development/test_security_regressions.py, test_security_round2.py, _round3.py, _round4.py) shown to fail on the pre-fix behaviour. Round 4 verdict: DEV-003/005/007/008/009 meet ACs; DEV-006 blocker fixed afterwards",
+      "2026-12-14T22:00:00Z: lead re-ran the round-4 end-to-end probe after the fix: session halted with stop_kind security_violation + SECURITY_HOLD, `python -m devtools validate` refused to run, payload not executed",
+      "2026-12-14T22:00:00Z: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` -> 461 passed, 2 deselected; tests/development 223 passed; `python -B -m devtools validate` -> 0 errors; project tests under the default verification sandbox: 225 passed, 10 skipped (nested sandbox), 3 need loopback",
+      "NOT done: no real Claude Code session has been run through the orchestrator (adapter verified only against `claude --version`/`--help`, 2.1.345/2.1.346); macOS-only sandbox (sandbox-exec, deprecated, allow-default reads); documented limits in docs/AUTONOMOUS_DEVELOPMENT.md",
+      "2026-12-14T22:00:00Z: AC summary: limits fixed at start with ceilings and resume clamping, report from recorded state, notifications off by default with id/count-only payload"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 0,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T22:00:00Z",
+  "notes": " | 2026-12-14: required_tests updated from planned ['tests/development/test_limits.py (planned)'] to the implemented test files."
+}

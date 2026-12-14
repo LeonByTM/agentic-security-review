@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "EVAL-004",
+  "title": "Metrics, results and reproducibility",
+  "description": "Precision/recall/F1, abstentions, evidence accuracy, timing, tokens; reproduction commands.",
+  "chapter": "07",
+  "increment": "07.1",
+  "business_objective": "Benchmark dataset, ground truth and protocol, three-mode runner, metrics and reproducibility.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "EVAL-003"
+  ],
+  "implementation_requirements": [
+    "zero denominators explicit",
+    "per-category and aggregate",
+    "explanation usefulness rubric (planned)"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "final results only from measured runs with a permitted model"
+  ],
+  "required_tests": [
+    "tests/application/test_metrics_and_github.py"
+  ],
+  "allowed_paths": [
+    "security_agent/evaluation.py",
+    "evaluation/results/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no fabricated charts"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "metric code tested",
+      "no final results exist: no permitted real model run yet; benchmark empty",
+      "2026-12-14 held-out benchmark run (40 cases/44 instances, gpt-4.1-mini, prompt 2026-12-13.4, 3 repeats): `python -m security_agent.evaluation evaluation/benchmark/ground_truth.json --modes scanner,llm,combined --repeats 3 --provider openai_compatible --out evaluation/results/benchmark-gpt41mini-p4` (53 min, 0 failed/partial runs). Output evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/",
+      "repeat-0 ALL: A TP 0 / FP 1 / TN 23 / FN 20; B TP 10 / FP 3 / TN 21 / FN 10 (P 0.77 R 0.50 F1 0.61; F1 over 3 repeats 0.67 +/- 0.06; 181k tokens); C TP 8 / FP 0 / TN 24 / FN 12 (P 1.00 R 0.40 F1 0.57; F1 over 3 repeats 0.53 +/- 0.06; 1.80M tokens)",
+      "all repeats: TP B 35/60 (53 counting uncertain), C 22/60 (27 counting uncertain); C stop reasons concluded 60, concluded_at_budget 90",
+      "caveats: labels not yet owner-reviewed (label_review pending); protocol not yet frozen (D1-D6 open); mode A includes the project custom Semgrep rule (D1 open)",
+      "2026-12-14T16:30:00Z: final results only from measured runs with a permitted model (gpt-4.1-mini, D-011): evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z (stock rules per D1, 3 repeats, 0 failed). Repeat 0: A TP0 FP1 TN23 FN20; B TP12 FP4 TN20 FN8 (P 0.75, R 0.60, F1 0.67; mean 0.69±0.02); C TP6 FP0 TN24 FN14 (P 1.00, R 0.30, F1 0.46; mean 0.46±0.06)",
+      "D5: scripts/stats.py (Wilson 95% CIs + exact McNemar; tests/application/test_stats_script.py) -> evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/stats.md: A vs B p=0.049, A vs C p=0.016, B vs C p=0.774",
+      "failure analysis: evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/failure_analysis.md; D6 blinded rating sample (seed 20261214, 10 B + 8 C — C had only 8 confirmed findings in repeat 0) in evaluation/results/benchmark-primary-stock/rating/; ratings pending (owner)",
+      "results written to docs/REPORT.md 'Primary benchmark results'; pilot run kept and labelled as pilot; secondary A+custom scanner-only run started (D1)"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:30:00Z",
+  "notes": ""
+}

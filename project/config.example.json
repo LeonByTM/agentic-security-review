@@ -1,0 +1,10 @@
+{
+  "_comment": "Example orchestrator limits (DEV-006/DEV-009, planned). Copy outside the repo for real use. Paid API budget for the course is USD 0.",
+  "max_iterations_per_session": 12,
+  "max_hours_per_session": 8,
+  "max_attempts_per_ticket": 3,
+  "paid_api_budget_usd": 0,
+  "approval_store_path": "~/.agentic-security-approvals/approvals.json",
+  "development_branch": "dev/agent",
+  "notifications_enabled": false
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "id": "EVAL-003",
+  "title": "Automated three-mode experiment runner",
+  "description": "Run A/B/C on identical case snapshots; save raw/normalized results and metadata.",
+  "chapter": "07",
+  "increment": "07.1",
+  "business_objective": "Benchmark dataset, ground truth and protocol, three-mode runner, metrics and reproducibility.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "EVAL-001",
+    "EVAL-002",
+    "SEC-012",
+    "SEC-004"
+  ],
+  "implementation_requirements": [
+    "per-case snapshot excludes labels",
+    "repeats for LLM modes",
+    "failed runs excluded from denominators and reported"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "identical snapshots across modes",
+    "mock providers in ordinary tests"
+  ],
+  "required_tests": [
+    "tests/application/test_evaluation_runner.py"
+  ],
+  "allowed_paths": [
+    "security_agent/evaluation.py",
+    "evaluation/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no paid calls without approval"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): runner test passed",
+      "manual: development set run with real scanners + mock LLM (results illustrative for B/C)",
+      "2026-12-14T16:30:00Z: primary benchmark run used one snapshot per case shared by all modes (records.json snapshot_id identical across scanner/llm/combined per case); 280 runs, 0 failed/blocked/partial"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:30:00Z",
+  "notes": ""
+}

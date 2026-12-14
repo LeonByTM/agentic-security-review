@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-013",
+  "title": "PR context and changed-file analysis",
+  "description": "Pin PR head commit, changed files and surrounding context.",
+  "chapter": "06",
+  "increment": "06.1",
+  "business_objective": "PR context, evidence-backed review comments, secure GitHub Actions with permission separation.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "SEC-008",
+    "SEC-012"
+  ],
+  "implementation_requirements": [
+    "fetch pull/<n>/head with hooks disabled",
+    "changed files via REST (read-only)",
+    "scope analysis to changed files + context"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "head SHA recorded",
+    "changed-file scope used by investigation"
+  ],
+  "required_tests": [
+    "tests/application/test_snapshot.py (validation only)"
+  ],
+  "allowed_paths": [
+    "security_agent/github/",
+    "security_agent/snapshot.py"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no untrusted code execution; read-only token"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "PR fetch + changed-file listing implemented but NOT exercised against GitHub in this build (network-restricted)",
+      "changed-file scoping of investigation not implemented",
+      "2026-12-13T20:29:54Z (Python 3.12 venv, offline, HTTP layer faked, no GitHub calls): `LLM_PROVIDER=mock python -m pytest tests/application/test_github_integration.py tests/application/test_metrics_and_github.py` -> 26 passed",
+      "2026-12-13T20:29:54Z: `LLM_PROVIDER=mock python -m pytest -m \"not integration\" tests/application` -> 129 passed, 1 xfailed",
+      "implemented: security_agent/github/pr.py (parse_hunks, parse_pr_files, fetch_pr_context -> PRContext with head/base SHA, changed files, hunks; GET-only, injectable getter); security_agent/github/scope.py (ChangedFileScope, scope_candidates restrict|prioritize, scope_summary, prioritize_paths); security_agent/snapshot.py (Snapshot.head_sha/base_sha/pr_hunks/pr_scope_status/pr_scope_detail, pr_scope_metadata with REST-head vs fetched-commit check, PR metadata refreshed for an already-cached snapshot)",
+      "head SHA recorded: tests test_snapshot_github_pr_records_head_sha_and_scope / test_snapshot_github_pr_head_moved_disables_scope (fake git + recorded REST payload) pass",
+      "changed-file scope used by investigation: NOT yet wired; scope_candidates() is ready and tested, the pipeline.py change belongs to the lead (pipeline.py not in allowed_paths)",
+      "NOT exercised against the real GitHub API in this session (offline by instruction)",
+      "2026-12-14 lead wired ChangedFileScope.from_snapshot + scope_candidates into pipeline._run_combined_mode (out-of-scope scanner findings labelled 'not investigated (outside PR changed-file scope)', count in status_detail)",
+      "tests/application/test_agent_budget_and_scope.py::test_combined_mode_uses_pr_changed_file_scope and ::test_combined_mode_without_pr_is_unscoped passed; full offline suite 180 passed",
+      "NOT done: run against a real GitHub PR",
+      "2026-12-14T12:30:00Z independent read-only review (separate subagent; given ACs, diff and test output): meets ACs with 2 should-fix items, both FIXED: (1) cache hit after a PR run leaked the PR scope into a later non-PR run of the same commit -> snapshot._finalize now refreshes all run-context metadata and resets PR fields (test_snapshot_cache_hit_after_pr_run_clears_stale_pr_scope); (2) truncated PR file listing still gave pr_scope_status=ok -> now 'truncated', scope not used, full analysis (test_truncated_pr_file_list_disables_scope)",
+      "2026-12-14T12:30:00Z: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` (offline) -> 191 passed, 1 deselected (integration); `python -m devtools validate` -> 0 errors",
+      "Still NOT exercised against the real GitHub API (offline by instruction); AC evidence is from fake git + recorded REST payloads"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T12:30:00Z",
+  "notes": "Head SHA recorded in Snapshot/RunResult.snapshot; scope available via ChangedFileScope.from_snapshot(snapshot). Remaining: lead wires scope_candidates() into pipeline._run_combined_mode (diff in session report), then status can move to testing. Stale scope (PR head moved between REST and git fetch) is recorded as pr_scope_status=head_mismatch and never used. 2026-12-14: scope wiring done by lead; independent review requested."
+}

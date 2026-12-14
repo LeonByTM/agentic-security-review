@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "project": "Agentic Python Security Review",
+  "original_ticket_count": 34,
+  "proposed_extension_ticket_count": 3,
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Development Foundation",
+      "objective": "Machine-readable tickets, dependency validation, protected owner authorization, generated progress dashboard.",
+      "scope": "enabling",
+      "sequence": 1,
+      "tickets": [
+        "DEV-001",
+        "DEV-002",
+        "DEV-003",
+        "DEV-004"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "02",
+      "title": "Autonomous Development Engine",
+      "objective": "Deterministic orchestrator that runs owner-authorized tickets through implementation, testing, independent review and local checkpoints.",
+      "scope": "enabling",
+      "sequence": 2,
+      "tickets": [
+        "DEV-005",
+        "DEV-006",
+        "DEV-007",
+        "DEV-008",
+        "DEV-009"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "03",
+      "title": "Security Agent Foundation",
+      "objective": "Reproducible environment, scanner adapters, strict finding schema, coverage/failure/usage accounting.",
+      "scope": "core",
+      "sequence": 3,
+      "tickets": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-003",
+        "SEC-004"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "04",
+      "title": "Agentic Investigation",
+      "objective": "Bounded read-only repository tools, symbol navigation, scanner-independent candidates, evidence validation.",
+      "scope": "core",
+      "sequence": 4,
+      "tickets": [
+        "SEC-005",
+        "SEC-006",
+        "SEC-007",
+        "SEC-008"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "05",
+      "title": "Security Capabilities",
+      "objective": "IDOR and cross-file path traversal investigation (optional randomness) with safe/vulnerable fixtures and regression tests.",
+      "scope": "core",
+      "sequence": 5,
+      "tickets": [
+        "SEC-009",
+        "SEC-010",
+        "SEC-011",
+        "SEC-012"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "06",
+      "title": "GitHub Integration",
+      "objective": "PR context, evidence-backed review comments, secure GitHub Actions with permission separation.",
+      "scope": "core",
+      "sequence": 6,
+      "tickets": [
+        "SEC-013",
+        "SEC-014",
+        "SEC-015"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "07",
+      "title": "Scientific Evaluation",
+      "objective": "Benchmark dataset, ground truth and protocol, three-mode runner, metrics and reproducibility.",
+      "scope": "core",
+      "sequence": 7,
+      "tickets": [
+        "EVAL-001",
+        "EVAL-002",
+        "EVAL-003",
+        "EVAL-004"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "08",
+      "title": "Automated Remediation",
+      "objective": "Optional structured patches verified in isolated workspaces.",
+      "scope": "optional",
+      "sequence": 8,
+      "tickets": [
+        "SEC-016",
+        "SEC-017",
+        "SEC-018"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "09",
+      "title": "Final Deliverables",
+      "objective": "Technical documentation, 10-page report, presentation and working demonstration.",
+      "scope": "core",
+      "sequence": 9,
+      "tickets": [
+        "DOC-001",
+        "DOC-002",
+        "DOC-003"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    },
+    {
+      "id": "10",
+      "title": "Security Analysis Dashboard (proposed extension)",
+      "objective": "User-facing Streamlit interface to pull authorized code, run A/B/C on one snapshot and compare real results.",
+      "scope": "presentation_extension",
+      "sequence": 10,
+      "tickets": [
+        "UI-001",
+        "UI-002",
+        "UI-003"
+      ],
+      "dependencies_note": "",
+      "acceptance": "all required tickets Completed (verified) and Accepted by owner",
+      "security_considerations": "see docs/SECURITY.md",
+      "completion_condition": "verified evidence recorded per ticket"
+    }
+  ]
+}

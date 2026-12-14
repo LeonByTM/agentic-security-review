@@ -1,0 +1,12 @@
+{
+  "_comment": "EXAMPLE ONLY. The authoritative approval store must live OUTSIDE the agent-writable checkout (DEV-003, planned). This file grants nothing.",
+  "approved_by": "owner",
+  "approved_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "expires_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "tickets": [{"id": "SEC-009", "revision_hash": "sha256-of-ticket-json"}],
+  "allowed_paths": ["security_agent/", "tests/", "examples/", "docs/"],
+  "model_endpoints": ["http://localhost:11434/v1"],
+  "network": ["github.com"],
+  "git": {"local_commits": true, "push": false},
+  "budget_usd": 0
+}

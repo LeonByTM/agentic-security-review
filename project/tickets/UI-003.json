@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "id": "UI-003",
+  "title": "Benchmark metrics view, presentation workflow and UI regression tests",
+  "description": "Measured metrics only for labeled snapshots; reproducible demo; launch command documented.",
+  "chapter": "10",
+  "increment": "10.1",
+  "business_objective": "User-facing Streamlit interface to pull authorized code, run A/B/C on one snapshot and compare real results.",
+  "priority": "medium",
+  "estimated_complexity": "medium",
+  "scope": "presentation_extension",
+  "dependencies": [
+    "UI-002",
+    "EVAL-004"
+  ],
+  "implementation_requirements": [
+    "benchmark tab hidden for unlabeled repos",
+    "patch view optional, never depends on Chapter 08"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "measured metrics only for labeled cases",
+    "reproducible demo"
+  ],
+  "required_tests": [
+    "tests/ui/test_controller.py::test_benchmark_only_for_labeled_snapshot"
+  ],
+  "allowed_paths": [
+    "security_ui/",
+    "docs/SECURITY_DASHBOARD.md"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "none"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "benchmark view implemented and tested on demo labels",
+      "presentation workflow needs real-model runs",
+      "2026-12-13: added 'Evaluation metrics' tab (security_ui/app.py) backed by controller functions find_evaluation_dirs/load_evaluation_output/metrics_table (security_ui/controller.py); reads metrics.json/records.json/report.md/runs/*/result.json written by security_agent.evaluation, nothing recomputed except FP rate; ILLUSTRATIVE (mock) banner, not-held-out note, dataset/provider/model/prompt version/repeats header, failed runs listed. Presentation workflow added to docs/SECURITY_DASHBOARD.md.",
+      "tests/ui/test_metrics_view.py: synthetic output produced by the real run_evaluation writer with scripted run_mode (no scanners/model), controller assertions + headless AppTest (LLM_PROVIDER=mock, timeout 300s) loading mock, invalid and non-mock outputs.",
+      "LLM_PROVIDER=mock python -m pytest -q tests/application/test_regression_categories.py tests/ui -> 52 passed (2026-12-13T20:49Z)",
+      "LLM_PROVIDER=mock python -m pytest -m \"not integration\" -> 160 passed, 1 deselected (2026-12-13T20:49Z)",
+      "Not yet viewed in a real browser; not yet run against a real (non-mock) evaluation output.",
+      "2026-12-14T12:30:00Z independent read-only review (separate subagent; given ACs, diff and test output): meets ACs with 1 should-fix item, FIXED: malformed metrics.json/records.json crashed the loader with uncaught errors -> now EvaluationOutputError shown in the view (tests/ui/test_metrics_view.py::test_malformed_output_gives_clear_error_not_traceback, 5 reproduced cases)",
+      "2026-12-14T12:30:00Z: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` (offline) -> 191 passed, 1 deselected (integration); `python -m devtools validate` -> 0 errors",
+      "Note: depends on UI-002 and EVAL-004, which wait on the owner's benchmark label review; devtools validate warns 'review before dependencies completed'",
+      "2026-12-14T16:30:00Z: dependencies UI-002 and EVAL-004 now have passed verification; metrics view verified on the primary run output"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:30:00Z",
+  "notes": "metrics.json does not record prompt_version; the view reads it from per-run result.json (shows 'not recorded' if absent). Owner still needs a browser check and a real-model evaluation run for the presentation."
+}

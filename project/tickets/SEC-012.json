@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-012",
+  "title": "Cross-category regression tests",
+  "description": "Regression suite across categories, safe and vulnerable variants.",
+  "chapter": "05",
+  "increment": "05.1",
+  "business_objective": "IDOR and cross-file path traversal investigation (optional randomness) with safe/vulnerable fixtures and regression tests.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "SEC-009",
+    "SEC-010"
+  ],
+  "implementation_requirements": [
+    "regression tests using recorded (labeled illustrative) or live model outputs",
+    "optional randomness does not block"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "regressions detected on fixture changes"
+  ],
+  "required_tests": [
+    "tests/application/ (to be extended)"
+  ],
+  "allowed_paths": [
+    "tests/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no live keys in default tests"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "unit tests exist per component; dedicated cross-category regression suite not yet written",
+      "2026-12-13: added tests/application/test_regression_categories.py (offline; recorded/synthetic scanner JSON under tests/fixtures/recorded_scanners/, scripted MockBackend): discovery candidates per development case + demo (exact set, label overlap, negatives, fixture mutation), scanner normalization/category mapping/dedup/stable ids on recorded Bandit+Semgrep JSON (no real scanners run), evidence validation downgrades (fabricated/misplaced/out-of-file/empty quotes), scripted mode C end-to-end scored against labels, comparison clustering incl. tolerance boundary and failed-run exclusion, scoring TP/FP/TN/FN per category on demo labels and development labels.",
+      "LLM_PROVIDER=mock python -m pytest -q tests/application/test_regression_categories.py tests/ui -> 52 passed (2026-12-13T20:49Z)",
+      "LLM_PROVIDER=mock python -m pytest -m \"not integration\" -> 160 passed, 1 deselected (2026-12-13T20:49Z)",
+      "Found and reported: evaluation.aggregate attributed unmatched positives to the case's first labeled category; lead fixed it (unmatched_categories); regression test test_unmatched_positive_attributed_to_its_own_category now passes.",
+      "2026-12-14T12:30:00Z independent read-only review (separate subagent; given ACs, diff and test output): meets ACs; tests pin exact values, fixture-mutation test shows regressions are detected, no secrets/absolute paths in fixtures. Nits (stale-recording check, global subprocess patch) logged in docs/TECHNICAL_DEBT.md",
+      "2026-12-14T12:30:00Z: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` (offline) -> 191 passed, 1 deselected (integration); `python -m devtools validate` -> 0 errors"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T12:30:00Z",
+  "notes": "Regression suite pins current discovery heuristics (exact candidate sets/lines); intentional heuristic or fixture changes must update EXPECTED_* tables in the test. demo_semgrep_stock_synthetic.json is hand-written (labeled SYNTHETIC); other fixtures are sanitized recordings. Not reviewed yet."
+}

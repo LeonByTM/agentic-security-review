@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-002",
+  "title": "Normalize/deduplicate Bandit and Semgrep findings",
+  "description": "Map scanner output to the common schema, preserve raw output, deduplicate overlapping findings.",
+  "chapter": "03",
+  "increment": "03.1",
+  "business_objective": "Reproducible environment, scanner adapters, strict finding schema, coverage/failure/usage accounting.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "SEC-001"
+  ],
+  "implementation_requirements": [
+    "raw JSON preserved per run",
+    "category mapping by test id / CWE",
+    "stock and custom Semgrep rules run and reported separately",
+    "dedup by path+category+overlapping lines"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "malformed output is a tool error",
+    "duplicates merged with also_reported_by"
+  ],
+  "required_tests": [
+    "tests/application/test_scanners.py"
+  ],
+  "allowed_paths": [
+    "security_agent/",
+    "tests/"
+  ],
+  "relevant_files": [
+    "security_agent/scanners.py"
+  ],
+  "security_considerations": [
+    "explicit argv, no shell, timeouts; scanner env stripped of credentials"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): test_scanners.py passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T10:04:41Z",
+  "notes": ""
+}

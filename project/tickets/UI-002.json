@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "UI-002",
+  "title": "Comparison results, evidence viewer and report export",
+  "description": "Three summary cards, comparison table, finding detail with evidence and trace, JSON/Markdown/CSV export.",
+  "chapter": "10",
+  "increment": "10.1",
+  "business_objective": "User-facing Streamlit interface to pull authorized code, run A/B/C on one snapshot and compare real results.",
+  "priority": "medium",
+  "estimated_complexity": "medium",
+  "scope": "presentation_extension",
+  "dependencies": [
+    "UI-001",
+    "SEC-003",
+    "SEC-008",
+    "EVAL-003"
+  ],
+  "implementation_requirements": [
+    "shared/unique matching",
+    "partial/failed states explicit",
+    "mock results labeled illustrative"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "actual results per mode; no fabricated metrics"
+  ],
+  "required_tests": [
+    "tests/ui/test_controller.py"
+  ],
+  "allowed_paths": [
+    "security_ui/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "sanitized rendering"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): export/comparison tests passed",
+      "2026-12-14T16:30:00Z: dashboard loads the primary benchmark output (controller.load_evaluation_output) — real metrics per mode from metrics.json; no fabricated metrics"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:30:00Z",
+  "notes": ""
+}

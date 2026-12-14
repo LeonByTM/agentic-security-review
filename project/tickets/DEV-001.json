@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "DEV-001",
+  "title": "Ticket schema and lifecycle",
+  "description": "JSON Schema for ticket records; validate records and allowed lifecycle transitions.",
+  "chapter": "01",
+  "increment": "01.1",
+  "business_objective": "Machine-readable tickets, dependency validation, protected owner authorization, generated progress dashboard.",
+  "priority": "critical",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [],
+  "implementation_requirements": [
+    "project/ticket.schema.json",
+    "devtools validate checks schema, IDs, statuses",
+    "transition table Backlog->Ready->In Progress->Testing->Review->Completed->Accepted, Blocked from active stages"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "all ticket files validate against the schema",
+    "invalid transitions rejected by devtools.lifecycle.can_transition",
+    "workflow, verification and authorization are independent fields"
+  ],
+  "required_tests": [
+    "tests/development/test_tickets.py"
+  ],
+  "allowed_paths": [
+    "devtools/",
+    "project/",
+    "tests/development/"
+  ],
+  "relevant_files": [
+    "devtools/tickets.py",
+    "project/ticket.schema.json"
+  ],
+  "security_considerations": [
+    "ticket files are data; never executed"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): tests/development/test_tickets.py passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T10:04:41Z",
+  "notes": ""
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-001",
+  "title": "Verify Conda environment, scanners and model connection",
+  "description": "Reproducible environment; scanner versions pinned; model connection mock-first; live calls require approval.",
+  "chapter": "03",
+  "increment": "03.1",
+  "business_objective": "Reproducible environment, scanner adapters, strict finding schema, coverage/failure/usage accounting.",
+  "priority": "critical",
+  "estimated_complexity": "low",
+  "scope": "required",
+  "dependencies": [],
+  "implementation_requirements": [
+    "environment.yaml (Conda) with pinned scanner versions",
+    "`python -m security_agent check` reports tool versions and model gate",
+    "`--probe-model` sends one tiny request only when the gate allows"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "bandit and semgrep versions reported",
+    "mock provider works offline",
+    "paid endpoint blocked unless ALLOW_PAID_API=true",
+    "Conda environment created successfully on owner machine"
+  ],
+  "required_tests": [
+    "tests/application/test_config_gate.py",
+    "tests/integration/test_real_scanners.py"
+  ],
+  "allowed_paths": [
+    "security_agent/",
+    "environment.yaml",
+    "tests/"
+  ],
+  "relevant_files": [
+    "security_agent/config.py",
+    "security_agent/cli.py",
+    "environment.yaml"
+  ],
+  "security_considerations": [
+    "no keys in repo; .env ignored"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): config gate tests passed",
+      "integration: real Bandit 1.9.4 + Semgrep 1.189.0 ran on demo app (pytest -m integration passed)",
+      "NOT verified: `conda env create -f environment.yaml` (Conda unavailable in build environment)",
+      "NOT verified: any live model endpoint",
+      "2026-12-13 owner Mac (Intel i5, macOS 14 Darwin 23.6, 8 GB): conda NOT installed; used `python3.12 -m venv .venv` + `pip install -r requirements.txt` (Python 3.12.4)",
+      "semgrep==1.189.0 has no macOS x86_64 wheel (installed without semgrep-core: `check` reported 'Failed to find semgrep-core'); installed semgrep==1.182.1 instead (DECISIONS D-012, proposed). `semgrep --version` -> 1.182.1",
+      "python scripts/fetch_semgrep_rules.py -> rules at 42b26ef1bb1f6335270e25cc27133deb16edd416",
+      "python -m pytest -q -> 95 passed (first run: tests/ui/test_app_smoke.py::test_app_renders_empty_state failed 'AppTest script run timed out after 60(s)'; passed on two re-runs: slow-machine flake)",
+      "python -m pytest -m integration -q -> 1 passed (also passed while semgrep-core was missing: the test does not detect a broken Semgrep)",
+      "python -m security_agent examples/demo_invoice_app --mode scanner -> status=partial: semgrep[stock] timeout at SCANNER_TIMEOUT_S=180; standalone stock scan took 161 s wall; .env now SCANNER_TIMEOUT_S=400",
+      "python -m security_agent check --probe-model (LLM_PROVIDER=openai_compatible, MODEL_NAME=gpt-4.1-mini, ALLOW_PAID_API=true per D-011) -> gate 'remote endpoint explicitly allowed', reply 'ok', 14 prompt + 1 completion tokens",
+      "Paid endpoint gate: blocked while ALLOW_PAID_API=false (tests/application/test_config_gate.py passed)",
+      "2026-12-14 owner decision in Claude Code chat: 'i accept' the Python 3.12 venv in place of the Conda environment criterion (and the Semgrep 1.182.1 deviation, D-012). Acceptance itself to be recorded by the owner."
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T10:04:41Z",
+  "notes": " 2026-12-13: owner approved working on SEC-001/009/010 in the Claude Code chat (authorization field left for owner). Open: acceptance criterion 'Conda environment created successfully on owner machine' not met (venv used); owner to accept the deviation or install conda."
+}

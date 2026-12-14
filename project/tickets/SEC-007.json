@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-007",
+  "title": "Scanner-independent candidate discovery",
+  "description": "Heuristic nomination of IDOR, path traversal and randomness candidates independent of scanner alerts.",
+  "chapter": "04",
+  "increment": "04.1",
+  "business_objective": "Bounded read-only repository tools, symbol navigation, scanner-independent candidates, evidence validation.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "SEC-002",
+    "SEC-005",
+    "SEC-006"
+  ],
+  "implementation_requirements": [
+    "routes with id parameters and lookups",
+    "filesystem sinks fed by parameters/request data with simple intra-function propagation",
+    "non-cryptographic PRNG calls"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "demo app: view_invoice and read_attachment nominated without any scanner alert"
+  ],
+  "required_tests": [
+    "tests/application/test_tools_and_discovery.py"
+  ],
+  "allowed_paths": [
+    "security_agent/",
+    "tests/"
+  ],
+  "relevant_files": [
+    "security_agent/discovery.py"
+  ],
+  "security_considerations": [
+    "candidates are not findings"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): discovery tests passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T10:04:41Z",
+  "notes": ""
+}

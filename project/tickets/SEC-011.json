@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-011",
+  "title": "Context-dependent insecure randomness (optional)",
+  "description": "Separate harmless simulation randomness from security tokens.",
+  "chapter": "05",
+  "increment": "05.1",
+  "business_objective": "IDOR and cross-file path traversal investigation (optional randomness) with safe/vulnerable fixtures and regression tests.",
+  "priority": "low",
+  "estimated_complexity": "medium",
+  "scope": "optional",
+  "dependencies": [
+    "SEC-007",
+    "SEC-008"
+  ],
+  "implementation_requirements": [
+    "discovery of random.* calls",
+    "fixtures: reset code vs simulation"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "false-positive reduction measured vs Bandit B311"
+  ],
+  "required_tests": [
+    "evaluation/development rand_* cases"
+  ],
+  "allowed_paths": [
+    "security_agent/",
+    "evaluation/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "none"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "2 dev fixtures; Bandit flags both (measured, scanner mode)",
+      "no real model run",
+      "real model gpt-4.1-mini on evaluation/development rand_vuln_01 + rand_safe_01: mode A (Bandit B311) TP 1 / FP 1 (flags the seeded simulation too); mode C r1 (prompt .1) TP 1 / FP 0 / TN 1, mode C r4 (prompt .4) TP 1 / FP 0 / TN 1 (rand_safe_01 dismissed, rand_vuln_01 confirmed with valid evidence). Sources: .devstate/eval/dev-gpt41mini-r1/*/report.md, .devstate/eval/dev-gpt41mini-r4-promptv4/*/report.md",
+      "false-positive reduction vs Bandit B311 measured: 1 -> 0 on n=2 development cases (tuning data, small n; not part of the held-out benchmark)"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner authorization, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T11:00:00Z",
+  "notes": " 2026-12-14: AC measured on development data only (n=2); optional ticket."
+}

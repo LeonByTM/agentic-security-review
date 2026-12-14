@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "EVAL-002",
+  "title": "Ground truth and evaluation protocol",
+  "description": "Machine-readable labels and predeclared matching protocol.",
+  "chapter": "07",
+  "increment": "07.1",
+  "business_objective": "Benchmark dataset, ground truth and protocol, three-mode runner, metrics and reproducibility.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "EVAL-001"
+  ],
+  "implementation_requirements": [
+    "instance-level labels with locations and rationale",
+    "matching, uncertain, failed-run and unmatched-positive rules"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "protocol frozen by owner before final experiments"
+  ],
+  "required_tests": [
+    "tests/application/test_metrics_and_github.py"
+  ],
+  "allowed_paths": [
+    "evaluation/",
+    "docs/EVALUATION.md"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "labels never in model context"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "protocol drafted in docs/EVALUATION.md and security_agent/evaluation.py",
+      "owner has not frozen it",
+      "2026-12-13 docs agent: docs/EVALUATION.md rewritten as a complete protocol marked 'Status: proposed — owner must freeze before final runs': modes and budgets, datasets and provenance, owner label review, model-context boundaries, instance-level matching exactly as in security_agent/evaluation.py (same category + path, exact overlap preferred, else gap <= matching_tolerance_lines=5; best-score assignment, ties to first instance; unmatched positives added to FP and attributed to the case's first labeled category), D-008 positives (B/C confirmed after evidence validation), abstentions, failed/blocked exclusion, partial runs, repeats (A once, B/C 3, temperature 0.0 fixed in Settings), metrics computed vs derived, commit policy, threats to validity, freeze record template, amendments section.",
+      "Protocol checked against code by reading security_agent/evaluation.py, config.py, pipeline.py, agent.py, scanners.py, findings.py and tests/application/test_evaluation_runner.py; `python -m security_agent.evaluation --help` (LLM_PROVIDER=mock) exit 0 confirms flags dataset, --modes, --repeats, --provider, --out. No evaluation was run; no results claimed.",
+      "Open owner decisions listed in docs/EVALUATION.md as D1-D6 (custom rules in mode A, label-review record, uncertain-as-positive over all repeats, re-run rule, confidence intervals/paired test, usefulness rubric/sampling). Protocol NOT frozen.",
+      "2026-12-14T16:30:00Z: protocol decisions D1–D6 approved by the owner (D-013); freeze record in docs/EVALUATION.md section 11 filled (date, decisions, label sign-off, prompt version, code hash 64ce9a6c…, ground-truth hash, tool versions, limits)",
+      "2026-12-14T16:30:00Z: offline suite `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` -> 342 passed, 2 deselected"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:30:00Z",
+  "notes": "Protocol drafted in full; awaiting owner decisions D1-D6, owner label review of the held-out benchmark, and the owner's freeze."
+}

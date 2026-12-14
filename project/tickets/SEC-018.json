@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-018",
+  "title": "GitHub suggested changes",
+  "description": "Suggested-change blocks where the patch fits the format.",
+  "chapter": "08",
+  "increment": "08.1",
+  "business_objective": "Optional structured patches verified in isolated workspaces.",
+  "priority": "low",
+  "estimated_complexity": "medium",
+  "scope": "optional",
+  "dependencies": [
+    "SEC-014",
+    "SEC-017"
+  ],
+  "implementation_requirements": [
+    "normal diff for multi-file changes"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "no auto-merge"
+  ],
+  "required_tests": [
+    "planned"
+  ],
+  "allowed_paths": [
+    "security_agent/github/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "authorized publishing only"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "2026-12-14T21:00:00Z: implemented in security_agent/github/review.py (preview only): patch_for_comment() shows a finding's patch only when it was verified in isolation (verification_status == verified, SEC-017); a single-hunk patch of the finding's own file whose replaced lines all lie in the PR diff becomes a GitHub ```suggestion block on exactly those lines (comment start_line/line, side RIGHT); multi-file or multi-hunk patches, lines outside the diff, or text the sanitiser would alter are shown as a normal ```diff block (AC 'normal diff for multi-file changes'). Patch text is untrusted: sanitize_code + _fence (fence longer than any backtick run); validate_review_payload accepts start_line/start_side only for valid RIGHT ranges fully inside the diff. Note in every comment: nothing is applied or merged automatically (AC 'no auto-merge'); `published` stays False, no write path (existing AST test)",
+      "2026-12-14T21:00:00Z: tests/application/test_suggestions.py -> 7 passed (multi-line suggestion + validation; unverified patches hidden; multi-file => diff; outside diff => diff; marker/@-mention text => diff, sanitised; backtick fence; invalid ranges rejected; never published); tests/application/test_github_integration.py + tests/ui unchanged and passing",
+      "2026-12-14T21:00:00Z: full offline suite -> 412 passed, 2 deselected",
+      "2026-12-14T22:00:00Z: independent review verdict 'meets ACs with should-fix': (1) reproduced wrong-line suggestion when the file contains \\x0c/\\u2028 etc. because canonical_diff used str.splitlines -> fixed in security_agent/remediation.py (split on \\n only) + test_canonical_diff_line_numbers_ignore_exotic_separators; (2) verified status not tied to patch text -> with_verification now keeps VERIFIED only if the verified proposal's diff == Finding.patch; nits fixed: comment_body reports whether the section was appended (no false 'suggestions' entry), abridged/sanitised diffs labelled, start_line must be a real int (not bool)",
+      "2026-12-14T22:00:00Z: tests/application/test_suggestions.py 7 passed; full offline suite -> 438 passed, 2 deselected",
+      "2026-12-14T22:50:00Z: independent re-review verdict 'meets ACs' (no wrong-line suggestion reproducible through propose_patch; status bound to patch text; no write path). Shared-code should-fix S5 (missing final newline in canonical_diff) fixed in remediation.py with a test; full suite 443 passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 0,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T22:50:00Z",
+  "notes": ""
+}

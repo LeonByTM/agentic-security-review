@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-017",
+  "title": "Isolated patch verification",
+  "description": "Apply patch in disposable copy; rerun scanners, tests and targeted regression tests.",
+  "chapter": "08",
+  "increment": "08.1",
+  "business_objective": "Optional structured patches verified in isolated workspaces.",
+  "priority": "low",
+  "estimated_complexity": "high",
+  "scope": "optional",
+  "dependencies": [
+    "SEC-016"
+  ],
+  "implementation_requirements": [
+    "two synthetic identities for IDOR",
+    "allowed/disallowed paths for traversal"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "scanner quiet is not proof"
+  ],
+  "required_tests": [
+    "planned"
+  ],
+  "allowed_paths": [
+    "security_agent/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no secrets, restricted network"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "2026-12-14T20:30:00Z: implemented security_agent/patch_verify.py: verify_patch() applies a SEC-016 proposal to disposable copies (original + patched) in a fresh temp dir, ast-parses changed files, runs the repository's own tests (before/after) and a targeted regression test (before/after) under macOS sandbox-exec (network denied, writes only inside the temp dir, .env reads denied, scrubbed env without API keys, timeout); optional scanner re-check is informational only. 'verified' only when the regression test fails (exit 1) on the original and passes on the patched copy and repo tests are not worse; scanner quiet alone never verifies (AC). Without sandbox-exec nothing is executed (not_verified). generate_regression_test() asks the model for a pytest file (IDOR: two synthetic identities; traversal: allowed + disallowed path) with static checks (parses, has a test, no network/subprocess imports); verify_with_generated_test() retries once with the previous output as feedback; with_verification() sets Finding.verification_status (illustrative runs never 'verified')",
+      "2026-12-14T20:30:00Z: tests/application/test_patch_verify.py -> 14 passed (verified path; test passing on original does not verify; scanner-quiet-only stays not_verified; patch breaking repo tests fails; no sandbox => nothing executed; static checks on generated tests; sandbox denies network and writes outside; test failing on both copies => no verdict; retry with feedback)",
+      "2026-12-14T20:30:00Z: real model end-to-end (gpt-4.1-mini, development cases, NOT the benchmark; Flask 3.1.3 installed in .venv for these runs): idor_vuln_01 -> verified (regression test exit 1 on original, 0 on patched, 2 test attempts); pt_vuln_01 and idor_vuln_02_crossfile -> not_verified (generated test failed on both copies after 2 attempts). A first run without the retry gave 0/3 verified (one test passed on the original, one crashed on both). Conclusion: generated regression tests are often unreliable; the verifier correctly refuses to claim verification",
+      "2026-12-14T20:30:00Z: full offline suite `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` -> 405 passed, 2 deselected. Flask is needed only for the real-model runs on Flask cases (not added to requirements.txt; see TECHNICAL_DEBT)",
+      "2026-12-14T21:10:00Z: verification-only dependency recorded in requirements-verify.txt (flask==3.1.3; `pip install -r requirements-verify.txt`); no offline test imports Flask (grep of tests/ finds none)",
+      "2026-12-14T22:00:00Z: independent review verdict 'does not meet' (2 blockers: parent wrote through snapshot/repo-planted symlinks outside the temp dir; shared run state + 'original'/'patched' dir names let a comment-only patch reach 'verified' via cwd name, HOME marker, cross-copy write or conftest; should-fix: $HOME secrets readable and fed back to the model, forked children survived timeout, repo-test comparison too weak; nits: static check bypass, fixed test filename). Fixed: snapshots with symlinks are refused; copies made with symlinks=False; every execution gets a fresh run dir with an identical `<run>/repo` path and its own HOME; profile written O_EXCL|O_NOFOLLOW in a separate dir outside anything writable; regression file written O_EXCL|O_NOFOLLOW before execution with a random name; SBPL denies process-fork, file-read-data under $HOME and other runs (Python env allowed), .env; child in own session, process group SIGKILLed; output redacted (sk-/AKIA/gh*/xox*/private keys) before storing or feedback; repo tests compared by junit failures+errors and exit codes; static check flags os.system/fork/exec*/__import__/import_module/importlib. with_verification keeps VERIFIED only when the verified proposal's diff equals Finding.patch",
+      "2026-12-14T22:00:00Z: tests/application/test_patch_verify.py -> 20 passed, incl. new regressions for each review probe (cwd name, HOME marker, cross-copy write, conftest exitstatus; symlink snapshot; no surviving child; home read + fork denied; static tricks; redaction; status bound to patch text)",
+      "2026-12-14T22:00:00Z: real model re-run after hardening (gpt-4.1-mini, development cases): pt_vuln_01 verified (1 attempt), idor_vuln_01 verified (2 attempts), idor_vuln_02_crossfile: proposal rejected this time (model nondeterminism) -> not_verified",
+      "2026-12-14T22:00:00Z: full offline suite -> 438 passed, 2 deselected",
+      "2026-12-14T22:20:00Z: sandbox_available() now probes `sandbox-exec -p '(version 1)(allow default)' /usr/bin/true` (cached); macOS refuses nested sandboxes, so under the devtools verification sandbox verify_patch returns not_verified ('sandbox-exec unavailable or nested sandbox refused: tests were not executed'), never a pass. test_patch_verify.py: 20 passed normally; inside an outer sandbox-exec: 13 passed, 7 skipped with an explicit reason",
+      "2026-12-14T22:50:00Z: independent re-review verdict 'meets ACs with should-fix'. Fixed: S1 regression test runs with --noconftest (repo conftest cannot flip its exit status; caveat now states 'verified' assumes the repo does not deliberately game the check); S2 SBPL denies ipc-posix*/ipc-sysv* (no shared memory between runs; _posixshmem/mmap also flagged by the static check); S3 junit report read with O_NOFOLLOW|O_NONBLOCK, must be a regular file <=2 MB, malformed => None (no hang on FIFO, no symlink read, no ValueError); S4 repo tests compared by the set of failing test IDs (any newly failing test => failed; no usable report before => only a clean pass or the same exit afterwards); S5 canonical_diff emits '\\\\ No newline at end of file'. Each has a regression test. Open, for the owner to check manually: launchd/`launchctl submit` escape under (allow default) was not probed by the reviewer (the first review saw it fail inside the sandbox)",
+      "2026-12-14T22:50:00Z: tests: test_patch_verify.py 24 passed, test_remediation.py + test_suggestions.py passing; full offline suite -> 443 passed, 2 deselected. Real model re-run (gpt-4.1-mini, dev cases): idor_vuln_01 verified; pt_vuln_01 not_verified (generated test passed on the original); idor_vuln_02_crossfile proposal rejected. Across the three runs today 1-2 of 3 verified: generated tests are the weak link, the verifier refuses to over-claim",
+      "2026-12-14T15:40:00Z: new verdict: regression test fails cleanly on the original (exit 1) but the patched copy does not import/collect (exit 2+, e.g. new uninstalled dependency) -> failed (was ambiguous not_verified); test_patch_that_breaks_import_is_failed_not_ambiguous. Remediation demo (6 authored apps, 14 planted bugs, 3 runs, scripts/remediation_demo.py): verified 2, 1, 3 of 14; after patching the scanner still reports 7/2/4 and the agent 6/3/3 of the bugs (from 10-11 before). See evaluation/remediation_demo/README.md",
+      "2026-12-14T15:50:00Z: verification set back to incomplete: code changed after the passed review (SEC-016 parser now accepts unique context-free hunks and unprefixed context lines; remediation prompt; SEC-017 'patch breaks import' verdict). A focused independent re-review is running; will be set to passed only after it",
+      "2026-12-14T16:10:00Z: focused independent re-review of the post-review changes: PASS, no blockers (context-free hunks need a unique contiguous removed block, still bounded by MAX_HUNK_OFFSET and the order check; pure insertions still rejected; unprefixed lines must match the snapshot; no header smuggling; canonical_diff still stored). Should-fix applied: the 'patched code does not import' verdict now requires a ModuleNotFoundError on the patched copy that the original did not have (a test importing a name the patch renamed stays not_verified and retryable; test_test_importing_a_name_the_patch_renamed_stays_retryable); timeout on the patched copy has its own wording; a context-free hunk whose lines are absent reports 'does not match'. Full offline suite 465 passed, 2 deselected. Verification set back to passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 0,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T16:10:00Z",
+  "notes": ""
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "id": "SEC-009",
+  "title": "Missing object-level authorization investigation",
+  "description": "Investigate authenticated routes, identity, ownership checks and cross-file helpers.",
+  "chapter": "05",
+  "increment": "05.1",
+  "business_objective": "IDOR and cross-file path traversal investigation (optional randomness) with safe/vulnerable fixtures and regression tests.",
+  "priority": "high",
+  "estimated_complexity": "high",
+  "scope": "required",
+  "dependencies": [
+    "SEC-003",
+    "SEC-005",
+    "SEC-006",
+    "SEC-007",
+    "SEC-008"
+  ],
+  "implementation_requirements": [
+    "category guidance in prompts",
+    "matched safe/vulnerable fixtures single- and cross-file",
+    "uncertainty when context incomplete"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "distinguish authentication and authorization",
+    "cite actual source lines",
+    "measured on fixtures with a permitted real model"
+  ],
+  "required_tests": [
+    "tests/application/test_agent_loop.py (scripted)",
+    "tests/application/test_idor.py (planned, live-model optional)"
+  ],
+  "allowed_paths": [
+    "security_agent/",
+    "tests/",
+    "examples/",
+    "docs/",
+    "evaluation/development/"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no exploitation of external systems"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "infrastructure, prompts and 4 dev fixtures + demo app exist",
+      "only scripted/mock model runs so far; NO real model evaluation performed",
+      "2026-12-13 real model (gpt-4.1-mini, OpenAI per D-011), evaluation/development, `python -m security_agent.evaluation evaluation/development/ground_truth.json --modes ... --repeats 1 --provider openai_compatible --out .devstate/eval/<run>`:",
+      "r1 prompt 2026-12-13.1 (modes A/B/C, 48 min): C ALL TP 2 / FP 0 / TN 5 / FN 3, 5 abstentions; every miss stopped tool_budget_exhausted while searching for a non-existent check. B: TP 5 / FN 0.",
+      "fix: forced final submit_conclusion turn (stop reason concluded_at_budget), budget note per tool result, token budget checked first, forced-turn error retry/report; independent read-only review (no blockers, 4 should-fix applied incl. wording bias toward confirmed); wrapper escape hardening",
+      "r3 prompt 2026-12-13.3 (C only, 70 min, machine loaded, 2 runs partial: semgrep[stock] timeout): C ALL TP 2 / FP 0 / TN 5 / FN 3, 4 abstentions: model rationales described the vulnerability but chose uncertain",
+      "r4 prompt 2026-12-13.4 ('uncertain' requires naming a specific uninspected place) (C only, 46 min, 0 partial): C ALL TP 5 / FP 0 / TN 5 / FN 0, 0 abstentions, evidence valid 5/6 findings (one extra quote beyond EOF dropped by validator, finding kept on 2 valid quotes), 125 741 tokens. Output .devstate/eval/dev-gpt41mini-r4-promptv4/",
+      "tests: LLM_PROVIDER=mock python -m pytest -m 'not integration' -> 169 passed (2026-12-13 23:xx, before prompt .4 text change); agent tests re-run after .4: tests/application/test_agent_loop.py + test_agent_budget_and_scope.py passed",
+      "caveat: development fixtures (n=4 per category) were used for tuning; held-out benchmark not yet run",
+      "missing_object_authorization: r4 TP 2/2, TN 2/2 (idor_vuln_01, idor_vuln_02_crossfile confirmed; idor_safe_01, idor_safe_02_crossfile dismissed with cited ownership checks)",
+      "2026-12-14 held-out benchmark run (40 cases/44 instances, gpt-4.1-mini, prompt 2026-12-13.4, 3 repeats): `python -m security_agent.evaluation evaluation/benchmark/ground_truth.json --modes scanner,llm,combined --repeats 3 --provider openai_compatible --out evaluation/results/benchmark-gpt41mini-p4` (53 min, 0 failed/partial runs). Output evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/",
+      "mode C missing_object_authorization, repeat 0: TP 3 / FP 0 / TN 13 / FN 7 (precision 1.00, recall 0.30); mode B: TP 5 / FP 2 / TN 11 / FN 5; mode A: TP 0 / FN 10",
+      "failure analysis (all repeats, scripts/failure_analysis.py -> failure_analysis.md): IDOR misses = 12 never nominated by discovery, 8 investigated and wrongly dismissed, 2 mixed, 1 uncertain",
+      "2026-12-14: LLM_PROVIDER=mock python -m pytest -m 'not integration' -> 180 passed; replay tests of recorded real-model investigations added",
+      "tests/application/test_idor.py: 5 passed (replays 6 recorded real investigations; asserts statuses, validated evidence, authentication-vs-authorization rationale)"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T10:04:41Z",
+  "notes": " 2026-12-13: real-model development measurement done (see evidence); held-out benchmark run pending owner label review/protocol freeze. Status stays testing. 2026-12-14: all ACs met with real-model measurements on development and held-out benchmark; required tests exist and pass. Moved to review for owner acceptance (agent never sets accepted)."
+}

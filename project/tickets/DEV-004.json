@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "DEV-004",
+  "title": "Project memory and generated dashboard",
+  "description": "Self-contained HTML development dashboard derived from ticket data; documentation as project memory.",
+  "chapter": "01",
+  "increment": "01.1",
+  "business_objective": "Machine-readable tickets, dependency validation, protected owner authorization, generated progress dashboard.",
+  "priority": "medium",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "DEV-001",
+    "DEV-002"
+  ],
+  "implementation_requirements": [
+    "devtools dashboard writes project/dashboard.html",
+    "ticket-count progress separate from complexity-weighted and accepted progress",
+    "no fabricated activity"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "dashboard regenerated from JSON only",
+    "existing starter code not counted as verified completion without evidence"
+  ],
+  "required_tests": [
+    "tests/development/test_dashboard.py"
+  ],
+  "allowed_paths": [
+    "devtools/",
+    "project/dashboard.html",
+    "docs/"
+  ],
+  "relevant_files": [
+    "devtools/dashboard.py"
+  ],
+  "security_considerations": [
+    "dashboard is static; no write actions"
+  ],
+  "workflow_status": "accepted",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "python -m pytest -q (2026-12-13, Python 3.12 venv; see docs/CURRENT_STATE.md): dashboard generation test passed"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-14",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T10:04:41Z",
+  "notes": ""
+}

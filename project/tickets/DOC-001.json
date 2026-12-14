@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "id": "DOC-001",
+  "title": "Technical documentation and reproduction instructions",
+  "description": "README, START_HERE, docs/* kept accurate; reproduction commands checked.",
+  "chapter": "09",
+  "increment": "09.1",
+  "business_objective": "Technical documentation, 10-page report, presentation and working demonstration.",
+  "priority": "high",
+  "estimated_complexity": "medium",
+  "scope": "required",
+  "dependencies": [
+    "SEC-012",
+    "SEC-015",
+    "EVAL-004"
+  ],
+  "implementation_requirements": [
+    "documentation reflects actual state",
+    "reproduction commands verified before release"
+  ],
+  "subtasks": [],
+  "acceptance_criteria": [
+    "commands in README run as written"
+  ],
+  "required_tests": [
+    "manual check"
+  ],
+  "allowed_paths": [
+    "docs/",
+    "README.md",
+    "START_HERE.md"
+  ],
+  "relevant_files": [],
+  "security_considerations": [
+    "no secrets in docs"
+  ],
+  "workflow_status": "review",
+  "verification": {
+    "status": "passed",
+    "evidence": [
+      "starter documentation written 2026-12-13; to be updated as features change",
+      "2026-12-13 docs agent: README.md, START_HERE.md, docs/TESTING.md, docs/SECURITY.md updated for the owner's Intel Mac (venv alternative to conda, Semgrep 1.182.1 override per D-012, SCANNER_TIMEOUT_S=400 note, OpenAI setup per D-011 without any key, --provider mock for offline runs, evaluation runner and dashboard commands). docs/ARCHITECTURE.md reviewed, no factual change needed.",
+      "flags verified with --help only (source .venv/bin/activate; LLM_PROVIDER=mock): `python -m security_agent --help` (exit 0: path, --github, --ref, --pr, --mode {scanner,llm,combined,all}, --provider {mock,openai_compatible}, --out, --store, --json, --fail-on {none,confirmed,any}); `python -m security_agent check --help` (exit 0: --probe-model); `python -m security_agent.evaluation --help` (exit 0: dataset, --modes, --repeats, --provider {mock,openai_compatible}, --out); `python -m devtools --help` (exit 0: chapters,status,tickets,ticket,validate,dashboard,run,propose,authorize,accept,monitor,pause,resume,stop,report); `python -m devtools dashboard --help` (--serve, --port; default port 8765 in devtools/dashboard.py); `python -m devtools tickets --help` (--remaining|--ready|--blocked); `python -m devtools status --help` (--chapter); `python -m devtools run --help` (--dry-run); `python -m devtools validate --help`.",
+      "environment observed: Python 3.12.4 in .venv; pip show: semgrep 1.182.1, bandit 1.9.4, streamlit 1.68.0.",
+      "NOT run by the docs agent (by instruction): pytest, scanners, evaluation runner, analysis runs, --probe-model, streamlit. Test counts in the docs (95 passed / 1 integration passed) are the owner's 2026-12-13 results as reported by the lead, not re-run here. Acceptance criterion 'commands in README run as written' still needs a manual run by the owner.",
+      "after ticket edits: `python -m devtools validate` -> 37 tickets, 0 errors, 50 warnings (pre-existing authorization/dependency warnings).",
+      "2026-12-14T12:30:00Z: README/START_HERE commands run offline as written (Python 3.12 venv, mock provider), all exit 0: devtools chapters | status --chapter 05 | tickets --remaining/--ready/--blocked | ticket SEC-009 | run --dry-run | authorize SEC-001 | dashboard; `python -m security_agent examples/demo_invoice_app --mode all --provider mock --json`; `python -m security_agent.evaluation evaluation/development/ground_truth.json --modes scanner,llm,combined --provider mock --out <dir>` (log: session scratchpad doc001.log)",
+      "Remaining: re-check after EVAL-004/benchmark freeze and the SEC-015 test-PR run (dependencies)",
+      "2026-12-14T18:00:00Z: README status block points to the primary results (evaluation/results/benchmark-primary-stock/, docs/REPORT.md), test count updated from an actual run: `LLM_PROVIDER=mock python -m pytest -p no:cacheprovider` -> 371 passed, 2 deselected",
+      "2026-12-14T18:00:00Z: START_HERE devtools section updated for the implemented chapter-02 CLI (authorize/accept/revoke/run --adapter mock/monitor/pause/resume/stop/report; propose still PLANNED, exit 2 as documented); re-run: chapters, run --dry-run, tickets --ready, monitor -> exit 0",
+      "Note: depends on SEC-015 (test PR run by the owner); README GitHub workflow section to be re-checked after it"
+    ]
+  },
+  "authorization": {
+    "state": "authorized",
+    "approval_reference": "owner acceptance, Claude Code chat 2026-12-15",
+    "revision_hash": null,
+    "expires_at": null
+  },
+  "blocking_reasons": [],
+  "attempt_count": 1,
+  "retry_limit": 3,
+  "reviewer_results": [],
+  "commit_hashes": [],
+  "created_at": "2026-12-13T10:15:00Z",
+  "updated_at": "2026-12-14T18:00:00Z",
+  "notes": "Docs updated 2026-12-13 for the owner's Intel Mac and the D-011/D-012 state; non-help commands still to be executed manually by the owner before release.\n2026-12-15: owner acceptance reverted to review by Claude: DOC-001 depends on SEC-015 (not yet done); Claude wrongly included it in the acceptance command. Owner re-accepts after SEC-015."
+}

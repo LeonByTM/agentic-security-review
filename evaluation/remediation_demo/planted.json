@@ -1,0 +1,147 @@
+{
+  "description": "Remediation demo set (SEC-016/017/018 illustration). Bugs planted by the project authors; NOT a benchmark. Never put this file in model context.",
+  "line_tolerance": 5,
+  "bugs": [
+    {
+      "id": "notes-idor",
+      "case": "notes_app",
+      "path": "app.py",
+      "line": 53,
+      "categories": [
+        "missing_object_authorization"
+      ],
+      "scanner_detectable": false
+    },
+    {
+      "id": "notes-sqli",
+      "case": "notes_app",
+      "path": "app.py",
+      "line": 63,
+      "categories": [
+        "sql_injection"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "notes-debug",
+      "case": "notes_app",
+      "path": "app.py",
+      "line": 85,
+      "categories": [
+        "debug_mode"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "backup-cmdi",
+      "case": "backup_tool",
+      "path": "backup.py",
+      "line": 21,
+      "categories": [
+        "command_injection"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "backup-tar",
+      "case": "backup_tool",
+      "path": "backup.py",
+      "line": 36,
+      "categories": [
+        "path_traversal"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "account-md5",
+      "case": "account_service",
+      "path": "accounts.py",
+      "line": 15,
+      "categories": [
+        "weak_crypto"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "account-random",
+      "case": "account_service",
+      "path": "accounts.py",
+      "line": 34,
+      "categories": [
+        "insecure_randomness"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "account-secret",
+      "case": "account_service",
+      "path": "accounts.py",
+      "line": 7,
+      "categories": [
+        "hardcoded_secret"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "portal-traversal",
+      "case": "file_portal",
+      "path": "portal.py",
+      "line": 23,
+      "categories": [
+        "path_traversal"
+      ],
+      "scanner_detectable": false
+    },
+    {
+      "id": "portal-pickle",
+      "case": "file_portal",
+      "path": "portal.py",
+      "line": 33,
+      "categories": [
+        "unsafe_deserialization"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "preview-tls",
+      "case": "link_preview",
+      "path": "preview.py",
+      "line": 14,
+      "categories": [
+        "tls_verification_disabled"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "preview-ssrf",
+      "case": "link_preview",
+      "path": "preview.py",
+      "line": 20,
+      "categories": [
+        "ssrf"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "report-yaml",
+      "case": "report_builder",
+      "path": "reports.py",
+      "line": 8,
+      "categories": [
+        "unsafe_deserialization",
+        "code_execution"
+      ],
+      "scanner_detectable": true
+    },
+    {
+      "id": "report-eval",
+      "case": "report_builder",
+      "path": "reports.py",
+      "line": 25,
+      "categories": [
+        "code_execution"
+      ],
+      "scanner_detectable": true
+    }
+  ]
+}

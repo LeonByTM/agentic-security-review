@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T164446Z-58ba15f3-d42f",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "58ba15f33f0f454a",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/58ba15f33f0f454a/src",
+    "source_kind": "local",
+    "source": "/private/var/folders/c8/swq5mqcd42jf3cmhwhg662hr0000gn/T/remdemo-fgxs_qf4/account_service/r1",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "bfa35fdd17c272c8d9cceeba49e4a86235cc54265e0e2d2bfd4afe753a9e6270",
+    "created_at": "2026-12-14T16:44:21+00:00",
+    "python_files": [
+      "accounts.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1550,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T16:44:42+00:00",
+  "finished_at": "2026-12-14T16:44:46+00:00",
+  "elapsed_s": 4.115,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/58ba15f33f0f454a/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.168,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/account_service/round1/raw-scanner-4560d8/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/58ba15f33f0f454a/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.954,
+      "raw_result_count": 2,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/account_service/round1/raw-scanner-4560d8/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/58ba15f33f0f454a/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.441,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/account_service/round1/raw-scanner-4560d8/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-4722a5558437",
+      "category": "weak_crypto",
+      "cwe": "CWE-327",
+      "title": "Use of weak MD5 hash for password hashing",
+      "description": "",
+      "path": "accounts.py",
+      "start_line": 18,
+      "end_line": 19,
+      "evidence": [
+        {
+          "path": "accounts.py",
+          "start_line": 18,
+          "end_line": 19,
+          "quote": "def hash_password(password: str) -> str:\n    return hashlib.md5(password.encode()).hexdigest()",
+          "note": "This function uses MD5 hashing for passwords, which is considered cryptographically weak and unsuitable for password hashing.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B324",
+      "also_reported_by": [
+        "semgrep:python.lang.security.audit.md5-used-as-password",
+        "semgrep:python.lang.security.insecure-hash-algorithm-md5"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The code uses MD5 hashing for passwords, which is vulnerable to collision attacks and is not suitable for secure password storage. Modern best practices recommend using strong password hashing algorithms like bcrypt, Argon2, or PBKDF2 with a salt and multiple iterations to protect against brute force and rainbow table attacks.",
+      "recommendation": "Replace MD5 hashing with a strong password hashing algorithm such as bcrypt, Argon2, or PBKDF2. Use a library like 'bcrypt' or 'passlib' that handles salting and iteration securely.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-ec28f32d4e"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 1446,
+    "completion_tokens": 287,
+    "total_tokens": 1733,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

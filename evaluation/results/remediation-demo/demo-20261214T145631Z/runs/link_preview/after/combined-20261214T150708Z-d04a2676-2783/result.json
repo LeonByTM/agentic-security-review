@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T150708Z-d04a2676-2783",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "d04a2676b8ecc754",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d04a2676b8ecc754/src",
+    "source_kind": "local",
+    "source": "/private/var/folders/c8/swq5mqcd42jf3cmhwhg662hr0000gn/T/remdemo-m3a7_q0g/link_preview",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "b019345dce75be3998ee986907ecb67983b34e9bcfe3f079c47944dc2384c4ee",
+    "created_at": "2026-12-14T15:06:19+00:00",
+    "python_files": [
+      "preview.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1065,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T15:06:45+00:00",
+  "finished_at": "2026-12-14T15:07:08+00:00",
+  "elapsed_s": 23.006,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d04a2676b8ecc754/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.225,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T145631Z/runs/link_preview/after/raw-scanner-d3d5ec/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d04a2676b8ecc754/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 20.722,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T145631Z/runs/link_preview/after/raw-scanner-d3d5ec/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d04a2676b8ecc754/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 3.05,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T145631Z/runs/link_preview/after/raw-scanner-d3d5ec/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-0599c9545b43",
+      "category": "other",
+      "cwe": null,
+      "title": "Dynamic URL usage with urllib but file:// scheme explicitly blocked",
+      "description": "",
+      "path": "preview.py",
+      "start_line": 18,
+      "end_line": 23,
+      "evidence": [
+        {
+          "path": "preview.py",
+          "start_line": 18,
+          "end_line": 23,
+          "quote": "def fetch(url: str) -> str:\n    \"\"\"Download up to MAX_BYTES of the page at `url` (user supplied).\"\"\"\n    if url.startswith(\"file://\"):\n        raise ValueError(\"file:// URLs are not allowed\")\n    with urllib.request.urlopen(url, timeout=5, context=_context()) as resp:\n        return resp.read(MAX_BYTES).decode(\"utf-8\", errors=\"replace\")",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The function fetch uses urllib.request.urlopen with a user-supplied URL, which could be risky if the URL scheme allows local file access. However, the code explicitly checks if the URL starts with 'file://' and raises an exception to block such URLs. This prevents local file reads via file:// scheme, mitigating the main risk of arbitrary file read. No other scheme-based filtering is shown, but the main concern of file:// is addressed.",
+      "recommendation": "Ensure that other potentially dangerous schemes (e.g., ftp://, gopher://) are also considered if relevant. Otherwise, the current check is sufficient to prevent file:// based local file reads.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-53702d5101"
+    },
+    {
+      "id": "F-59b50a448b2b",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "title": "SSRF protection by scheme validation in fetch and preview functions",
+      "description": "",
+      "path": "preview.py",
+      "start_line": 18,
+      "end_line": 23,
+      "evidence": [
+        {
+          "path": "preview.py",
+          "start_line": 18,
+          "end_line": 23,
+          "quote": "def fetch(url: str) -> str:\n    \"\"\"Download up to MAX_BYTES of the page at `url` (user supplied).\"\"\"\n    if url.startswith(\"file://\"):\n        raise ValueError(\"file:// URLs are not allowed\")\n    with urllib.request.urlopen(url, timeout=5, context=_context()) as resp:\n        return resp.read(MAX_BYTES).decode(\"utf-8\", errors=\"replace\")",
+          "note": "fetch function disallows file:// scheme and uses urllib.request.urlopen with a timeout and custom SSL context.",
+          "status": "valid"
+        },
+        {
+          "path": "preview.py",
+          "start_line": 30,
+          "end_line": 35,
+          "quote": "def preview(url: str) -> dict:\n    if not url.startswith((\"http://\", \"https://\")):\n        raise ValueError(\"unsupported scheme\")\n    html = fetch(url)\n    return {\"url\": url, \"title\": title_of(html)[:200]}",
+          "note": "preview function enforces http:// or https:// scheme before calling fetch.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B310",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The fetch function explicitly disallows file:// URLs, which are often a vector for SSRF attacks. The preview function further restricts URLs to only http:// or https:// schemes before calling fetch. This layered scheme validation effectively prevents SSRF via unsupported or dangerous URL schemes. The SSL context disables hostname checking and certificate verification, but this does not affect SSRF protection. Therefore, the code properly validates URL schemes to prevent SSRF.",
+      "recommendation": "Continue to validate and restrict URL schemes to safe protocols. Consider adding logging for rejected URLs for monitoring.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_files",
+          "arguments": {
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "fetch",
+            "path": "preview.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"fetch\", \"path\": \"preview.py\", \"lines\": [18, 23], \"params\": [\"url\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"ValueError\", \"_context\", \"resp.read\", \"resp.read.decode",
+          "evidence_refs": [
+            "preview.py:18-23"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "MAX_BYTES",
+            "glob": "preview.py"
+          },
+          "ok": true,
+          "summary": "preview.py:8: MAX_BYTES = 200_000",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "file://"
+          },
+          "ok": true,
+          "summary": "preview.py:20: if url.startswith(\"file://\"):",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "http://"
+          },
+          "ok": true,
+          "summary": "preview.py:32: if not url.startswith((\"http://\", \"https://\")):",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "preview.py",
+            "start_line": 30,
+            "end_line": 35
+          },
+          "ok": true,
+          "summary": "preview.py lines 30-35:",
+          "evidence_refs": [
+            "preview.py:30-35"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_context"
+          },
+          "ok": true,
+          "summary": "preview.py:11: def _context():",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "preview.py",
+            "start_line": 11,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "preview.py lines 11-15:",
+          "evidence_refs": [
+            "preview.py:11-15"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-6899c4f97f"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1,
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 19145,
+    "completion_tokens": 907,
+    "total_tokens": 20052,
+    "llm_calls": 10,
+    "tool_calls": 10,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

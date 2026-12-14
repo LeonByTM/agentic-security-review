@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T091335Z-e76e79bf-b16f",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "e76e79bf9856bc72",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/e76e79bf9856bc72/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a05",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2d14c7387d947e4c4ef56b90611d660be494b3acf1907433999f09f84fb679e8",
+    "created_at": "2026-12-14T09:13:10+00:00",
+    "python_files": [
+      "hr/__init__.py",
+      "hr/models.py",
+      "hr/permissions.py",
+      "hr/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2291,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:13:34+00:00",
+  "finished_at": "2026-12-14T09:13:35+00:00",
+  "elapsed_s": 0.582,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "hr/__init__.py",
+      "hr/models.py",
+      "hr/permissions.py",
+      "hr/views.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1356,
+    "completion_tokens": 6,
+    "total_tokens": 1362,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

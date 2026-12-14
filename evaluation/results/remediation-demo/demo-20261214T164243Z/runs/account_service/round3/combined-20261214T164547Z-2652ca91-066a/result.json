@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T164547Z-2652ca91-066a",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "2652ca912c200dac",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2652ca912c200dac/src",
+    "source_kind": "local",
+    "source": "/private/var/folders/c8/swq5mqcd42jf3cmhwhg662hr0000gn/T/remdemo-fgxs_qf4/account_service/r3",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "55b55620071340336d7613f714d937712624ed35da6c6789d791947cb6c3b49c",
+    "created_at": "2026-12-14T16:45:21+00:00",
+    "python_files": [
+      "accounts.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2010,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T16:45:43+00:00",
+  "finished_at": "2026-12-14T16:45:47+00:00",
+  "elapsed_s": 3.829,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2652ca912c200dac/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.206,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/account_service/round3/raw-scanner-297d62/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2652ca912c200dac/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 17.709,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/account_service/round3/raw-scanner-297d62/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2652ca912c200dac/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.57,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/account_service/round3/raw-scanner-297d62/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-b5860702f9d7",
+      "category": "other",
+      "cwe": null,
+      "title": "Unreachable code after return statement in reset_password function",
+      "description": "",
+      "path": "accounts.py",
+      "start_line": 63,
+      "end_line": 65,
+      "evidence": [
+        {
+          "path": "accounts.py",
+          "start_line": 55,
+          "end_line": 65,
+          "quote": "def reset_password(token: str, new_password: str) -> bool:\n    entry = _reset_tokens.pop(token, None)\n    if entry is None:\n        return False\n    username, expires = entry\n    if time.time() > expires:\n        return False\n    _users[username][\"password\"] = hash_password(new_password)\n    return True\n\n    return True",
+          "note": "The last return True on line 65 is unreachable due to the previous return True on line 63.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.maintainability.code-after-unconditional-return",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code after the return statement on line 63 will never be executed, which is a maintainability issue but not a security vulnerability. The function correctly checks the token and expiration before resetting the password.",
+      "recommendation": "Remove the unreachable return statement on line 65 to clean up the code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-71671bd6e6"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 1522,
+    "completion_tokens": 248,
+    "total_tokens": 1770,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

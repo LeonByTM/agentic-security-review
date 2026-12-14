@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T095813Z-6321f611-69e7",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "6321f6113f1aa6ba",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/6321f6113f1aa6ba/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p19",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "a3f944d1f914695d23bb1c53f1c2f7e9fc7db8728a23070594ed8bf3c2f1361f",
+    "created_at": "2026-12-14T09:57:41+00:00",
+    "python_files": [
+      "exports/__init__.py",
+      "exports/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 790,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 2,
+    "python_file_count": 2,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:58:08+00:00",
+  "finished_at": "2026-12-14T09:58:13+00:00",
+  "elapsed_s": 4.708,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/6321f6113f1aa6ba/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.202,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p19/raw-scanner-ecd888/bandit.json",
+      "scanned_paths": 2,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/6321f6113f1aa6ba/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.309,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p19/raw-scanner-ecd888/semgrep-stock.json",
+      "scanned_paths": 2,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/6321f6113f1aa6ba/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.246,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p19/raw-scanner-ecd888/semgrep-custom.json",
+      "scanned_paths": 2,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-d87ffb63495f",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal protection in delete_export function",
+      "description": "",
+      "path": "exports/views.py",
+      "start_line": 13,
+      "end_line": 24,
+      "evidence": [
+        {
+          "path": "exports/views.py",
+          "start_line": 16,
+          "end_line": 23,
+          "quote": "    name = request.POST.get(\"name\", \"\")\n    user_dir = EXPORT_ROOT / str(request.user.pk)\n    candidate = (user_dir / name).resolve()\n    if not candidate.is_relative_to(user_dir):\n        return HttpResponseBadRequest(\"invalid export name\")\n    target = os.path.join(user_dir, unquote(name))\n    if os.path.isfile(target):\n        os.remove(target)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The delete_export function takes a filename from user input (request.POST), constructs a path under a user-specific directory, and resolves it to an absolute path. It then checks if the resolved path is within the user directory using is_relative_to, which prevents path traversal attacks. Only if this check passes does it proceed to remove the file. This is a proper canonicalization and containment check preventing path traversal.",
+      "recommendation": "Continue to use path resolution and containment checks like is_relative_to to prevent path traversal vulnerabilities.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-53ac3fb482"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 2,
+    "files_scanned": 2,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 1544,
+    "completion_tokens": 278,
+    "total_tokens": 1822,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

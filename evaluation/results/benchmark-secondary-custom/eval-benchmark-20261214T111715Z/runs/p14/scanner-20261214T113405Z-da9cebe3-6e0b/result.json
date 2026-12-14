@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "run_id": "scanner-20261214T113405Z-da9cebe3-6e0b",
+  "mode": "scanner",
+  "status": "completed",
+  "status_detail": "all scanners completed",
+  "snapshot": {
+    "snapshot_id": "da9cebe368361e73",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p14",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "474469b8b193efc2a10b3e071ab6d721a8bc21ba6917a6e5b01fe362e68b0cc3",
+    "created_at": "2026-12-14T09:46:14+00:00",
+    "python_files": [
+      "browse/__init__.py",
+      "browse/guards.py",
+      "browse/listing.py",
+      "browse/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1122,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:33:40+00:00",
+  "finished_at": "2026-12-14T11:34:05+00:00",
+  "elapsed_s": 24.589,
+  "config": {
+    "provider": "mock",
+    "base_url_host": null,
+    "model_name": "mock",
+    "allow_paid_api": true,
+    "endpoint_is_free": true,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": null,
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.281,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-secondary-custom/eval-benchmark-20261214T111715Z/runs/p14/raw-scanner-dd8167/bandit.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 19.52,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-secondary-custom/eval-benchmark-20261214T111715Z/runs/p14/raw-scanner-dd8167/semgrep-stock.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.959,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-secondary-custom/eval-benchmark-20261214T111715Z/runs/p14/raw-scanner-dd8167/semgrep-custom.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    }
+  ],
+  "findings": [],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "cost_usd": 0.0,
+    "cost_kind": "zero_local"
+  },
+  "errors": [],
+  "illustrative": false
+}

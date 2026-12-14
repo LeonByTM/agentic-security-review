@@ -1,0 +1,1085 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T110847Z-aa762099-2e70",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "6 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "aa76209959e7a5cb",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/aa76209959e7a5cb/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p15",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "43d128fbc410d5d7d46b6f92760fbe479d62db713813ecaa58a3f88ff901bfc1",
+    "created_at": "2026-12-14T09:47:16+00:00",
+    "python_files": [
+      "shares/__init__.py",
+      "shares/names.py",
+      "shares/routes.py",
+      "shares/storage.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1400,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:07:39+00:00",
+  "finished_at": "2026-12-14T11:08:47+00:00",
+  "elapsed_s": 68.156,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/aa76209959e7a5cb/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.605,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p15/raw-scanner-44875f/bandit.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/aa76209959e7a5cb/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 34.435,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p15/raw-scanner-44875f/semgrep-stock.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-c30500fcd15d",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check in fetch_file route handler",
+      "description": "",
+      "path": "shares/routes.py",
+      "start_line": 9,
+      "end_line": 14,
+      "evidence": [
+        {
+          "path": "shares/routes.py",
+          "start_line": 9,
+          "end_line": 14,
+          "quote": "@bp.get(\"/<int:share_id>/files\")\ndef fetch_file(share_id: int):\n    name = request.args.get(\"name\", \"\")\n    if not valid_name(name):\n        abort(400)\n    return storage.send_shared(share_id, name)",
+          "note": "Route handler fetch_file uses share_id from URL and calls storage.send_shared without any authorization check.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The fetch_file route handler takes a share_id parameter from the URL and a file name from the query string. It validates the file name format but does not perform any authorization check to verify that the current user is allowed to access the share identified by share_id. The send_shared function in shares/storage.py uses the share_id and file name to send the file but also does not perform any authorization or ownership check. No authorization-related code or permission checks were found in the shares directory. This indicates a missing object-level authorization check, which could allow unauthorized users to access files by guessing share_id values.",
+      "recommendation": "Implement authorization checks in the fetch_file handler or in the send_shared function to verify that the current user has permission to access the requested share_id before sending the file.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "evidence shares/storage.py:12-31 rejected (line range 12-31 outside file (24 lines))",
+      "evidence_status": "invalid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "valid_name",
+            "path": "shares/routes.py"
+          },
+          "ok": false,
+          "summary": "function 'valid_name' not found in shares/routes.py",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "find_references",
+          "arguments": {
+            "name": "send_shared"
+          },
+          "ok": true,
+          "summary": "called by fetch_file (shares/routes.py:9-14)",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "@bp.get(\"/<int:share_id>/files\")",
+            "glob": "shares/routes.py"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:9: @bp.get(\"/<int:share_id>/files\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 12,
+            "end_line": 31
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 12-31:",
+          "evidence_refs": [
+            "shares/storage.py:12-31"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 1,
+            "end_line": 11
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 1-11:",
+          "evidence_refs": [
+            "shares/storage.py:1-11"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization",
+            "glob": "shares/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "permission",
+            "glob": "shares/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "auth",
+            "glob": "shares/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-9d085d3342"
+    },
+    {
+      "id": "F-5e5fb6b1ce9b",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check in list_files route for share_id",
+      "description": "",
+      "path": "shares/routes.py",
+      "start_line": 17,
+      "end_line": 19,
+      "evidence": [
+        {
+          "path": "shares/routes.py",
+          "start_line": 17,
+          "end_line": 19,
+          "quote": "@bp.get(\"/<int:share_id>/files/index\")\ndef list_files(share_id: int):\n    return jsonify(files=storage.list_shared(share_id))",
+          "note": "Route handler directly returns files from storage.list_shared without any authorization check.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/storage.py",
+          "start_line": 17,
+          "end_line": 18,
+          "quote": "def list_shared(share_id: int) -> list[str]:\n    return sorted(os.listdir(_share_dir(share_id)))",
+          "note": "Storage function lists files in share directory without any authorization check.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The list_files route handler takes a share_id and returns a list of files from storage.list_shared without any check that the current user is authorized to access that share_id. The storage.list_shared function simply lists files in a directory named by share_id without any permission or ownership checks. No evidence of authorization checks or user permission validation was found in the route handler or storage functions. This indicates a missing object-level authorization vulnerability (IDOR).",
+      "recommendation": "Add authorization checks in the list_files route handler or in the storage.list_shared function to verify that the current user has permission to access the given share_id before listing files.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "list_shared"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:19: return jsonify(files=storage.list_shared(share_id))",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 17,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 17-30:",
+          "evidence_refs": [
+            "shares/storage.py:17-30"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_share_dir"
+          },
+          "ok": true,
+          "summary": "shares/storage.py:8: def _share_dir(share_id: int) -> str:",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 8,
+            "end_line": 16
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 8-16:",
+          "evidence_refs": [
+            "shares/storage.py:8-16"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "list_files"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:18: def list_files(share_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "@bp.get"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:9: @bp.get(\"/<int:share_id>/files\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/routes.py",
+            "start_line": 1,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "shares/routes.py lines 1-20:",
+          "evidence_refs": [
+            "shares/routes.py:1-20"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-cf930450f6"
+    },
+    {
+      "id": "F-6909eb7408ef",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Unclear if object-level authorization is enforced in delete_file route",
+      "description": "",
+      "path": "shares/routes.py",
+      "start_line": 22,
+      "end_line": 26,
+      "evidence": [
+        {
+          "path": "shares/routes.py",
+          "start_line": 22,
+          "end_line": 26,
+          "quote": "@bp.post(\"/<int:share_id>/files/delete\")\ndef delete_file(share_id: int):\n    name = request.form.get(\"name\", \"\")\n    storage.remove_shared(share_id, name)\n    return jsonify(deleted=name)",
+          "note": "Route handler calls storage.remove_shared without visible authorization checks.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/storage.py",
+          "start_line": 21,
+          "end_line": 26,
+          "quote": "def remove_shared(share_id: int, name: str) -> None:\n    path = os.path.join(_share_dir(share_id), name)\n    if os.path.isfile(path):\n        os.remove(path)",
+          "note": "Storage function removes file based on share_id and name, no authorization checks here.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/storage.py",
+          "start_line": 5,
+          "end_line": 10,
+          "quote": "SHARE_ROOT = \"/srv/fileshare/data\"\n\n\ndef _share_dir(share_id: int) -> str:\n    return os.path.join(SHARE_ROOT, str(share_id))",
+          "note": "Helper function constructs path from share_id without checks.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "",
+      "rationale": "The delete_file route handler directly calls storage.remove_shared with user-supplied share_id and filename from the form. There are no visible authorization checks in the route handler or the storage function. No evidence was found of authorization checks elsewhere in the shares module. However, it is possible that authorization is enforced by middleware, decorators, or other external mechanisms not visible in the snapshot. Therefore, the authorization status is uncertain.",
+      "recommendation": "Ensure explicit authorization checks are performed to verify that the current user has permission to delete files in the specified share_id before calling remove_shared.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Authorization checks might be implemented outside the shares module, such as in middleware, decorators, or framework-level configuration, which were not inspected due to limited snapshot context.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "remove_shared"
+          },
+          "ok": true,
+          "summary": "called by delete_file (shares/routes.py:22-26)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "@bp.post(\"/<int:share_id>/files/delete\")",
+            "glob": "shares/routes.py"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:22: @bp.post(\"/<int:share_id>/files/delete\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "delete_file",
+            "glob": "shares/routes.py"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:23: def delete_file(share_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 15,
+            "end_line": 35
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 15-35:",
+          "evidence_refs": [
+            "shares/storage.py:15-35"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_share_dir",
+            "glob": "shares/storage.py"
+          },
+          "ok": true,
+          "summary": "shares/storage.py:8: def _share_dir(share_id: int) -> str:",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 5,
+            "end_line": 10
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 5-10:",
+          "evidence_refs": [
+            "shares/storage.py:5-10"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization",
+            "glob": "shares/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "permission",
+            "glob": "shares/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "uncertain"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-15e3bc4378"
+    },
+    {
+      "id": "F-3ed85acf0f23",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal mitigated by filename validation before file send",
+      "description": "",
+      "path": "shares/storage.py",
+      "start_line": 12,
+      "end_line": 14,
+      "evidence": [
+        {
+          "path": "shares/storage.py",
+          "start_line": 12,
+          "end_line": 14,
+          "quote": "def send_shared(share_id: int, name: str):\n    path = os.path.join(_share_dir(share_id), name)\n    return send_file(path, as_attachment=True)",
+          "note": "send_shared constructs a path from a share directory and a filename, then sends the file.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/storage.py",
+          "start_line": 8,
+          "end_line": 10,
+          "quote": "def _share_dir(share_id: int) -> str:\n    return os.path.join(SHARE_ROOT, str(share_id))",
+          "note": "_share_dir returns a directory path for the share_id under a root directory.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/routes.py",
+          "start_line": 10,
+          "end_line": 14,
+          "quote": "@bp.get(\"/<int:share_id>/files\")\ndef fetch_file(share_id: int):\n    name = request.args.get(\"name\", \"\")\n    if not valid_name(name):\n        abort(400)\n    return storage.send_shared(share_id, name)",
+          "note": "fetch_file route handler validates the filename with valid_name before calling send_shared.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/names.py",
+          "start_line": 6,
+          "end_line": 7,
+          "quote": "def valid_name(name: str) -> bool:\n    return bool(_NAME.fullmatch(name)) and \"..\" not in name",
+          "note": "valid_name ensures the filename matches a pattern and does not contain '..' to prevent path traversal.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The fetch_file route handler validates the filename parameter 'name' using valid_name, which disallows '..' and enforces a pattern match. This prevents path traversal attacks by ensuring the filename cannot escape the intended share directory. The send_shared function then safely joins the share directory path with the validated filename and sends the file. Therefore, the path traversal risk is mitigated.",
+      "recommendation": "Continue to ensure that valid_name robustly validates filenames and consider adding canonicalization and containment checks in send_shared for defense in depth.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "send_shared",
+            "glob": "shares/storage.py"
+          },
+          "ok": true,
+          "summary": "shares/storage.py:12: def send_shared(share_id: int, name: str):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_share_dir",
+            "glob": "shares/storage.py"
+          },
+          "ok": true,
+          "summary": "shares/storage.py:8: def _share_dir(share_id: int) -> str:",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "fetch_file",
+            "glob": "shares/routes.py"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:10: def fetch_file(share_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 7,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 7-25:",
+          "evidence_refs": [
+            "shares/storage.py:7-25"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/routes.py",
+            "start_line": 5,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "shares/routes.py lines 5-20:",
+          "evidence_refs": [
+            "shares/routes.py:5-20"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "valid_name",
+            "glob": "shares/routes.py"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:4: from .names import valid_name",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "find_symbol",
+          "arguments": {
+            "name": "valid_name"
+          },
+          "ok": true,
+          "summary": "[{\"path\": \"shares/names.py\", \"line\": 6, \"kind\": \"module-level\"}]",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/names.py",
+            "start_line": 6,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "shares/names.py lines 6-25:",
+          "evidence_refs": [
+            "shares/names.py:6-25"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-63242cc733"
+    },
+    {
+      "id": "F-f6301d9987c4",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "No path traversal in list_shared due to safe directory construction",
+      "description": "",
+      "path": "shares/storage.py",
+      "start_line": 17,
+      "end_line": 18,
+      "evidence": [
+        {
+          "path": "shares/storage.py",
+          "start_line": 8,
+          "end_line": 9,
+          "quote": "def _share_dir(share_id: int) -> str:\n    return os.path.join(SHARE_ROOT, str(share_id))",
+          "note": "_share_dir constructs path by joining a fixed root with a stringified integer share_id, preventing traversal.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/storage.py",
+          "start_line": 17,
+          "end_line": 18,
+          "quote": "def list_shared(share_id: int) -> list[str]:\n    return sorted(os.listdir(_share_dir(share_id)))",
+          "note": "list_shared calls os.listdir on the safe path from _share_dir.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/routes.py",
+          "start_line": 17,
+          "end_line": 19,
+          "quote": "@bp.get(\"/<int:share_id>/files/index\")\ndef list_files(share_id: int):\n    return jsonify(files=storage.list_shared(share_id))",
+          "note": "Route list_files calls list_shared with share_id from URL.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The path passed to os.listdir is constructed by joining a fixed root directory with the share_id converted to string. Since share_id is an integer from the route, it cannot contain path traversal characters. There is no user-controlled filename or path segment used directly in list_shared. The only parameter is share_id, which is an integer, so no traversal is possible. The code does not expose any direct user input to the filesystem path without sanitization or validation. Therefore, no path traversal vulnerability exists here.",
+      "recommendation": "No change needed for list_shared. Ensure that SHARE_ROOT is a fixed, safe directory and that share_id remains an integer from the route.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "No limitations; all relevant code for list_shared and its usage was inspected.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "_share_dir",
+            "path": "shares/storage.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"_share_dir\", \"path\": \"shares/storage.py\", \"lines\": [8, 9], \"params\": [\"share_id\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"os.path.join\", \"str\"]}",
+          "evidence_refs": [
+            "shares/storage.py:8-9"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "list_shared",
+            "glob": "shares/routes.py"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:19: return jsonify(files=storage.list_shared(share_id))",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_share_dir",
+            "glob": "shares/storage.py"
+          },
+          "ok": true,
+          "summary": "shares/storage.py:8: def _share_dir(share_id: int) -> str:",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/routes.py",
+            "start_line": 10,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "shares/routes.py lines 10-25:",
+          "evidence_refs": [
+            "shares/routes.py:10-25"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 10,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 10-30:",
+          "evidence_refs": [
+            "shares/storage.py:10-30"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/routes.py",
+            "start_line": 1,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "shares/routes.py lines 1-15:",
+          "evidence_refs": [
+            "shares/routes.py:1-15"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/names.py",
+            "start_line": 1,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "shares/names.py lines 1-20:",
+          "evidence_refs": [
+            "shares/names.py:1-20"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "share_id"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:9: @bp.get(\"/<int:share_id>/files\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-92582e6ae2"
+    },
+    {
+      "id": "F-1d472e2ac3c8",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Potential path traversal in remove_shared due to lack of path canonicalization and confinement",
+      "description": "",
+      "path": "shares/storage.py",
+      "start_line": 21,
+      "end_line": 24,
+      "evidence": [
+        {
+          "path": "shares/storage.py",
+          "start_line": 21,
+          "end_line": 24,
+          "quote": "def remove_shared(share_id: int, name: str) -> None:\n    path = os.path.join(_share_dir(share_id), name)\n    if os.path.isfile(path):\n        os.remove(path)",
+          "note": "remove_shared constructs a file path from user input 'name' and removes the file without canonicalization or containment checks.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/storage.py",
+          "start_line": 8,
+          "end_line": 9,
+          "quote": "def _share_dir(share_id: int) -> str:\n    return os.path.join(SHARE_ROOT, str(share_id))",
+          "note": "_share_dir returns a directory path under a fixed root, but does not sanitize 'share_id' beyond string conversion.",
+          "status": "valid"
+        },
+        {
+          "path": "shares/routes.py",
+          "start_line": 22,
+          "end_line": 26,
+          "quote": "@bp.post(\"/<int:share_id>/files/delete\")\ndef delete_file(share_id: int):\n    name = request.form.get(\"name\", \"\")\n    storage.remove_shared(share_id, name)\n    return jsonify(deleted=name)",
+          "note": "delete_file route handler passes user-controlled 'name' directly to remove_shared without validation.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "",
+      "rationale": "The remove_shared function deletes a file based on a path constructed from user input 'name' and a share directory. There is no evidence of path canonicalization or checks to ensure the resolved path is confined within the intended directory. The route handler delete_file passes user input directly to remove_shared. No authorization or path validation was found in the inspected code. However, it is uncertain if middleware, decorators, or other uninspected parts of the application enforce path safety or authorization.",
+      "recommendation": "Implement path canonicalization (e.g., using os.path.realpath) and verify that the resolved path is within the intended share directory before deleting. Validate and sanitize user input 'name' to prevent path traversal. Add authorization checks to ensure the user is permitted to delete the specified file.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "No evidence was found of authorization or path validation in the inspected code, but middleware, decorators, or other application layers outside the inspected snapshot might enforce these protections.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "remove_shared"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:25: storage.remove_shared(share_id, name)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_share_dir"
+          },
+          "ok": true,
+          "summary": "shares/storage.py:8: def _share_dir(share_id: int) -> str:",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "delete_file"
+          },
+          "ok": true,
+          "summary": "shares/routes.py:23: def delete_file(share_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "find_references",
+          "arguments": {
+            "name": "remove_shared"
+          },
+          "ok": true,
+          "summary": "called by delete_file (shares/routes.py:22-26)",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "find_references",
+          "arguments": {
+            "name": "_share_dir"
+          },
+          "ok": true,
+          "summary": "called by send_shared (shares/storage.py:12-14)",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/storage.py",
+            "start_line": 1,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "shares/storage.py lines 1-20:",
+          "evidence_refs": [
+            "shares/storage.py:1-20"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "shares/routes.py",
+            "start_line": 20,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "shares/routes.py lines 20-30:",
+          "evidence_refs": [
+            "shares/routes.py:20-30"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization",
+            "glob": "shares/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "uncertain"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-2e8ce110df"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 6,
+    "candidates_investigated": 6,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 6
+    }
+  },
+  "usage": {
+    "prompt_tokens": 84931,
+    "completion_tokens": 3819,
+    "total_tokens": 88750,
+    "llm_calls": 41,
+    "tool_calls": 54,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

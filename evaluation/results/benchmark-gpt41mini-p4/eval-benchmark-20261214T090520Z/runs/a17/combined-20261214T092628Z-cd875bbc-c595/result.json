@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T092628Z-cd875bbc-c595",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "cd875bbc5bc36e08",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/cd875bbc5bc36e08/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a17",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0c8e3a82b61b9df2c71bcaea5310a69ac8a381a549036aa580cebf097cb48508",
+    "created_at": "2026-12-14T09:25:29+00:00",
+    "python_files": [
+      "projects/__init__.py",
+      "projects/models.py",
+      "projects/queries.py",
+      "projects/routes.py",
+      "projects/services.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1983,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:26:05+00:00",
+  "finished_at": "2026-12-14T09:26:28+00:00",
+  "elapsed_s": 23.161,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/cd875bbc5bc36e08/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.182,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a17/raw-scanner-1ae23d/bandit.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/cd875bbc5bc36e08/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.482,
+      "raw_result_count": 1,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a17/raw-scanner-1ae23d/semgrep-stock.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/cd875bbc5bc36e08/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.289,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a17/raw-scanner-1ae23d/semgrep-custom.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-62911572b36f",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Authorization check present in manageable_projects for archive_project",
+      "description": "",
+      "path": "projects/services.py",
+      "start_line": 10,
+      "end_line": 16,
+      "evidence": [
+        {
+          "path": "projects/services.py",
+          "start_line": 10,
+          "end_line": 16,
+          "quote": "def archive_project(project_id: int) -> Project:\n    project = manageable_projects(current_user).filter(Project.id == project_id).first()\n    if project is None:\n        abort(404)\n    project.archived_at = datetime.now(timezone.utc)\n    db.session.commit()\n    return project",
+          "note": "archive_project uses manageable_projects(current_user) to filter projects accessible to the current user.",
+          "status": "valid"
+        },
+        {
+          "path": "projects/routes.py",
+          "start_line": 9,
+          "end_line": 13,
+          "quote": "@bp.post(\"/projects/<int:project_id>/archive\")\n@login_required\ndef archive(project_id: int):\n    project = services.archive_project(project_id)\n    return jsonify(id=project.id, archived_at=project.archived_at.isoformat())",
+          "note": "The route requires login and calls archive_project, which uses manageable_projects for authorization.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The archive_project function retrieves the project using manageable_projects(current_user), which filters projects based on the current user's membership and role. This ensures that only projects the user is authorized to manage can be archived. The route handler is protected by @login_required, ensuring the user is authenticated. Therefore, authorization is enforced before the project is archived.",
+      "recommendation": "Maintain the use of manageable_projects for authorization checks. Consider adding explicit comments to clarify the authorization logic for future maintainers.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "evidence projects/queries.py:10-20 rejected (line range 10-20 outside file (17 lines))",
+      "evidence_status": "invalid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "archive_project"
+          },
+          "ok": true,
+          "summary": "called by archive (projects/routes.py:9-13)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "manageable_projects"
+          },
+          "ok": true,
+          "summary": "projects/queries.py:10: def manageable_projects(user):",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "archive"
+          },
+          "ok": true,
+          "summary": "projects/models.py:15: archived_at = db.Column(db.DateTime(timezone=True))",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/routes.py",
+            "start_line": 7,
+            "end_line": 17
+          },
+          "ok": true,
+          "summary": "projects/routes.py lines 7-17:",
+          "evidence_refs": [
+            "projects/routes.py:7-17"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/queries.py",
+            "start_line": 5,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "projects/queries.py lines 5-15:",
+          "evidence_refs": [
+            "projects/queries.py:5-15"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/queries.py",
+            "start_line": 16,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "projects/queries.py lines 16-20:",
+          "evidence_refs": [
+            "projects/queries.py:16-20"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/routes.py",
+            "start_line": 1,
+            "end_line": 6
+          },
+          "ok": true,
+          "summary": "projects/routes.py lines 1-6:",
+          "evidence_refs": [
+            "projects/routes.py:1-6"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/services.py",
+            "start_line": 1,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "projects/services.py lines 1-20:",
+          "evidence_refs": [
+            "projects/services.py:1-20"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-03771c3b9f"
+    },
+    {
+      "id": "F-2742ca49554c",
+      "category": "other",
+      "cwe": null,
+      "title": "No vulnerability in manageable_projects user.is_admin check",
+      "description": "",
+      "path": "projects/queries.py",
+      "start_line": 10,
+      "end_line": 17,
+      "evidence": [
+        {
+          "path": "projects/queries.py",
+          "start_line": 10,
+          "end_line": 17,
+          "quote": "def manageable_projects(user):\n    query = active_projects()\n    if user.is_admin:\n        return query\n    return query.join(ProjectMember, ProjectMember.project_id == Project.id).filter(\n        ProjectMember.user_id == user.id,\n        ProjectMember.role.in_(MANAGING_ROLES),\n    )",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "projects/models.py",
+          "start_line": 5,
+          "end_line": 13,
+          "quote": "class User(db.Model):\n    id = db.Column(db.Integer, primary_key=True)\n    email = db.Column(db.String(255), unique=True, nullable=False)\n    is_admin = db.Column(db.Boolean, default=False)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.maintainability.is-function-without-parentheses",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The user.is_admin attribute is a Boolean column in the User model, not a method. The check if user.is_admin is therefore correct and not a mistake of missing parentheses. The manageable_projects function returns all active projects if the user is admin, otherwise filters projects by membership and managing roles. The usage in projects/services.py shows the result is filtered by project ID and aborts if no project is found, indicating authorization checks are in place.",
+      "recommendation": "No change needed for the is_admin check. Ensure consistent authorization checks in all project access functions.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_files",
+          "arguments": {
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "projects/__init__.py",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "active_projects",
+            "path": "projects/queries.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"active_projects\", \"path\": \"projects/queries.py\", \"lines\": [6, 7], \"params\": [], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"Project.archived_at.is_\", \"Project.query.fi",
+          "evidence_refs": [
+            "projects/queries.py:6-7"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "inspect_imports",
+          "arguments": {
+            "path": "projects/queries.py"
+          },
+          "ok": true,
+          "summary": "[{\"line\": 1, \"module\": \".models\", \"names\": [\"Project\", \"ProjectMember\"], \"resolved_local_file\": \"projects/models.py\"}]",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "manageable_projects",
+            "path": "projects/queries.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"manageable_projects\", \"path\": \"projects/queries.py\", \"lines\": [10, 17], \"params\": [\"user\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"ProjectMember.role.in_\", \"activ",
+          "evidence_refs": [
+            "projects/queries.py:10-17"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "find_references",
+          "arguments": {
+            "name": "is_admin"
+          },
+          "ok": true,
+          "summary": "occurrences:",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/models.py",
+            "start_line": 5,
+            "end_line": 13
+          },
+          "ok": true,
+          "summary": "projects/models.py lines 5-13:",
+          "evidence_refs": [
+            "projects/models.py:5-13"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "find_references",
+          "arguments": {
+            "name": "manageable_projects"
+          },
+          "ok": true,
+          "summary": "called by archive_project (projects/services.py:10-16)",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "projects/services.py",
+            "start_line": 7,
+            "end_line": 16
+          },
+          "ok": true,
+          "summary": "projects/services.py lines 7-16:",
+          "evidence_refs": [
+            "projects/services.py:7-16"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-db8cde681e"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 2
+    }
+  },
+  "usage": {
+    "prompt_tokens": 32878,
+    "completion_tokens": 1225,
+    "total_tokens": 34103,
+    "llm_calls": 16,
+    "tool_calls": 18,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

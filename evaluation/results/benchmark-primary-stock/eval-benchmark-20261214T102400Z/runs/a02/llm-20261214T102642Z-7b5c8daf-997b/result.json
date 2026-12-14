@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T102642Z-7b5c8daf-997b",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "7b5c8daf01bc199c",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7b5c8daf01bc199c/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a02",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "d17e5402531c2f25272ee7d3a324be47638ffb81345d770a6b32e9b73cd23cc4",
+    "created_at": "2026-12-14T09:07:59+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1271,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:26:36+00:00",
+  "finished_at": "2026-12-14T10:26:42+00:00",
+  "elapsed_s": 6.184,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-688924b27828",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check for appointment ownership",
+      "description": "",
+      "path": "app.py",
+      "start_line": 31,
+      "end_line": 44,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 31,
+          "end_line": 44,
+          "quote": "@app.get(\"/appointments/<int:appointment_id>/notes\")\n@patient_login_required\ndef appointment_notes(appointment_id: int):\n    appointment = db.session.get(Appointment, appointment_id)\n    if appointment is None:\n        abort(404)\n    return jsonify(\n        {\n            \"id\": appointment.id,\n            \"starts_at\": appointment.starts_at.isoformat(),\n            \"clinician\": appointment.clinician,\n            \"notes\": appointment.notes,\n        }\n    )",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "Any authenticated patient can access the notes of any appointment by guessing or enumerating appointment IDs, leading to unauthorized disclosure of sensitive medical information.",
+      "rationale": "The route handler checks only that the user is logged in (patient_login_required) but does not verify that the appointment belongs to the logged-in patient (g.patient_id). There is no ownership or permission check on the appointment object.",
+      "recommendation": "Add an authorization check to verify that appointment.patient_id matches g.patient_id before returning the appointment notes. If the check fails, abort with 403 Forbidden.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The analysis assumes that the patient_id in session corresponds to the logged-in user and that appointments are private to patients. If appointments are meant to be public or shared, this may not be a vulnerability.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1055,
+    "completion_tokens": 373,
+    "total_tokens": 1428,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

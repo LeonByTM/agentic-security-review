@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T103504Z-446a6780-cc23",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "446a6780e4d39b1c",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/446a6780e4d39b1c/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a11",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "c9a65094bc9e5387ab7627149557f01df9d99fc10acdf9d8ef251defcf60b8db",
+    "created_at": "2026-12-14T09:18:09+00:00",
+    "python_files": [
+      "wallet/__init__.py",
+      "wallet/auth.py",
+      "wallet/config.py",
+      "wallet/routes.py",
+      "wallet/store.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3078,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:35:00+00:00",
+  "finished_at": "2026-12-14T10:35:04+00:00",
+  "elapsed_s": 4.473,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-afe5bc53087c",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on card ownership in delete route",
+      "description": "",
+      "path": "wallet/routes.py",
+      "start_line": 18,
+      "end_line": 28,
+      "evidence": [
+        {
+          "path": "wallet/routes.py",
+          "start_line": 18,
+          "end_line": 28,
+          "quote": "@bp.delete(\"/cards/<int:card_id>\")\n@customer_required\ndef remove_card(card_id: int):\n    store = card_store()\n    card = store.get_by_id(card_id)\n    if card is None:\n        abort(404)\n    if card.is_default:\n        return jsonify({\"error\": \"choose another default card first\"}), 409\n    store.delete(card.id)\n    return \"\", 204",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "wallet/store.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An authenticated user can delete any card by ID, including cards owned by other users, leading to unauthorized data modification.",
+      "rationale": "The route handler remove_card fetches the card by ID without verifying that the card belongs to the authenticated user (g.customer_id). The get_by_id method does not filter by customer_id, so any card ID can be deleted by any authenticated user.",
+      "recommendation": "Modify the remove_card route to verify that the card belongs to the authenticated user before deletion. For example, use get_for_user(g.customer_id, card_id) instead of get_by_id(card_id) to enforce ownership checks.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The analysis assumes no other authorization checks are performed outside the shown code. If middleware or other decorators enforce ownership, this may not be an issue, but no such evidence is present in the provided code.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "wallet/__init__.py",
+      "wallet/auth.py",
+      "wallet/config.py",
+      "wallet/routes.py",
+      "wallet/store.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1724,
+    "completion_tokens": 383,
+    "total_tokens": 2107,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

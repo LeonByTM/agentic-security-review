@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T092907Z-7e6dd824-4ec5",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "7e6dd824181dae9f",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7e6dd824181dae9f/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a20",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "188cfd1e923dfd0da8195e8511563041bc50508d8b37f18fe9307cc576762b58",
+    "created_at": "2026-12-14T09:28:31+00:00",
+    "python_files": [
+      "timesheets/__init__.py",
+      "timesheets/auth.py",
+      "timesheets/models.py",
+      "timesheets/routes.py",
+      "timesheets/service.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3277,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:29:00+00:00",
+  "finished_at": "2026-12-14T09:29:07+00:00",
+  "elapsed_s": 6.508,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-c791171b524c",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on timesheet approval for manager ownership",
+      "description": "",
+      "path": "timesheets/service.py",
+      "start_line": 24,
+      "end_line": 34,
+      "evidence": [
+        {
+          "path": "timesheets/service.py",
+          "start_line": 24,
+          "end_line": 34,
+          "quote": "def approve(timesheet_id: int, approver: Employee) -> Timesheet:\n    sheet = db.session.get(Timesheet, timesheet_id)\n    if sheet is None:\n        raise LookupError(timesheet_id)\n    if sheet.status != \"submitted\":\n        raise TimesheetError(f\"{_week_label(sheet)} is {sheet.status}, not submitted\")\n    sheet.status = \"approved\"\n    sheet.approved_by_id = approver.id\n    sheet.approved_at = datetime.now(timezone.utc)\n    db.session.commit()\n    return sheet",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "timesheets/routes.py",
+        "timesheets/auth.py",
+        "timesheets/models.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "A manager can approve any timesheet by ID regardless of whether they manage the employee who owns the timesheet.",
+      "rationale": "The approve function checks only that the timesheet exists and is submitted, but does not verify that the approver is the manager of the employee who owns the timesheet. The route requires the user to have role 'manager', but this is a coarse role check and does not ensure authorization on the specific timesheet object.",
+      "recommendation": "Add an authorization check in the approve function or before calling it to verify that the approver is the manager of the employee who owns the timesheet. For example, verify that the employee's team.manager_id matches approver.id.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The full application context is not available, so it is possible that authorization is enforced elsewhere or that managers can approve any timesheet by design. However, based on the provided code, no such check is visible.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "timesheets/__init__.py",
+      "timesheets/auth.py",
+      "timesheets/models.py",
+      "timesheets/routes.py",
+      "timesheets/service.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1705,
+    "completion_tokens": 480,
+    "total_tokens": 2185,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

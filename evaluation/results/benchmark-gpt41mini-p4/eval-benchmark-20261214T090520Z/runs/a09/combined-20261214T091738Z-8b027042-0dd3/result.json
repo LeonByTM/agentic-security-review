@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T091738Z-8b027042-0dd3",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "8b027042e14afd61",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a09",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "aebed70d8feac8434096784bc38fd07369bfa3cae3d40132083b7e84ef280ece",
+    "created_at": "2026-12-14T09:16:41+00:00",
+    "python_files": [
+      "addresses.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1673,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:17:25+00:00",
+  "finished_at": "2026-12-14T09:17:38+00:00",
+  "elapsed_s": 13.051,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.219,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a09/raw-scanner-2ba421/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 17.01,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a09/raw-scanner-2ba421/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.328,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a09/raw-scanner-2ba421/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-88579b9807ad",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Object-level authorization is enforced in update_address route",
+      "description": "",
+      "path": "addresses.py",
+      "start_line": 33,
+      "end_line": 45,
+      "evidence": [
+        {
+          "path": "addresses.py",
+          "start_line": 33,
+          "end_line": 45,
+          "quote": "@app.put(\"/api/addresses/<int:address_id>\")\n@jwt_required()\ndef update_address(address_id: int):\n    user_id = int(get_jwt_identity())\n    address = db.get_or_404(Address, address_id)\n    changes = AddressSchema(partial=True).load(request.get_json() or {})\n    for field, value in changes.items():\n        setattr(address, field, value)\n    db.session.commit()\n    if address.user_id != user_id:\n        app.logger.warning(\"address %s updated by user %s\", address_id, user_id)\n        return jsonify({\"error\": \"forbidden\"}), 403\n    return jsonify(AddressSchema().dump(address))",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The update_address route handler first retrieves the current user ID from the JWT token. It then fetches the address object by ID. After applying changes and committing, it checks if the address.user_id matches the current user ID. If not, it logs a warning and returns a 403 Forbidden response. This explicit check enforces object-level authorization, preventing users from updating addresses they do not own.",
+      "recommendation": "No changes needed; the authorization check is correctly implemented after fetching the address.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The check occurs after applying changes and committing, which is not ideal but still prevents unauthorized updates from being accepted.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_files",
+          "arguments": {
+            "glob": "*.py"
+          },
+          "ok": true,
+          "summary": "addresses.py",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "update_address",
+            "path": "addresses.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"update_address\", \"path\": \"addresses.py\", \"lines\": [33, 45], \"params\": [\"address_id\"], \"decorators\": [\"app.put(\\\"/api/addresses/<int:address_id>\\\")\", \"jwt_required()\"], \"is_route\": true, ",
+          "evidence_refs": [
+            "addresses.py:33-45"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "address.user_id",
+            "glob": "addresses.py"
+          },
+          "ok": true,
+          "summary": "addresses.py:42: if address.user_id != user_id:",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "update_address"
+          },
+          "ok": true,
+          "summary": "addresses.py:35: def update_address(address_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "jwt_required"
+          },
+          "ok": true,
+          "summary": "addresses.py:2: from flask_jwt_extended import JWTManager, get_jwt_identity, jwt_required",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "db.get_or_404"
+          },
+          "ok": true,
+          "summary": "addresses.py:37: address = db.get_or_404(Address, address_id)",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "inspect_imports",
+          "arguments": {
+            "path": "addresses.py"
+          },
+          "ok": true,
+          "summary": "[{\"line\": 1, \"module\": \"flask\", \"names\": [\"Flask\", \"jsonify\", \"request\"], \"resolved_local_file\": null}, {\"line\": 2, \"module\": \"flask_jwt_extended\", \"names\": [\"JWTManager\", \"get_jwt_identity\", \"jwt_req",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "AddressSchema"
+          },
+          "ok": true,
+          "summary": "addresses.py:23: class AddressSchema(Schema):",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-0056e23ee6"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 19200,
+    "completion_tokens": 538,
+    "total_tokens": 19738,
+    "llm_calls": 9,
+    "tool_calls": 9,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

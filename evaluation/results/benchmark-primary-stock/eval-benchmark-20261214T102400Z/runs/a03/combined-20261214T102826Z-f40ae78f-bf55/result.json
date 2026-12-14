@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T102826Z-f40ae78f-bf55",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "f40ae78f2605201b",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/f40ae78f2605201b/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a03",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "3b110e5522237406c23eb032ee0141b64a5fbb464dee07750ed65be005919edb",
+    "created_at": "2026-12-14T09:09:43+00:00",
+    "python_files": [
+      "tracker/__init__.py",
+      "tracker/deps.py",
+      "tracker/models.py",
+      "tracker/repository.py",
+      "tracker/routes.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 4121,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:28:01+00:00",
+  "finished_at": "2026-12-14T10:28:26+00:00",
+  "elapsed_s": 24.722,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/f40ae78f2605201b/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.281,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a03/raw-scanner-0d3ecd/bandit.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/f40ae78f2605201b/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 17.019,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a03/raw-scanner-0d3ecd/semgrep-stock.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-e7c28ab9f6fc",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Object-level authorization enforced via project_member dependency in update_task route",
+      "description": "",
+      "path": "tracker/routes.py",
+      "start_line": 28,
+      "end_line": 42,
+      "evidence": [
+        {
+          "path": "tracker/routes.py",
+          "start_line": 28,
+          "end_line": 42,
+          "quote": "@router.patch(\"/projects/{project_id}/tasks/{task_id}\", response_model=TaskOut)\ndef update_task(\n    project_id: int,\n    task_id: int,\n    changes: TaskPatch,\n    membership: Membership = Depends(project_member),\n    db: Session = Depends(get_db),\n):\n    repo = TaskRepository(db)\n    task = repo.get(task_id)\n    if task is None:\n        raise HTTPException(status_code=404, detail=\"Task not found\")\n    for field, value in changes.dict(exclude_unset=True).items():\n        setattr(task, field, value)\n    return repo.save(task)",
+          "note": "The route depends on project_member which verifies membership for the given project_id and current user.",
+          "status": "valid"
+        },
+        {
+          "path": "tracker/deps.py",
+          "start_line": 25,
+          "end_line": 37,
+          "quote": "def project_member(\n    project_id: int,\n    user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n) -> Membership:\n    membership = (\n        db.query(Membership)\n        .filter(Membership.project_id == project_id, Membership.user_id == user.id)\n        .first()\n    )\n    if membership is None:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, \"Project not found\")\n    return membership",
+          "note": "This dependency ensures the user is a member of the project, enforcing authorization.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The update_task route requires a project_id and task_id. It uses a dependency project_member that queries the Membership table to confirm the current user is a member of the project identified by project_id. If not, it raises a 404 error, preventing unauthorized access. The task is then fetched by task_id and updated. Since the membership check is done before accessing the task, object-level authorization is enforced.",
+      "recommendation": "Ensure that the project_member dependency is correctly maintained and used in all routes that access project-specific resources to enforce authorization.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "project_member",
+            "glob": "tracker/*.py"
+          },
+          "ok": true,
+          "summary": "tracker/deps.py:25: def project_member(",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "project_member"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"project_member\", \"path\": \"tracker/deps.py\", \"lines\": [25, 37], \"params\": [\"project_id\", \"user\", \"db\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"Depends\", \"HTTPExcep",
+          "evidence_refs": [
+            "tracker/deps.py:25-37"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "TaskRepository"
+          },
+          "ok": false,
+          "summary": "function 'TaskRepository' not found",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "repo.get",
+            "glob": "tracker/*.py"
+          },
+          "ok": false,
+          "summary": "function 'repo.get' not found",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "class TaskRepository",
+            "glob": "tracker/*.py"
+          },
+          "ok": true,
+          "summary": "tracker/repository.py:6: class TaskRepository:",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "TaskRepository",
+            "path": "tracker/repository.py"
+          },
+          "ok": false,
+          "summary": "function 'TaskRepository' not found in tracker/repository.py",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "tracker/repository.py",
+            "start_line": 1,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "tracker/repository.py lines 1-40:",
+          "evidence_refs": [
+            "tracker/repository.py:1-40"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-44b3a6af7f"
+    },
+    {
+      "id": "F-e5f152cff242",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "TaskRepository.get is called by update_task route with project membership authorization",
+      "description": "",
+      "path": "tracker/repository.py",
+      "start_line": 18,
+      "end_line": 19,
+      "evidence": [
+        {
+          "path": "tracker/repository.py",
+          "start_line": 18,
+          "end_line": 19,
+          "quote": "def get(self, task_id: int) -> Task | None:\n    return self.db.get(Task, task_id)",
+          "note": "TaskRepository.get simply fetches a Task by task_id",
+          "status": "valid"
+        },
+        {
+          "path": "tracker/routes.py",
+          "start_line": 29,
+          "end_line": 42,
+          "quote": "@router.patch(\"/projects/{project_id}/tasks/{task_id}\", response_model=TaskOut)\ndef update_task(\n    project_id: int,\n    task_id: int,\n    changes: TaskPatch,\n    membership: Membership = Depends(project_member),\n    db: Session = Depends(get_db),\n):\n    repo = TaskRepository(db)\n    task = repo.get(task_id)\n    if task is None:\n        raise HTTPException(status_code=404, detail=\"Task not found\")\n    for field, value in changes.dict(exclude_unset=True).items():\n        setattr(task, field, value)\n    return repo.save(task)",
+          "note": "update_task route requires project membership via Depends(project_member) which checks membership for the project_id",
+          "status": "valid"
+        },
+        {
+          "path": "tracker/deps.py",
+          "start_line": 25,
+          "end_line": 37,
+          "quote": "def project_member(\n    project_id: int,\n    user: User = Depends(get_current_user),\n    db: Session = Depends(get_db),\n) -> Membership:\n    membership = (\n        db.query(Membership)\n        .filter(Membership.project_id == project_id, Membership.user_id == user.id)\n        .first()\n    )\n    if membership is None:\n        raise HTTPException(status.HTTP_404_NOT_FOUND, \"Project not found\")\n    return membership",
+          "note": "project_member dependency verifies the user is a member of the project before allowing update_task to proceed",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The update_task route calls TaskRepository.get to fetch the task by task_id. However, the route requires a project membership dependency (project_member) that verifies the current user is a member of the project identified by project_id. This membership check acts as an authorization guard before the task is accessed and modified. Therefore, the task retrieval is protected by project membership authorization, preventing unauthorized access to tasks outside the user's projects.",
+      "recommendation": "Ensure that the project_id path parameter corresponds to the task's project to prevent mismatches. Optionally, add explicit ownership checks on the task object if tasks can belong to multiple projects or if additional granularity is needed.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "TaskRepository.get"
+          },
+          "ok": true,
+          "summary": "called by get_current_user (tracker/deps.py:14-22)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "find_references",
+          "arguments": {
+            "name": "update_task"
+          },
+          "ok": true,
+          "summary": "occurrences:",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "TaskRepository.get",
+            "path": "tracker/repository.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"TaskRepository.get\", \"path\": \"tracker/repository.py\", \"lines\": [18, 19], \"params\": [\"self\", \"task_id\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"self.db.get\"]}",
+          "evidence_refs": [
+            "tracker/repository.py:18-19"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "tracker/routes.py",
+            "start_line": 0,
+            "end_line": 40
+          },
+          "ok": false,
+          "summary": "error: argument 'start_line' must be an integer in [1, 10000000]",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "tracker/routes.py",
+            "start_line": 20,
+            "end_line": 42
+          },
+          "ok": true,
+          "summary": "tracker/routes.py lines 20-42:",
+          "evidence_refs": [
+            "tracker/routes.py:20-42"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "tracker/routes.py",
+            "start_line": 10,
+            "end_line": 19
+          },
+          "ok": true,
+          "summary": "tracker/routes.py lines 10-19:",
+          "evidence_refs": [
+            "tracker/routes.py:10-19"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "tracker/deps.py",
+            "start_line": 10,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "tracker/deps.py lines 10-30:",
+          "evidence_refs": [
+            "tracker/deps.py:10-30"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "tracker/deps.py",
+            "start_line": 30,
+            "end_line": 50
+          },
+          "ok": true,
+          "summary": "tracker/deps.py lines 30-50:",
+          "evidence_refs": [
+            "tracker/deps.py:30-50"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-fc5f6a49b9"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1,
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 24043,
+    "completion_tokens": 1555,
+    "total_tokens": 25598,
+    "llm_calls": 11,
+    "tool_calls": 17,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T110533Z-aa762099-26e7",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "aa76209959e7a5cb",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/aa76209959e7a5cb/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p15",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "43d128fbc410d5d7d46b6f92760fbe479d62db713813ecaa58a3f88ff901bfc1",
+    "created_at": "2026-12-14T09:47:16+00:00",
+    "python_files": [
+      "shares/__init__.py",
+      "shares/names.py",
+      "shares/routes.py",
+      "shares/storage.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1400,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:05:23+00:00",
+  "finished_at": "2026-12-14T11:05:33+00:00",
+  "elapsed_s": 9.193,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-9bc4db269dd8",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization checks on share_id resource access",
+      "description": "",
+      "path": "shares/routes.py",
+      "start_line": 9,
+      "end_line": 25,
+      "evidence": [
+        {
+          "path": "shares/routes.py",
+          "start_line": 9,
+          "end_line": 25,
+          "quote": "@bp.get(\"/<int:share_id>/files\")\ndef fetch_file(share_id: int):\n    name = request.args.get(\"name\", \"\")\n    if not valid_name(name):\n        abort(400)\n    return storage.send_shared(share_id, name)\n\n\n@bp.get(\"/<int:share_id>/files/index\")\ndef list_files(share_id: int):\n    return jsonify(files=storage.list_shared(share_id))\n\n\n@bp.post(\"/<int:share_id>/files/delete\")\ndef delete_file(share_id: int):\n    name = request.form.get(\"name\", \"\")\n    storage.remove_shared(share_id, name)\n    return jsonify(deleted=name)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "shares/storage.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "Any authenticated user or even unauthenticated user (depending on Flask app config) can access, list, or delete files in any share identified by share_id, potentially exposing or modifying unauthorized data.",
+      "rationale": "The route handlers accept share_id as a URL parameter and perform no checks to verify that the current user is authorized to access or modify that share's files. There are no decorators or explicit permission checks visible in shares/routes.py or shares/storage.py. The storage functions operate directly on the share_id directory without access control.",
+      "recommendation": "Implement authorization checks to verify that the current user has permission to access or modify the specified share_id. This could be done via decorators, middleware, or explicit checks in the route handlers before calling storage functions.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The provided code snippet does not include authentication or authorization middleware or other parts of the application that might enforce access control. Without full context, it is uncertain if authorization is enforced elsewhere.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-389656b9b697",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Potential path traversal via 'name' parameter despite validation",
+      "description": "",
+      "path": "shares/routes.py",
+      "start_line": 9,
+      "end_line": 14,
+      "evidence": [
+        {
+          "path": "shares/routes.py",
+          "start_line": 9,
+          "end_line": 14,
+          "quote": "@bp.get(\"/<int:share_id>/files\")\ndef fetch_file(share_id: int):\n    name = request.args.get(\"name\", \"\")\n    if not valid_name(name):\n        abort(400)\n    return storage.send_shared(share_id, name)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "shares/names.py",
+        "shares/storage.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An attacker might craft a 'name' parameter that bypasses the valid_name check and causes the server to read arbitrary files outside the intended share directory, potentially exposing sensitive files.",
+      "rationale": "The valid_name function uses a regex to allow word characters, spaces, dots, and hyphens, and disallows '..' substring. However, this may not be sufficient to prevent all path traversal attacks, especially if unicode or other encodings are possible. The storage.send_shared function joins the share directory path with the name without further canonicalization or containment checks.",
+      "recommendation": "Use secure filename handling functions such as Werkzeug's secure_filename or perform path canonicalization (os.path.realpath) and verify the resulting path is within the share directory before serving the file.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The valid_name function does reject '..' substrings, which mitigates some traversal attempts. Without testing or more context on input encoding, the risk is uncertain.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "shares/__init__.py",
+      "shares/names.py",
+      "shares/routes.py",
+      "shares/storage.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1210,
+    "completion_tokens": 839,
+    "total_tokens": 2049,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

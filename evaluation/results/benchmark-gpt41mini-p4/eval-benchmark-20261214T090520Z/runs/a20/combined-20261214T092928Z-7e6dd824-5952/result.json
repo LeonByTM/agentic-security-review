@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T092928Z-7e6dd824-5952",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "7e6dd824181dae9f",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7e6dd824181dae9f/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a20",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "188cfd1e923dfd0da8195e8511563041bc50508d8b37f18fe9307cc576762b58",
+    "created_at": "2026-12-14T09:28:31+00:00",
+    "python_files": [
+      "timesheets/__init__.py",
+      "timesheets/auth.py",
+      "timesheets/models.py",
+      "timesheets/routes.py",
+      "timesheets/service.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3277,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:29:13+00:00",
+  "finished_at": "2026-12-14T09:29:28+00:00",
+  "elapsed_s": 15.66,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7e6dd824181dae9f/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.217,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a20/raw-scanner-e75958/bandit.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7e6dd824181dae9f/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.503,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a20/raw-scanner-e75958/semgrep-stock.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7e6dd824181dae9f/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.417,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a20/raw-scanner-e75958/semgrep-custom.json",
+      "scanned_paths": 5,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-8bcd9a9ecec3",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Timesheet approval requires manager role, providing authorization",
+      "description": "",
+      "path": "timesheets/service.py",
+      "start_line": 24,
+      "end_line": 34,
+      "evidence": [
+        {
+          "path": "timesheets/service.py",
+          "start_line": 24,
+          "end_line": 34,
+          "quote": "def approve(timesheet_id: int, approver: Employee) -> Timesheet:\n    sheet = db.session.get(Timesheet, timesheet_id)\n    if sheet is None:\n        raise LookupError(timesheet_id)\n    if sheet.status != \"submitted\":\n        raise TimesheetError(f\"{_week_label(sheet)} is {sheet.status}, not submitted\")\n    sheet.status = \"approved\"\n    sheet.approved_by_id = approver.id\n    sheet.approved_at = datetime.now(timezone.utc)\n    db.session.commit()\n    return sheet",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "timesheets/routes.py",
+          "start_line": 9,
+          "end_line": 20,
+          "quote": "@bp.post(\"/<int:timesheet_id>/approve\")\n@require_role(\"manager\")\ndef approve_timesheet(timesheet_id: int):\n    try:\n        sheet = service.approve(timesheet_id, g.employee)\n    except LookupError:\n        abort(404)\n    except service.TimesheetError as exc:\n        return jsonify({\"error\": str(exc)}), 409\n    return jsonify({\"id\": sheet.id, \"status\": sheet.status, \"approved_at\": sheet.approved_at.isoformat()})",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "timesheets/auth.py",
+          "start_line": 8,
+          "end_line": 23,
+          "quote": "def require_role(*roles):\n    def decorator(view):\n        @wraps(view)\n        def wrapper(*args, **kwargs):\n            employee_id = session.get(\"employee_id\")\n            employee = db.session.get(Employee, employee_id) if employee_id else None\n            if employee is None:\n                abort(401)\n            if employee.role not in roles:\n                abort(403)\n            g.employee = employee\n            return view(*args, **kwargs)\n\n        return wrapper\n\n    return decorator",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The approve_timesheet route is protected by the require_role decorator which restricts access to users with the 'manager' role. This ensures that only authorized users can call the approve function. The approve function itself does not check ownership but relies on this route-level authorization. Therefore, the authorization is present and the risk of missing object authorization is mitigated.",
+      "recommendation": "Ensure that the 'manager' role is assigned only to trusted users who should have permission to approve timesheets. Consider adding additional ownership checks if finer-grained authorization is needed.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "approve_timesheet",
+            "glob": "timesheets/routes.py"
+          },
+          "ok": true,
+          "summary": "timesheets/routes.py:11: def approve_timesheet(timesheet_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "approve",
+            "glob": "timesheets/routes.py"
+          },
+          "ok": true,
+          "summary": "timesheets/routes.py:9: @bp.post(\"/<int:timesheet_id>/approve\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "timesheets/routes.py",
+            "start_line": 9,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "timesheets/routes.py lines 9-20:",
+          "evidence_refs": [
+            "timesheets/routes.py:9-20"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "require_role",
+            "glob": "timesheets/routes.py"
+          },
+          "ok": true,
+          "summary": "timesheets/routes.py:4: from .auth import require_role",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "find_symbol",
+          "arguments": {
+            "name": "require_role"
+          },
+          "ok": true,
+          "summary": "[{\"path\": \"timesheets/auth.py\", \"line\": 8, \"kind\": \"module-level\"}]",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "require_role",
+            "path": "timesheets/auth.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"require_role\", \"path\": \"timesheets/auth.py\", \"lines\": [8, 23], \"params\": [], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"abort\", \"db.session.get\", \"session.get\", \"view",
+          "evidence_refs": [
+            "timesheets/auth.py:8-23"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "timesheet_id"
+          },
+          "ok": true,
+          "summary": "timesheets/routes.py:9: @bp.post(\"/<int:timesheet_id>/approve\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "timesheet_id",
+            "glob": "timesheets/service.py"
+          },
+          "ok": true,
+          "summary": "timesheets/service.py:24: def approve(timesheet_id: int, approver: Employee) -> Timesheet:",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-afa786cc7e"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 17253,
+    "completion_tokens": 848,
+    "total_tokens": 18101,
+    "llm_calls": 8,
+    "tool_calls": 9,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T110204Z-8f4c047c-b97b",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "8f4c047cdd43fd08",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8f4c047cdd43fd08/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p12",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2e159176fa7c4867ebcc829e4570d1493c2cfd23c3a5c15f4e2155453eb5e1d0",
+    "created_at": "2026-12-14T09:43:25+00:00",
+    "python_files": [
+      "datasets.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1134,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:01:45+00:00",
+  "finished_at": "2026-12-14T11:02:04+00:00",
+  "elapsed_s": 18.449,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8f4c047cdd43fd08/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.261,
+      "raw_result_count": 1,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p12/raw-scanner-7692b6/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8f4c047cdd43fd08/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 22.455,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p12/raw-scanner-7692b6/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-c981e09d1a4b",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal mitigated by canonicalization and containment checks in tar extraction",
+      "description": "",
+      "path": "datasets.py",
+      "start_line": 30,
+      "end_line": 37,
+      "evidence": [
+        {
+          "path": "datasets.py",
+          "start_line": 20,
+          "end_line": 27,
+          "quote": "def checked_members(tar: tarfile.TarFile, dest: Path):\n    for member in tar.getmembers():\n        if not (member.isfile() or member.isdir()):\n            raise ArchiveRejected(f\"unsupported member type: {member.name}\")\n        target = (dest / member.name).resolve()\n        if not target.is_relative_to(dest):\n            raise ArchiveRejected(f\"member outside destination: {member.name}\")\n        yield member",
+          "note": "This function checks each tar member path is inside the destination directory after resolving.",
+          "status": "valid"
+        },
+        {
+          "path": "datasets.py",
+          "start_line": 30,
+          "end_line": 37,
+          "quote": "@app.post(\"/datasets/<int:dataset_id>/archive\")\ndef upload_dataset(dataset_id: int):\n    dest = (DATASET_ROOT / str(dataset_id)).resolve()\n    dest.mkdir(parents=True, exist_ok=True)\n    with tarfile.open(fileobj=request.files[\"archive\"].stream, mode=\"r:*\") as tar:\n        members = list(checked_members(tar, dest))\n        tar.extractall(dest, members=members)\n    return jsonify(extracted=len(members)), 201",
+          "note": "The upload_dataset handler uses checked_members to filter tar members before extraction.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The upload_dataset function extracts a tar archive uploaded by the user into a fixed base directory under DATASET_ROOT combined with a numeric dataset_id. The checked_members function performs canonicalization and containment checks on each tar member path to ensure no member extracts outside the destination directory, preventing path traversal. This is a standard and effective mitigation for tar extraction path traversal vulnerabilities.",
+      "recommendation": "No change needed; the current containment checks are sufficient to prevent path traversal in tar extraction.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "checked_members"
+          },
+          "ok": true,
+          "summary": "datasets.py:20: def checked_members(tar: tarfile.TarFile, dest: Path):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "datasets.py",
+            "start_line": 20,
+            "end_line": 29
+          },
+          "ok": true,
+          "summary": "datasets.py lines 20-29:",
+          "evidence_refs": [
+            "datasets.py:20-29"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "datasets.py",
+            "start_line": 1,
+            "end_line": 19
+          },
+          "ok": true,
+          "summary": "datasets.py lines 1-19:",
+          "evidence_refs": [
+            "datasets.py:1-19"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-471c578fe9"
+    },
+    {
+      "id": "F-63fb7f85cfef",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Safe extraction of tar archive with validated members prevents path traversal",
+      "description": "",
+      "path": "datasets.py",
+      "start_line": 30,
+      "end_line": 37,
+      "evidence": [
+        {
+          "path": "datasets.py",
+          "start_line": 20,
+          "end_line": 27,
+          "quote": "def checked_members(tar: tarfile.TarFile, dest: Path):\n    for member in tar.getmembers():\n        if not (member.isfile() or member.isdir()):\n            raise ArchiveRejected(f\"unsupported member type: {member.name}\")\n        target = (dest / member.name).resolve()\n        if not target.is_relative_to(dest):\n            raise ArchiveRejected(f\"member outside destination: {member.name}\")\n        yield member",
+          "note": "This function validates tar members for safe extraction paths and allowed types.",
+          "status": "valid"
+        },
+        {
+          "path": "datasets.py",
+          "start_line": 30,
+          "end_line": 37,
+          "quote": "@app.post(\"/datasets/<int:dataset_id>/archive\")\ndef upload_dataset(dataset_id: int):\n    dest = (DATASET_ROOT / str(dataset_id)).resolve()\n    dest.mkdir(parents=True, exist_ok=True)\n    with tarfile.open(fileobj=request.files[\"archive\"].stream, mode=\"r:*\") as tar:\n        members = list(checked_members(tar, dest))\n        tar.extractall(dest, members=members)\n    return jsonify(extracted=len(members)), 201",
+          "note": "The upload_dataset function uses checked_members to filter members before extraction.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B202",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The checked_members function ensures only files and directories are extracted and that their resolved paths are within the destination directory, preventing path traversal. The upload_dataset function uses this validation before calling tar.extractall, mitigating the scanner's concern.",
+      "recommendation": "No change needed; the current validation is sufficient to prevent path traversal vulnerabilities in tar extraction.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "datasets.py",
+            "start_line": 20,
+            "end_line": 29
+          },
+          "ok": true,
+          "summary": "datasets.py lines 20-29:",
+          "evidence_refs": [
+            "datasets.py:20-29"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "datasets.py",
+            "start_line": 1,
+            "end_line": 19
+          },
+          "ok": true,
+          "summary": "datasets.py lines 1-19:",
+          "evidence_refs": [
+            "datasets.py:1-19"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-82e7ea2e28"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 2
+    }
+  },
+  "usage": {
+    "prompt_tokens": 12168,
+    "completion_tokens": 1472,
+    "total_tokens": 13640,
+    "llm_calls": 7,
+    "tool_calls": 7,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

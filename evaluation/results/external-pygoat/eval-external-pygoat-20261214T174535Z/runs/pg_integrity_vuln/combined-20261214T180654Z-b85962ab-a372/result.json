@@ -1,0 +1,877 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T180654Z-b85962ab-a372",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "11 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "b85962ab46a0468b",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b85962ab46a0468b/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_integrity_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0e9fd3516d4741abbbf4f598731fdc1f15b054b59cd1ceb0c90c2480b699ed02",
+    "created_at": "2026-12-14T18:04:35+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2032,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:05:38+00:00",
+  "finished_at": "2026-12-14T18:06:54+00:00",
+  "elapsed_s": 75.958,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b85962ab46a0468b/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.3,
+      "raw_result_count": 5,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_integrity_vuln/raw-scanner-0228e8/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b85962ab46a0468b/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 23.813,
+      "raw_result_count": 9,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_integrity_vuln/raw-scanner-0228e8/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-aef9d08a3b6f",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal vulnerability in serve_file using send_from_directory with unvalidated filename",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "@app.route('/download/<path:filename>')\ndef serve_file(filename):\n    return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "The route takes a filename parameter from the URL path and passes it directly to send_from_directory without validation or canonicalization.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The serve_file function directly uses the filename parameter from the URL path in send_from_directory without any validation or sanitization. This allows an attacker to craft a path traversal payload (e.g., '../') to access files outside the intended 'static' directory, leading to a path traversal vulnerability.",
+      "recommendation": "Implement validation or sanitization of the filename parameter to ensure it does not contain path traversal sequences. Alternatively, use a safe join function or canonicalize the path and check containment within the 'static' directory before serving the file.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_files",
+          "arguments": {
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "send_from_directory"
+          },
+          "ok": true,
+          "summary": "app.py:1: from flask import Flask, render_template, request, make_response, send_from_directory",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "filename"
+          },
+          "ok": true,
+          "summary": "app.py:45: @app.route('/download/<path:filename>')",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "serve_file"
+          },
+          "ok": true,
+          "summary": "app.py:46: def serve_file(filename):",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "serve_file",
+            "path": "app.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"serve_file\", \"path\": \"app.py\", \"lines\": [45, 47], \"params\": [\"filename\"], \"decorators\": [\"app.route('/download/<path:filename>')\"], \"is_route\": true, \"route\": \"/download/<path:filename>\"",
+          "evidence_refs": [
+            "app.py:45-47"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "send_from_directory"
+          },
+          "ok": true,
+          "summary": "app.py:1: from flask import Flask, render_template, request, make_response, send_from_directory",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "send_from_directory"
+          },
+          "ok": true,
+          "summary": "app.py:1: from flask import Flask, render_template, request, make_response, send_from_directory",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "filename"
+          },
+          "ok": true,
+          "summary": "app.py:45: @app.route('/download/<path:filename>')",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-7e381149ad"
+    },
+    {
+      "id": "F-a54569851a80",
+      "category": "unsafe_deserialization",
+      "cwe": "CWE-502",
+      "title": "Unsafe deserialization of user-controlled data using pickle.loads",
+      "description": "",
+      "path": "app.py",
+      "start_line": 20,
+      "end_line": 36,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 23,
+          "end_line": 31,
+          "quote": "token = request.cookies.get('token')\nif token is None:\n    token = encoded_user\n    response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n    response.set_cookie(key='token', value=token.decode('utf-8'))\nelse:\n    try:\n        token = base64.b64decode(token)\n        admin = pickle.loads(token)",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "app.py",
+          "start_line": 32,
+          "end_line": 33,
+          "quote": "if admin.admin == 1:\n    response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B403",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "Remote code execution or arbitrary code execution on the server by sending a maliciously crafted cookie.",
+      "rationale": "The /lab1 route reads a 'token' cookie from the user request, base64-decodes it, and then deserializes it using pickle.loads without any validation or integrity checks. This allows an attacker to craft a malicious pickle payload and execute arbitrary code on the server. The deserialized object is then used to check an 'admin' attribute for authorization, but this check is ineffective because the attacker controls the deserialized data.",
+      "recommendation": "Avoid using pickle for deserializing untrusted data. Use safer serialization formats like JSON with strict schema validation. If pickle must be used, implement strong integrity checks such as HMAC signatures and restrict deserialization to known safe classes.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "pickle.loads"
+          },
+          "ok": true,
+          "summary": "app.py:31: admin = pickle.loads(token)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 20,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "app.py lines 20-40:",
+          "evidence_refs": [
+            "app.py:20-40"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 1,
+            "end_line": 19
+          },
+          "ok": true,
+          "summary": "app.py lines 1-19:",
+          "evidence_refs": [
+            "app.py:1-19"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "token"
+          },
+          "ok": true,
+          "summary": "app.py:23: token = request.cookies.get('token')",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "pickle.dumps"
+          },
+          "ok": true,
+          "summary": "app.py:13: pickled_user = pickle.dumps(TestUser())",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "lab1",
+            "path": "app.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"lab1\", \"path\": \"app.py\", \"lines\": [20, 36], \"params\": [], \"decorators\": [\"app.route('/lab1')\"], \"is_route\": true, \"route\": \"/lab1\", \"calls\": [\"app.route\", \"base64.b64decode\", \"make_respo",
+          "evidence_refs": [
+            "app.py:20-36"
+          ]
+        }
+      ],
+      "candidate_id": "C-146772f60e"
+    },
+    {
+      "id": "F-f8821f6fa16b",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded secret key in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key string in Flask app configuration",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app configuration contains a hardcoded secret key string 'your-secret-key-here'. Hardcoded secrets in source code can be easily discovered and exploited, leading to potential security risks such as session hijacking or tampering.",
+      "recommendation": "Use environment variables or a secure secrets management system to inject the secret key at runtime instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-0d9f0e951f"
+    },
+    {
+      "id": "F-37d05de6460e",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Hardcoded SECRET_KEY in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 7,
+          "end_line": 8,
+          "quote": "app = Flask(__name__)\napp.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded SECRET_KEY in Flask app config instead of using environment variables or secure config management.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_hardcoded_config_SECRET_KEY",
+      "also_reported_by": [],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app sets the SECRET_KEY configuration directly in the source code with a hardcoded string. This is a security risk because the secret key is used for session signing and other cryptographic operations. Hardcoding it in source code can lead to accidental exposure, especially if the code is shared or published. Best practice is to load the SECRET_KEY from environment variables or secure configuration files.",
+      "recommendation": "Use environment variables or external configuration files to set the SECRET_KEY instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-79981f2000"
+    },
+    {
+      "id": "F-265c5e6c3ff9",
+      "category": "unsafe_deserialization",
+      "cwe": "CWE-502",
+      "title": "Unsafe use of pickle.loads on user-controlled data in Flask route",
+      "description": "",
+      "path": "app.py",
+      "start_line": 20,
+      "end_line": 36,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 20,
+          "end_line": 36,
+          "quote": "@app.route('/lab1')\ndef lab1():\n    response = render_template('lab1.html', message='Only Admins can see this page')\n    token = request.cookies.get('token')\n    if token is None:\n        token = encoded_user\n        response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n        response.set_cookie(key='token', value=token.decode('utf-8'))\n    else:\n        try:\n            token = base64.b64decode(token)\n            admin = pickle.loads(token)\n            if admin.admin == 1:\n                response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n        except Exception as e:\n            response = render_template('lab1.html', error=str(e))\n    return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.security.deserialization.avoid-pickle",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask route '/lab1' reads a 'token' cookie from the user, base64-decodes it, and then unpickles it using pickle.loads without any validation or restrictions. This allows an attacker to craft a malicious pickle payload and execute arbitrary code on the server when the token cookie is sent. There is no indication of any protection or safe deserialization mechanism in place.",
+      "recommendation": "Avoid using pickle for deserialization of untrusted data. Use safer serialization formats like JSON. If pickle must be used, implement strict validation or use a safe deserialization library that restricts allowed classes.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 10,
+            "end_line": 23
+          },
+          "ok": true,
+          "summary": "app.py lines 10-23:",
+          "evidence_refs": [
+            "app.py:10-23"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "pickle.loads",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 23,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "app.py lines 23-40:",
+          "evidence_refs": [
+            "app.py:23-40"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-20199a854a"
+    },
+    {
+      "id": "F-c63c4737e7ae",
+      "category": "other",
+      "cwe": null,
+      "title": "Insecure cookie configuration in Flask response.set_cookie",
+      "description": "",
+      "path": "app.py",
+      "start_line": 27,
+      "end_line": 27,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 20,
+          "end_line": 36,
+          "quote": "@app.route('/lab1')\ndef lab1():\n    response = render_template('lab1.html', message='Only Admins can see this page')\n    token = request.cookies.get('token')\n    if token is None:\n        token = encoded_user\n        response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n        response.set_cookie(key='token', value=token.decode('utf-8'))\n    else:\n        try:\n            token = base64.b64decode(token)\n            admin = pickle.loads(token)\n            if admin.admin == 1:\n                response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n        except Exception as e:\n            response = render_template('lab1.html', error=str(e))\n    return response",
+          "note": "The set_cookie call on line 27 does not set secure, httponly, or samesite attributes.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.secure-set-cookie",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask route handler lab1 sets a cookie named 'token' without specifying secure, httponly, or samesite flags. This can lead to security issues such as cookie theft via cross-site scripting (XSS) or cookie leakage over insecure connections. The scanner flagged this as insecure cookie configuration. Proper cookie security requires setting secure=True, httponly=True, and samesite='Lax' or 'Strict' to mitigate these risks.",
+      "recommendation": "Modify the response.set_cookie call to include secure=True, httponly=True, and samesite='Lax' or 'Strict' parameters to enhance cookie security.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-c3d928df8a"
+    },
+    {
+      "id": "F-06ccd863c4ec",
+      "category": "unsafe_deserialization",
+      "cwe": "CWE-502",
+      "title": "Unsafe deserialization of untrusted data using pickle.loads",
+      "description": "",
+      "path": "app.py",
+      "start_line": 20,
+      "end_line": 36,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 20,
+          "end_line": 36,
+          "quote": "@app.route('/lab1')\ndef lab1():\n    response = render_template('lab1.html', message='Only Admins can see this page')\n    token = request.cookies.get('token')\n    if token is None:\n        token = encoded_user\n        response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n        response.set_cookie(key='token', value=token.decode('utf-8'))\n    else:\n        try:\n            token = base64.b64decode(token)\n            admin = pickle.loads(token)\n            if admin.admin == 1:\n                response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n        except Exception as e:\n            response = render_template('lab1.html', error=str(e))\n    return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B301",
+      "also_reported_by": [
+        "semgrep:python.flask.security.insecure-deserialization",
+        "semgrep:python.lang.security.deserialization.avoid-pickle"
+      ],
+      "scanner_severity": "medium",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The function lab1 reads a 'token' cookie from the request, base64-decodes it, and then deserializes it using pickle.loads without any validation or sanitization. Since pickle.loads can execute arbitrary code during deserialization, this is a critical security risk if the token cookie can be controlled by an attacker. There is no indication of any protection or validation of the token before deserialization.",
+      "recommendation": "Avoid using pickle.loads on untrusted data. Use safer serialization formats such as JSON with strict schema validation. If pickle must be used, ensure the data is from a trusted source or implement strict integrity checks and authentication on the serialized data.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-3bb80f5cbd"
+    },
+    {
+      "id": "F-86e3c7d4fc43",
+      "category": "other",
+      "cwe": null,
+      "title": "Missing encoding parameter in open() calls",
+      "description": "",
+      "path": "app.py",
+      "start_line": 55,
+      "end_line": 58,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 55,
+          "end_line": 58,
+          "quote": "with open(static_dir / 'real.txt', 'w') as f:\n    f.write('Congratulations! You downloaded the real file.')\nwith open(static_dir / 'fake.txt', 'w') as f:\n    f.write('This is a fake file that could contain malicious code.')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.best-practice.unspecified-open-encoding",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code opens files for writing without specifying an encoding parameter. This can lead to issues with special characters on different platforms due to the default device locale encoding. However, this is a low severity issue because the files are written with simple ASCII text only, so no corruption or security risk is likely. The impact is minimal and does not affect security.",
+      "recommendation": "Specify encoding='utf-8' in the open() calls to ensure consistent cross-platform behavior and avoid potential issues with special characters in the future.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-2081b0ab01"
+    },
+    {
+      "id": "F-86e3c7d4fc43",
+      "category": "other",
+      "cwe": null,
+      "title": "Missing encoding parameter in open() calls for writing static files",
+      "description": "",
+      "path": "app.py",
+      "start_line": 55,
+      "end_line": 58,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 55,
+          "end_line": 58,
+          "quote": "    with open(static_dir / 'real.txt', 'w') as f:\n        f.write('Congratulations! You downloaded the real file.')\n    with open(static_dir / 'fake.txt', 'w') as f:\n        f.write('This is a fake file that could contain malicious code.')",
+          "note": "open() calls without encoding parameter for writing text files",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.best-practice.unspecified-open-encoding",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The open() calls on lines 55 and 57 open files for writing text without specifying an encoding parameter. This can lead to platform-dependent default encodings being used, which may cause issues with special characters. However, this is not a security vulnerability but a best practice issue. The files are static text files written at startup, so the risk is low.",
+      "recommendation": "Specify encoding='utf-8' in the open() calls to ensure consistent cross-platform behavior.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-5414743f4f"
+    },
+    {
+      "id": "F-b2c7ac22a84f",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Flask app is run with debug=True, exposing Werkzeug debugger",
+      "description": "",
+      "path": "app.py",
+      "start_line": 59,
+      "end_line": 59,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 52,
+          "end_line": 59,
+          "quote": "if __name__ == '__main__':\n    static_dir = Path('./static')\n    static_dir.mkdir(exist_ok=True)\n    with open(static_dir / 'real.txt', 'w') as f:\n        f.write('Congratulations! You downloaded the real file.')\n    with open(static_dir / 'fake.txt', 'w') as f:\n        f.write('This is a fake file that could contain malicious code.')\n    app.run(host='0.0.0.0', port=5011, debug=True)",
+          "note": "The app.run call explicitly sets debug=True, which enables the Werkzeug debugger and allows arbitrary code execution.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B201",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.debug-enabled"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "Running a Flask app with debug=True enables the Werkzeug debugger, which can execute arbitrary code if accessed by an attacker. This is a critical security risk in production environments.",
+      "recommendation": "Disable debug mode in production by setting debug=False or removing the debug parameter from app.run.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-974c167c3b"
+    },
+    {
+      "id": "F-89d8d8a6f0b1",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding Flask app to all interfaces (0.0.0.0) in development mode",
+      "description": "",
+      "path": "app.py",
+      "start_line": 59,
+      "end_line": 59,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 52,
+          "end_line": 59,
+          "quote": "if __name__ == '__main__':\n    static_dir = Path('./static')\n    static_dir.mkdir(exist_ok=True)\n    with open(static_dir / 'real.txt', 'w') as f:\n        f.write('Congratulations! You downloaded the real file.')\n    with open(static_dir / 'fake.txt', 'w') as f:\n        f.write('This is a fake file that could contain malicious code.')\n    app.run(host='0.0.0.0', port=5011, debug=True)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_app_run_with_bad_host",
+      "also_reported_by": [
+        "bandit:B104"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The Flask app is configured to run with app.run(host='0.0.0.0', port=5011, debug=True), which binds the server to all network interfaces. This is a common practice during development to allow access from other devices on the network. While binding to all interfaces can be risky in production, here it is done in the main guard block, indicating a development or testing context. No sensitive production deployment configuration is shown. The debug mode is enabled, which should be disabled in production. This finding is informational and not a confirmed vulnerability in this context.",
+      "recommendation": "Ensure that in production deployments, the app is not run with host='0.0.0.0' and debug=True. Use a production-ready WSGI server and restrict binding to appropriate interfaces.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "No deployment or configuration files are present in the snapshot to confirm production usage.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-fdaa552c62"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 11,
+    "candidates_investigated": 11,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1,
+      "concluded": 10
+    }
+  },
+  "usage": {
+    "prompt_tokens": 49192,
+    "completion_tokens": 4160,
+    "total_tokens": 53352,
+    "llm_calls": 27,
+    "tool_calls": 27,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

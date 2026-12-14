@@ -1,0 +1,494 @@
+{
+  "run_at": "20261214T144237Z",
+  "model": "gpt-4.1-mini",
+  "sandbox": true,
+  "note": "illustrative; planted bugs; not a benchmark",
+  "cases": [
+    {
+      "case": "account_service",
+      "status": {
+        "scanner_before": "completed",
+        "agent_before": "completed",
+        "scanner_after": "completed",
+        "agent_after": "completed"
+      },
+      "findings_count": {
+        "scanner_before": 3,
+        "scanner_after": 3,
+        "agent_confirmed_before": 3,
+        "agent_confirmed_after": 3
+      },
+      "bugs": [
+        {
+          "bug": "account-md5",
+          "category": "weak_crypto",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": true,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        },
+        {
+          "bug": "account-random",
+          "category": "insecure_randomness",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": true,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        },
+        {
+          "bug": "account-secret",
+          "category": "hardcoded_secret",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": true,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        }
+      ],
+      "fixes": [
+        {
+          "finding_id": "F-c058369ab7ba",
+          "category": "insecure_randomness",
+          "path": "accounts.py",
+          "line": 31,
+          "planted": [
+            "account-random"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "accounts.py: hunk near line 31 has no context line to anchor it",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "finding_id": "F-e86cb5d7b345",
+          "category": "hardcoded_secret",
+          "path": "accounts.py",
+          "line": 7,
+          "planted": [
+            "account-secret"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "accounts.py: hunk near line 6 has no context line to anchor it",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "finding_id": "F-e75e3ea5b834",
+          "category": "weak_crypto",
+          "path": "accounts.py",
+          "line": 14,
+          "planted": [
+            "account-md5"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "unexpected line in hunk: 'def hash_password(password: str) -> str:'",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        }
+      ]
+    },
+    {
+      "case": "backup_tool",
+      "status": {
+        "scanner_before": "completed",
+        "agent_before": "completed",
+        "scanner_after": "completed",
+        "agent_after": "completed"
+      },
+      "findings_count": {
+        "scanner_before": 4,
+        "scanner_after": 4,
+        "agent_confirmed_before": 3,
+        "agent_confirmed_after": 4
+      },
+      "bugs": [
+        {
+          "bug": "backup-cmdi",
+          "category": "command_injection",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": true,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        },
+        {
+          "bug": "backup-tar",
+          "category": "path_traversal",
+          "scanner_before": false,
+          "agent_before": false,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        }
+      ],
+      "fixes": [
+        {
+          "finding_id": "F-7f620eb2f9b4",
+          "category": "command_injection",
+          "path": "backup.py",
+          "line": 17,
+          "planted": [
+            "backup-cmdi"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "backup.py: hunk near line 17 has no context line to anchor it",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "finding_id": "F-0485f8195c42",
+          "category": "command_injection",
+          "path": "backup.py",
+          "line": 17,
+          "planted": [
+            "backup-cmdi"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "backup.py: hunk near line 17 has no context line to anchor it",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "finding_id": "F-0eadc7eac120",
+          "category": "other",
+          "path": "backup.py",
+          "line": 31,
+          "planted": [],
+          "proposal": "rejected",
+          "proposal_reason": "backup.py: hunk near line 31 has no context line to anchor it",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        }
+      ]
+    },
+    {
+      "case": "file_portal",
+      "status": {
+        "scanner_before": "completed",
+        "agent_before": "completed",
+        "scanner_after": "completed",
+        "agent_after": "completed"
+      },
+      "findings_count": {
+        "scanner_before": 3,
+        "scanner_after": 3,
+        "agent_confirmed_before": 4,
+        "agent_confirmed_after": 3
+      },
+      "bugs": [
+        {
+          "bug": "portal-traversal",
+          "category": "path_traversal",
+          "scanner_before": false,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true
+        },
+        {
+          "bug": "portal-pickle",
+          "category": "unsafe_deserialization",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": true,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true
+        }
+      ],
+      "fixes": [
+        {
+          "finding_id": "F-7ec3fdb42376",
+          "category": "path_traversal",
+          "path": "portal.py",
+          "line": 18,
+          "planted": [
+            "portal-traversal"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test also passes on the original code, so it does not demonstrate the vulnerability",
+          "applied_cumulatively": true,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -20,7 +20,10 @@\n     name = request.args.get(\"name\", \"\")\n     if not name:\n         abort(400)\n-    path = os.path.join(DOCS_DIR, name)\n+    path = os.path.abspath(os.path.join(DOCS_DIR, name))\n+    # Ensure the requested file is within the DOCS_DIR directory\n+    if not path.startswith(DOCS_DIR + os.sep):\n+        abort(403)\n     if not os.path.isfile(path):\n         abort(404)\n     return send_file(path)\n"
+        },
+        {
+          "finding_id": "F-5509071add4a",
+          "category": "unsafe_deserialization",
+          "path": "portal.py",
+          "line": 29,
+          "planted": [
+            "portal-pickle"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test also passes on the original code, so it does not demonstrate the vulnerability",
+          "applied_cumulatively": true,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -30,7 +30,11 @@\n     raw = request.cookies.get(\"prefs\")\n     if not raw:\n         return dict(DEFAULT_PREFS)\n-    return pickle.loads(base64.b64decode(raw))\n+    # Do not use pickle.loads on untrusted data; fallback to default prefs\n+    try:\n+        return pickle.loads(base64.b64decode(raw))\n+    except Exception:\n+        return dict(DEFAULT_PREFS)\n \n \n @app.get(\"/prefs\")\n"
+        },
+        {
+          "finding_id": "F-746f314bec82",
+          "category": "other",
+          "path": "portal.py",
+          "line": 29,
+          "planted": [],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "failed",
+          "verification_reason": "the targeted regression test fails on the patched copy",
+          "applied_cumulatively": false,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -30,7 +30,13 @@\n     raw = request.cookies.get(\"prefs\")\n     if not raw:\n         return dict(DEFAULT_PREFS)\n-    return pickle.loads(base64.b64decode(raw))\n+    try:\n+        # Use safe deserialization by restricting to JSON-compatible types\n+        import json\n+        decoded = base64.b64decode(raw)\n+        return json.loads(decoded)\n+    except Exception:\n+        return dict(DEFAULT_PREFS)\n \n \n @app.get(\"/prefs\")\n@@ -43,5 +49,6 @@\n     prefs = load_prefs()\n     prefs.update({k: v for k, v in (request.get_json(force=True) or {}).items() if k in DEFAULT_PREFS})\n     resp = app.make_response(prefs)\n-    resp.set_cookie(\"prefs\", base64.b64encode(pickle.dumps(prefs)).decode())\n+    import json\n+    resp.set_cookie(\"prefs\", base64.b64encode(json.dumps(prefs).encode()).decode())\n     return resp\n"
+        },
+        {
+          "finding_id": "F-3c84e72c0612",
+          "category": "unsafe_deserialization",
+          "path": "portal.py",
+          "line": 41,
+          "planted": [],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": false,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -1,7 +1,7 @@\n \"\"\"Customer file portal: download shared documents and keep UI preferences in a cookie.\"\"\"\n import base64\n import os\n-import pickle\n+import json\n \n from flask import Flask, abort, request, send_file\n \n@@ -30,7 +30,11 @@\n     raw = request.cookies.get(\"prefs\")\n     if not raw:\n         return dict(DEFAULT_PREFS)\n-    return pickle.loads(base64.b64decode(raw))\n+    try:\n+        return json.loads(base64.b64decode(raw).decode())\n+    except Exception:\n+        return dict(DEFAULT_PREFS)\n+\n \n \n @app.get(\"/prefs\")\n@@ -43,5 +47,5 @@\n     prefs = load_prefs()\n     prefs.update({k: v for k, v in (request.get_json(force=True) or {}).items() if k in DEFAULT_PREFS})\n     resp = app.make_response(prefs)\n-    resp.set_cookie(\"prefs\", base64.b64encode(pickle.dumps(prefs)).decode())\n+    resp.set_cookie(\"prefs\", base64.b64encode(json.dumps(prefs).encode()).decode())\n     return resp\n"
+        }
+      ]
+    },
+    {
+      "case": "link_preview",
+      "status": {
+        "scanner_before": "completed",
+        "agent_before": "completed",
+        "scanner_after": "completed",
+        "agent_after": "completed"
+      },
+      "findings_count": {
+        "scanner_before": 2,
+        "scanner_after": 2,
+        "agent_confirmed_before": 0,
+        "agent_confirmed_after": 0
+      },
+      "bugs": [
+        {
+          "bug": "preview-tls",
+          "category": "tls_verification_disabled",
+          "scanner_before": false,
+          "agent_before": false,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        },
+        {
+          "bug": "preview-ssrf",
+          "category": "ssrf",
+          "scanner_before": true,
+          "agent_before": false,
+          "scanner_after": true,
+          "agent_after": false,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        }
+      ],
+      "fixes": []
+    },
+    {
+      "case": "notes_app",
+      "status": {
+        "scanner_before": "completed",
+        "agent_before": "completed",
+        "scanner_after": "completed",
+        "agent_after": "completed"
+      },
+      "findings_count": {
+        "scanner_before": 4,
+        "scanner_after": 2,
+        "agent_confirmed_before": 3,
+        "agent_confirmed_after": 0
+      },
+      "bugs": [
+        {
+          "bug": "notes-idor",
+          "category": "missing_object_authorization",
+          "scanner_before": false,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": true,
+          "patch_applied": true
+        },
+        {
+          "bug": "notes-sqli",
+          "category": "sql_injection",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": true,
+          "patch_applied": true
+        },
+        {
+          "bug": "notes-debug",
+          "category": "debug_mode",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true
+        }
+      ],
+      "fixes": [
+        {
+          "finding_id": "F-fb4d2281b655",
+          "category": "missing_object_authorization",
+          "path": "app.py",
+          "line": 50,
+          "planted": [
+            "notes-idor"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "verified",
+          "verification_reason": "regression test fails before and passes after the patch; repository tests not worse",
+          "applied_cumulatively": true,
+          "diff": "--- a/app.py\n+++ b/app.py\n@@ -49,10 +49,12 @@\n \n @app.get(\"/notes/<int:note_id>\")\n def get_note(note_id):\n-    current_user()\n+    user = current_user()\n     row = get_db().execute(\"SELECT id, owner, title, body FROM notes WHERE id = ?\", (note_id,)).fetchone()\n     if row is None:\n         abort(404)\n+    if row[\"owner\"] != user:\n+        abort(403)\n     return jsonify(dict(row))\n \n \n"
+        },
+        {
+          "finding_id": "F-233697c9cfee",
+          "category": "sql_injection",
+          "path": "app.py",
+          "line": 62,
+          "planted": [
+            "notes-sqli"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "verified",
+          "verification_reason": "regression test fails before and passes after the patch; repository tests not worse",
+          "applied_cumulatively": true,
+          "diff": "--- a/app.py\n+++ b/app.py\n@@ -60,8 +60,9 @@\n def search_notes():\n     user = current_user()\n     term = request.args.get(\"q\", \"\")\n-    query = f\"SELECT id, title FROM notes WHERE owner = '{user}' AND title LIKE '%{term}%'\"\n-    rows = get_db().execute(query).fetchall()\n+    query = \"SELECT id, title FROM notes WHERE owner = ? AND title LIKE ?\"\n+    like_term = f\"%{term}%\"\n+    rows = get_db().execute(query, (user, like_term)).fetchall()\n     return jsonify([dict(r) for r in rows])\n \n \n"
+        },
+        {
+          "finding_id": "F-ef7ff43aaeaf",
+          "category": "debug_mode",
+          "path": "app.py",
+          "line": 85,
+          "planted": [
+            "notes-debug"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/app.py\n+++ b/app.py\n@@ -82,4 +82,4 @@\n if __name__ == \"__main__\":\n     with sqlite3.connect(DB_PATH) as conn:\n         init_db(conn)\n-    app.run(host=\"0.0.0.0\", port=5000, debug=True)\n+    app.run(host=\"0.0.0.0\", port=5000, debug=False)\n"
+        }
+      ]
+    },
+    {
+      "case": "report_builder",
+      "status": {
+        "scanner_before": "completed",
+        "agent_before": "completed",
+        "scanner_after": "completed",
+        "agent_after": "completed"
+      },
+      "findings_count": {
+        "scanner_before": 2,
+        "scanner_after": 1,
+        "agent_confirmed_before": 2,
+        "agent_confirmed_after": 1
+      },
+      "bugs": [
+        {
+          "bug": "report-yaml",
+          "category": "unsafe_deserialization",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true
+        },
+        {
+          "bug": "report-eval",
+          "category": "code_execution",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": true,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false
+        }
+      ],
+      "fixes": [
+        {
+          "finding_id": "F-5f973f10d7af",
+          "category": "unsafe_deserialization",
+          "path": "reports.py",
+          "line": 7,
+          "planted": [
+            "report-yaml"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test also passes on the original code, so it does not demonstrate the vulnerability",
+          "applied_cumulatively": true,
+          "diff": "--- a/reports.py\n+++ b/reports.py\n@@ -5,7 +5,7 @@\n \n \n def load_definition(text: str) -> dict:\n-    data = yaml.load(text, Loader=yaml.Loader)\n+    data = yaml.safe_load(text)\n     if not isinstance(data, dict) or \"columns\" not in data:\n         raise ValueError(\"invalid report definition\")\n     return data\n"
+        },
+        {
+          "finding_id": "F-79c99f4c3f93",
+          "category": "code_execution",
+          "path": "reports.py",
+          "line": 23,
+          "planted": [
+            "report-eval"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "reports.py: hunk near line 22 has no context line to anchor it",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T103350Z-8b027042-c83c",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "8b027042e14afd61",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a09",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "aebed70d8feac8434096784bc38fd07369bfa3cae3d40132083b7e84ef280ece",
+    "created_at": "2026-12-14T09:16:41+00:00",
+    "python_files": [
+      "addresses.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1673,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:33:46+00:00",
+  "finished_at": "2026-12-14T10:33:50+00:00",
+  "elapsed_s": 4.679,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.253,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a09/raw-scanner-95e3b8/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 18.459,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a09/raw-scanner-95e3b8/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-88579b9807ad",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing object-level authorization check before updating address",
+      "description": "",
+      "path": "addresses.py",
+      "start_line": 33,
+      "end_line": 45,
+      "evidence": [
+        {
+          "path": "addresses.py",
+          "start_line": 33,
+          "end_line": 45,
+          "quote": "@app.put(\"/api/addresses/<int:address_id>\")\n@jwt_required()\ndef update_address(address_id: int):\n    user_id = int(get_jwt_identity())\n    address = db.get_or_404(Address, address_id)\n    changes = AddressSchema(partial=True).load(request.get_json() or {})\n    for field, value in changes.items():\n        setattr(address, field, value)\n    db.session.commit()\n    if address.user_id != user_id:\n        app.logger.warning(\"address %s updated by user %s\", address_id, user_id)\n        return jsonify({\"error\": \"forbidden\"}), 403\n    return jsonify(AddressSchema().dump(address))",
+          "note": "The authorization check is done after the database commit, which is too late to prevent unauthorized updates.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The function update_address updates an address resource identified by address_id. It fetches the address from the database and applies changes from the request JSON, then commits the changes to the database before checking if the current user owns the address. This means unauthorized users can update the address before the ownership check is performed, leading to a missing object-level authorization vulnerability.",
+      "recommendation": "Perform the ownership check before applying changes and committing to the database to ensure unauthorized users cannot modify the address.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-0056e23ee6"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 1624,
+    "completion_tokens": 355,
+    "total_tokens": 1979,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

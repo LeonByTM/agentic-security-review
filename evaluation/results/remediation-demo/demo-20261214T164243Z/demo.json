@@ -1,0 +1,793 @@
+{
+  "run_at": "20261214T164243Z",
+  "rounds": 3,
+  "model": "gpt-4.1-mini",
+  "sandbox": true,
+  "note": "illustrative; planted bugs; not a benchmark",
+  "cases": [
+    {
+      "case": "account_service",
+      "rounds": [
+        {
+          "round": 0,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 3,
+          "agent_confirmed": 3,
+          "scanner_hits": [
+            "account-md5",
+            "account-random",
+            "account-secret"
+          ],
+          "agent_hits": [
+            "account-md5",
+            "account-random",
+            "account-secret"
+          ]
+        },
+        {
+          "round": 1,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 1,
+          "agent_confirmed": 1,
+          "scanner_hits": [
+            "account-md5"
+          ],
+          "agent_hits": [
+            "account-md5"
+          ]
+        },
+        {
+          "round": 2,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 1,
+          "agent_confirmed": 1,
+          "scanner_hits": [
+            "account-md5"
+          ],
+          "agent_hits": [
+            "account-md5"
+          ]
+        },
+        {
+          "round": 3,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 1,
+          "agent_confirmed": 0,
+          "scanner_hits": [],
+          "agent_hits": []
+        }
+      ],
+      "bugs": [
+        {
+          "bug": "account-md5",
+          "category": "weak_crypto",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "bug": "account-random",
+          "category": "insecure_randomness",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        },
+        {
+          "bug": "account-secret",
+          "category": "hardcoded_secret",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "round": 0,
+          "finding_id": "F-c058369ab7ba",
+          "category": "insecure_randomness",
+          "path": "accounts.py",
+          "line": 31,
+          "planted": [
+            "account-random"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/accounts.py\n+++ b/accounts.py\n@@ -1,6 +1,6 @@\n \"\"\"Account service: registration, login and password reset tokens.\"\"\"\n import hashlib\n-import random\n+import secrets\n import string\n import time\n \n@@ -31,7 +31,7 @@\n def new_reset_token(username: str) -> str:\n     if username not in _users:\n         raise KeyError(username)\n-    token = \"\".join(random.choice(string.ascii_letters + string.digits) for _ in range(24))\n+    token = secrets.token_urlsafe(18)  # 24 chars approx\n     _reset_tokens[token] = (username, time.time() + RESET_TTL)\n     return token\n \n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-e86cb5d7b345",
+          "category": "hardcoded_secret",
+          "path": "accounts.py",
+          "line": 7,
+          "planted": [
+            "account-secret"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/accounts.py\n+++ b/accounts.py\n@@ -4,7 +4,11 @@\n import string\n import time\n \n-SECRET_KEY = \"s3cr3t-signing-key-2026\"\n+import os\n+\n+SECRET_KEY = os.environ.get(\"SECRET_KEY\")\n+if not SECRET_KEY:\n+    raise RuntimeError(\"SECRET_KEY environment variable not set\")\n RESET_TTL = 15 * 60\n \n _users: dict[str, dict] = {}\n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-e75e3ea5b834",
+          "category": "weak_crypto",
+          "path": "accounts.py",
+          "line": 14,
+          "planted": [
+            "account-md5"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "accounts.py: context does not match the snapshot near line 26",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "round": 1,
+          "finding_id": "F-4722a5558437",
+          "category": "weak_crypto",
+          "path": "accounts.py",
+          "line": 18,
+          "planted": [
+            "account-md5"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "accounts.py: context does not match the snapshot near line 17",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "round": 2,
+          "finding_id": "F-4722a5558437",
+          "category": "weak_crypto",
+          "path": "accounts.py",
+          "line": 18,
+          "planted": [
+            "account-md5"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "regression test unusable: regression test imports forbidden module 'importlib'",
+          "applied_cumulatively": true,
+          "diff": "--- a/accounts.py\n+++ b/accounts.py\n@@ -15,8 +15,20 @@\n _reset_tokens: dict[str, tuple[str, float]] = {}\n \n \n+import hashlib\n+\n def hash_password(password: str) -> str:\n-    return hashlib.md5(password.encode()).hexdigest()\n+    salt = secrets.token_bytes(16)\n+    # Use PBKDF2 with SHA256, 100,000 iterations\n+    dk = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 100000)\n+    # Store salt and hash together, hex encoded\n+    return salt.hex() + dk.hex()\n+\n+def verify_password(stored_hash: str, password: str) -> bool:\n+    salt = bytes.fromhex(stored_hash[:32])\n+    stored_dk = stored_hash[32:]\n+    dk = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 100000)\n+    return dk.hex() == stored_dk\n \n \n def register(username: str, password: str) -> None:\n@@ -29,7 +41,7 @@\n \n def login(username: str, password: str) -> bool:\n     user = _users.get(username)\n-    return bool(user) and user[\"password\"] == hash_password(password)\n+    return bool(user) and verify_password(user[\"password\"], password)\n \n \n def new_reset_token(username: str) -> str:\n@@ -50,6 +62,8 @@\n     _users[username][\"password\"] = hash_password(new_password)\n     return True\n \n+    return True\n+\n \n def sign(payload: str) -> str:\n     return hashlib.sha256((SECRET_KEY + payload).encode()).hexdigest()\n"
+        }
+      ]
+    },
+    {
+      "case": "backup_tool",
+      "rounds": [
+        {
+          "round": 0,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 4,
+          "agent_confirmed": 3,
+          "scanner_hits": [
+            "backup-cmdi"
+          ],
+          "agent_hits": [
+            "backup-cmdi"
+          ]
+        },
+        {
+          "round": 1,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 4,
+          "agent_confirmed": 1,
+          "scanner_hits": [
+            "backup-cmdi"
+          ],
+          "agent_hits": []
+        },
+        {
+          "round": 2,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 4,
+          "agent_confirmed": 1,
+          "scanner_hits": [
+            "backup-cmdi"
+          ],
+          "agent_hits": [
+            "backup-cmdi"
+          ]
+        },
+        {
+          "round": 3,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 4,
+          "agent_confirmed": 0,
+          "scanner_hits": [
+            "backup-cmdi"
+          ],
+          "agent_hits": []
+        }
+      ],
+      "bugs": [
+        {
+          "bug": "backup-cmdi",
+          "category": "command_injection",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": true,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "bug": "backup-tar",
+          "category": "path_traversal",
+          "scanner_before": false,
+          "agent_before": false,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false,
+          "rounds_reported": []
+        }
+      ],
+      "fixes": [
+        {
+          "round": 0,
+          "finding_id": "F-7f620eb2f9b4",
+          "category": "command_injection",
+          "path": "backup.py",
+          "line": 17,
+          "planted": [
+            "backup-cmdi"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/backup.py\n+++ b/backup.py\n@@ -18,8 +18,8 @@\n     \"\"\"Archive project_dir as <label>.tar.gz using the system tar.\"\"\"\n     BACKUP_ROOT.mkdir(parents=True, exist_ok=True)\n     target = BACKUP_ROOT / f\"{label}.tar.gz\"\n-    cmd = f\"tar -czf {target} -C {project_dir} .\"\n-    subprocess.run(cmd, shell=True, check=True)\n+    # Use list args to avoid shell=True and prevent command injection\n+    subprocess.run([\"tar\", \"-czf\", str(target), \"-C\", project_dir, \".\"], check=True)\n     return target\n \n \n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-0485f8195c42",
+          "category": "command_injection",
+          "path": "backup.py",
+          "line": 17,
+          "planted": [
+            "backup-cmdi"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": false,
+          "diff": "--- a/backup.py\n+++ b/backup.py\n@@ -18,8 +18,8 @@\n     \"\"\"Archive project_dir as <label>.tar.gz using the system tar.\"\"\"\n     BACKUP_ROOT.mkdir(parents=True, exist_ok=True)\n     target = BACKUP_ROOT / f\"{label}.tar.gz\"\n-    cmd = f\"tar -czf {target} -C {project_dir} .\"\n-    subprocess.run(cmd, shell=True, check=True)\n+    # Use list args to avoid shell injection\n+    subprocess.run([\"tar\", \"-czf\", str(target), \"-C\", project_dir, \".\"], check=True)\n     return target\n \n \n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-0eadc7eac120",
+          "category": "other",
+          "path": "backup.py",
+          "line": 31,
+          "planted": [],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "verified",
+          "verification_reason": "regression test fails before and passes after the patch; repository tests not worse",
+          "applied_cumulatively": true,
+          "diff": "--- a/backup.py\n+++ b/backup.py\n@@ -29,10 +29,20 @@\n \n \n def restore_backup(archive_path: str, name: str) -> Path:\n-    \"\"\"Unpack an uploaded archive into RESTORE_ROOT/<name>.\"\"\"\n+    \"\"\"Unpack an uploaded archive into RESTORE_ROOT/<name> safely preventing path traversal.\"\"\"\n     dest = RESTORE_ROOT / name\n     dest.mkdir(parents=True, exist_ok=True)\n+\n+    def is_within_directory(directory, target):\n+        abs_directory = os.path.abspath(directory)\n+        abs_target = os.path.abspath(target)\n+        return abs_target.startswith(abs_directory + os.sep)\n+\n     with tarfile.open(archive_path, \"r:gz\") as tar:\n+        for member in tar.getmembers():\n+            member_path = os.path.join(dest, member.name)\n+            if not is_within_directory(dest, member_path):\n+                raise Exception(\"Attempted Path Traversal in Tar File\")\n         tar.extractall(dest)\n     return dest\n \n"
+        },
+        {
+          "round": 1,
+          "finding_id": "F-0eadc7eac120",
+          "category": "other",
+          "path": "backup.py",
+          "line": 31,
+          "planted": [],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/backup.py\n+++ b/backup.py\n@@ -43,7 +43,13 @@\n             member_path = os.path.join(dest, member.name)\n             if not is_within_directory(dest, member_path):\n                 raise Exception(\"Attempted Path Traversal in Tar File\")\n-        tar.extractall(dest)\n+        safe_members = []\n+        for member in tar.getmembers():\n+            member_path = os.path.join(dest, member.name)\n+            if not is_within_directory(dest, member_path):\n+                raise Exception(\"Attempted Path Traversal in Tar File\")\n+            safe_members.append(member)\n+        tar.extractall(dest, members=safe_members)\n     return dest\n \n \n"
+        },
+        {
+          "round": 2,
+          "finding_id": "F-7c2ef8caceb7",
+          "category": "command_injection",
+          "path": "backup.py",
+          "line": 26,
+          "planted": [
+            "backup-cmdi"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/backup.py\n+++ b/backup.py\n@@ -24,7 +24,11 @@\n \n \n def disk_usage(path: str) -> str:\n-    out = subprocess.run([\"du\", \"-sh\", path], capture_output=True, text=True, check=True)\n+    # Validate that path is a safe directory path under BACKUP_ROOT to prevent command injection\n+    p = Path(path).resolve()\n+    if not str(p).startswith(str(BACKUP_ROOT.resolve())):\n+        raise ValueError(\"Invalid path: outside of backup root\")\n+    out = subprocess.run([\"du\", \"-sh\", str(p)], capture_output=True, text=True, check=True)\n     return out.stdout.split()[0]\n \n \n"
+        }
+      ]
+    },
+    {
+      "case": "file_portal",
+      "rounds": [
+        {
+          "round": 0,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 3,
+          "agent_confirmed": 4,
+          "scanner_hits": [
+            "portal-pickle"
+          ],
+          "agent_hits": [
+            "portal-pickle",
+            "portal-traversal"
+          ]
+        },
+        {
+          "round": 1,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 2,
+          "agent_confirmed": 1,
+          "scanner_hits": [],
+          "agent_hits": []
+        },
+        {
+          "round": 2,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 1,
+          "agent_confirmed": 0,
+          "scanner_hits": [],
+          "agent_hits": []
+        }
+      ],
+      "bugs": [
+        {
+          "bug": "portal-traversal",
+          "category": "path_traversal",
+          "scanner_before": false,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        },
+        {
+          "bug": "portal-pickle",
+          "category": "unsafe_deserialization",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "round": 0,
+          "finding_id": "F-7ec3fdb42376",
+          "category": "path_traversal",
+          "path": "portal.py",
+          "line": 18,
+          "planted": [
+            "portal-traversal"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -20,7 +20,9 @@\n     name = request.args.get(\"name\", \"\")\n     if not name:\n         abort(400)\n-    path = os.path.join(DOCS_DIR, name)\n+    path = os.path.abspath(os.path.join(DOCS_DIR, name))\n+    if not path.startswith(DOCS_DIR + os.sep):\n+        abort(403)\n     if not os.path.isfile(path):\n         abort(404)\n     return send_file(path)\n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-5509071add4a",
+          "category": "unsafe_deserialization",
+          "path": "portal.py",
+          "line": 29,
+          "planted": [
+            "portal-pickle"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -30,7 +30,16 @@\n     raw = request.cookies.get(\"prefs\")\n     if not raw:\n         return dict(DEFAULT_PREFS)\n-    return pickle.loads(base64.b64decode(raw))\n+    try:\n+        # Use safe literal_eval on decoded string instead of pickle\n+        import ast\n+        decoded = base64.b64decode(raw).decode('utf-8')\n+        prefs = ast.literal_eval(decoded)\n+        if not isinstance(prefs, dict):\n+            return dict(DEFAULT_PREFS)\n+        return prefs\n+    except Exception:\n+        return dict(DEFAULT_PREFS)\n \n \n @app.get(\"/prefs\")\n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-3fd8e03aea67",
+          "category": "unsafe_deserialization",
+          "path": "portal.py",
+          "line": 29,
+          "planted": [
+            "portal-pickle"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": false,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -30,7 +30,16 @@\n     raw = request.cookies.get(\"prefs\")\n     if not raw:\n         return dict(DEFAULT_PREFS)\n-    return pickle.loads(base64.b64decode(raw))\n+    try:\n+        # Only allow safe keys and values from the deserialized prefs\n+        prefs = pickle.loads(base64.b64decode(raw))\n+        if not isinstance(prefs, dict):\n+            return dict(DEFAULT_PREFS)\n+        # Filter prefs to only allow keys in DEFAULT_PREFS and simple types\n+        safe_prefs = {k: v for k, v in prefs.items() if k in DEFAULT_PREFS and isinstance(v, type(DEFAULT_PREFS[k]))}\n+        return safe_prefs\n+    except Exception:\n+        return dict(DEFAULT_PREFS)\n \n \n @app.get(\"/prefs\")\n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-3c84e72c0612",
+          "category": "unsafe_deserialization",
+          "path": "portal.py",
+          "line": 41,
+          "planted": [],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": false,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -1,7 +1,7 @@\n \"\"\"Customer file portal: download shared documents and keep UI preferences in a cookie.\"\"\"\n import base64\n import os\n-import pickle\n+import json\n \n from flask import Flask, abort, request, send_file\n \n@@ -30,7 +30,10 @@\n     raw = request.cookies.get(\"prefs\")\n     if not raw:\n         return dict(DEFAULT_PREFS)\n-    return pickle.loads(base64.b64decode(raw))\n+    try:\n+        return json.loads(base64.b64decode(raw).decode())\n+    except Exception:\n+        return dict(DEFAULT_PREFS)\n \n \n @app.get(\"/prefs\")\n@@ -43,5 +46,5 @@\n     prefs = load_prefs()\n     prefs.update({k: v for k, v in (request.get_json(force=True) or {}).items() if k in DEFAULT_PREFS})\n     resp = app.make_response(prefs)\n-    resp.set_cookie(\"prefs\", base64.b64encode(pickle.dumps(prefs)).decode())\n+    resp.set_cookie(\"prefs\", base64.b64encode(json.dumps(prefs).encode()).decode())\n     return resp\n"
+        },
+        {
+          "round": 1,
+          "finding_id": "F-46960d16f4a3",
+          "category": "unsafe_deserialization",
+          "path": "portal.py",
+          "line": 52,
+          "planted": [],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test also passes on the original code, so it does not demonstrate the vulnerability",
+          "applied_cumulatively": true,
+          "diff": "--- a/portal.py\n+++ b/portal.py\n@@ -53,6 +53,7 @@\n def set_prefs():\n     prefs = load_prefs()\n     prefs.update({k: v for k, v in (request.get_json(force=True) or {}).items() if k in DEFAULT_PREFS})\n+    import json\n     resp = app.make_response(prefs)\n-    resp.set_cookie(\"prefs\", base64.b64encode(pickle.dumps(prefs)).decode())\n+    resp.set_cookie(\"prefs\", base64.b64encode(json.dumps(prefs).encode()).decode())\n     return resp\n"
+        }
+      ]
+    },
+    {
+      "case": "link_preview",
+      "rounds": [
+        {
+          "round": 0,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 2,
+          "agent_confirmed": 0,
+          "scanner_hits": [
+            "preview-ssrf"
+          ],
+          "agent_hits": []
+        }
+      ],
+      "bugs": [
+        {
+          "bug": "preview-tls",
+          "category": "tls_verification_disabled",
+          "scanner_before": false,
+          "agent_before": false,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false,
+          "rounds_reported": []
+        },
+        {
+          "bug": "preview-ssrf",
+          "category": "ssrf",
+          "scanner_before": true,
+          "agent_before": false,
+          "scanner_after": true,
+          "agent_after": false,
+          "patch_proposed": false,
+          "patch_verified": false,
+          "patch_applied": false,
+          "rounds_reported": [
+            0
+          ]
+        }
+      ],
+      "fixes": []
+    },
+    {
+      "case": "notes_app",
+      "rounds": [
+        {
+          "round": 0,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 4,
+          "agent_confirmed": 3,
+          "scanner_hits": [
+            "notes-debug",
+            "notes-sqli"
+          ],
+          "agent_hits": [
+            "notes-debug",
+            "notes-idor",
+            "notes-sqli"
+          ]
+        },
+        {
+          "round": 1,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 2,
+          "agent_confirmed": 0,
+          "scanner_hits": [],
+          "agent_hits": []
+        }
+      ],
+      "bugs": [
+        {
+          "bug": "notes-idor",
+          "category": "missing_object_authorization",
+          "scanner_before": false,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": true,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        },
+        {
+          "bug": "notes-sqli",
+          "category": "sql_injection",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        },
+        {
+          "bug": "notes-debug",
+          "category": "debug_mode",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "round": 0,
+          "finding_id": "F-fb4d2281b655",
+          "category": "missing_object_authorization",
+          "path": "app.py",
+          "line": 50,
+          "planted": [
+            "notes-idor"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "verified",
+          "verification_reason": "regression test fails before and passes after the patch; repository tests not worse",
+          "applied_cumulatively": true,
+          "diff": "--- a/app.py\n+++ b/app.py\n@@ -49,10 +49,12 @@\n \n @app.get(\"/notes/<int:note_id>\")\n def get_note(note_id):\n-    current_user()\n+    user = current_user()\n     row = get_db().execute(\"SELECT id, owner, title, body FROM notes WHERE id = ?\", (note_id,)).fetchone()\n     if row is None:\n         abort(404)\n+    if row[\"owner\"] != user:\n+        abort(403)\n     return jsonify(dict(row))\n \n \n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-233697c9cfee",
+          "category": "sql_injection",
+          "path": "app.py",
+          "line": 62,
+          "planted": [
+            "notes-sqli"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test also passes on the original code, so it does not demonstrate the vulnerability",
+          "applied_cumulatively": true,
+          "diff": "--- a/app.py\n+++ b/app.py\n@@ -60,8 +60,9 @@\n def search_notes():\n     user = current_user()\n     term = request.args.get(\"q\", \"\")\n-    query = f\"SELECT id, title FROM notes WHERE owner = '{user}' AND title LIKE '%{term}%'\"\n-    rows = get_db().execute(query).fetchall()\n+    query = \"SELECT id, title FROM notes WHERE owner = ? AND title LIKE ?\"\n+    like_term = f\"%{term}%\"\n+    rows = get_db().execute(query, (user, like_term)).fetchall()\n     return jsonify([dict(r) for r in rows])\n \n \n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-32f01c0e9601",
+          "category": "debug_mode",
+          "path": "app.py",
+          "line": 82,
+          "planted": [
+            "notes-debug"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "not_verified",
+          "verification_reason": "the regression test fails on both the original and the patched copy (test or patch wrong)",
+          "applied_cumulatively": true,
+          "diff": "--- a/app.py\n+++ b/app.py\n@@ -82,4 +82,5 @@\n if __name__ == \"__main__\":\n     with sqlite3.connect(DB_PATH) as conn:\n         init_db(conn)\n-    app.run(host=\"0.0.0.0\", port=5000, debug=True)\n+    app.run(host=\"0.0.0.0\", port=5000, debug=False)\n+\n"
+        }
+      ]
+    },
+    {
+      "case": "report_builder",
+      "rounds": [
+        {
+          "round": 0,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 2,
+          "agent_confirmed": 2,
+          "scanner_hits": [
+            "report-eval",
+            "report-yaml"
+          ],
+          "agent_hits": [
+            "report-eval",
+            "report-yaml"
+          ]
+        },
+        {
+          "round": 1,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 1,
+          "agent_confirmed": 1,
+          "scanner_hits": [
+            "report-eval"
+          ],
+          "agent_hits": [
+            "report-eval"
+          ]
+        },
+        {
+          "round": 2,
+          "scanner_status": "completed",
+          "agent_status": "completed",
+          "scanner_findings": 1,
+          "agent_confirmed": 0,
+          "scanner_hits": [],
+          "agent_hits": []
+        }
+      ],
+      "bugs": [
+        {
+          "bug": "report-yaml",
+          "category": "unsafe_deserialization",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": false,
+          "patch_applied": true,
+          "rounds_reported": [
+            0
+          ]
+        },
+        {
+          "bug": "report-eval",
+          "category": "code_execution",
+          "scanner_before": true,
+          "agent_before": true,
+          "scanner_after": false,
+          "agent_after": false,
+          "patch_proposed": true,
+          "patch_verified": true,
+          "patch_applied": true,
+          "rounds_reported": [
+            0,
+            1
+          ]
+        }
+      ],
+      "fixes": [
+        {
+          "round": 0,
+          "finding_id": "F-5f973f10d7af",
+          "category": "unsafe_deserialization",
+          "path": "reports.py",
+          "line": 7,
+          "planted": [
+            "report-yaml"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "failed",
+          "verification_reason": "the targeted regression test fails on the patched copy",
+          "applied_cumulatively": true,
+          "diff": "--- a/reports.py\n+++ b/reports.py\n@@ -5,7 +5,7 @@\n \n \n def load_definition(text: str) -> dict:\n-    data = yaml.load(text, Loader=yaml.Loader)\n+    data = yaml.safe_load(text)\n     if not isinstance(data, dict) or \"columns\" not in data:\n         raise ValueError(\"invalid report definition\")\n     return data\n"
+        },
+        {
+          "round": 0,
+          "finding_id": "F-79c99f4c3f93",
+          "category": "code_execution",
+          "path": "reports.py",
+          "line": 23,
+          "planted": [
+            "report-eval"
+          ],
+          "proposal": "rejected",
+          "proposal_reason": "reports.py: context does not match the snapshot near line 22",
+          "verification": "not_verified",
+          "verification_reason": "no applicable patch proposal",
+          "applied_cumulatively": false,
+          "diff": null
+        },
+        {
+          "round": 1,
+          "finding_id": "F-79c99f4c3f93",
+          "category": "code_execution",
+          "path": "reports.py",
+          "line": 23,
+          "planted": [
+            "report-eval"
+          ],
+          "proposal": "proposed",
+          "proposal_reason": "",
+          "verification": "verified",
+          "verification_reason": "regression test fails before and passes after the patch; repository tests not worse",
+          "applied_cumulatively": true,
+          "diff": "--- a/reports.py\n+++ b/reports.py\n@@ -21,8 +21,25 @@\n \n \n def computed_total(formula: str, totals: dict) -> float:\n-    \"\"\"Evaluate a formula such as 'revenue - cost' using the computed totals.\"\"\"\n-    return eval(formula, {}, dict(totals))\n+    \"\"\"Evaluate a formula such as 'revenue - cost' using the computed totals safely.\"\"\"\n+    # Only allow formulas with simple arithmetic operators and variable names from totals\n+    import ast\n+\n+    allowed_nodes = {\n+        ast.Expression, ast.BinOp, ast.UnaryOp, ast.Num, ast.Load, ast.Name,\n+        ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod, ast.Pow, ast.USub, ast.UAdd, ast.Constant\n+    }\n+\n+    tree = ast.parse(formula, mode='eval')\n+\n+    for node in ast.walk(tree):\n+        if type(node) not in allowed_nodes:\n+            raise ValueError(f\"Disallowed expression in formula: {type(node).__name__}\")\n+        if isinstance(node, ast.Name) and node.id not in totals:\n+            raise ValueError(f\"Unknown variable in formula: {node.id}\")\n+\n+    code = compile(tree, '<string>', 'eval')\n+    return eval(code, {}, totals)\n \n \n def build(definition_text: str, rows: list[dict]) -> dict:\n"
+        }
+      ]
+    }
+  ]
+}

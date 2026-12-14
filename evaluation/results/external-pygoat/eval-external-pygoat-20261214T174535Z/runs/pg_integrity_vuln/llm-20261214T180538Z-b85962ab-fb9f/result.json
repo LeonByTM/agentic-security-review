@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T180538Z-b85962ab-fb9f",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "b85962ab46a0468b",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b85962ab46a0468b/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_integrity_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0e9fd3516d4741abbbf4f598731fdc1f15b054b59cd1ceb0c90c2480b699ed02",
+    "created_at": "2026-12-14T18:04:35+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2032,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:05:27+00:00",
+  "finished_at": "2026-12-14T18:05:38+00:00",
+  "elapsed_s": 10.494,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-979ede523f35",
+      "category": "other",
+      "cwe": null,
+      "title": "Insecure Deserialization of Pickle Data from User-Controlled Cookie",
+      "description": "",
+      "path": "app.py",
+      "start_line": 23,
+      "end_line": 36,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 23,
+          "end_line": 36,
+          "quote": "    token = request.cookies.get('token')\n    if token is None:\n        token = encoded_user\n        response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n        response.set_cookie(key='token', value=token.decode('utf-8'))\n    else:\n        try:\n            token = base64.b64decode(token)\n            admin = pickle.loads(token)\n            if admin.admin == 1:\n                response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n        except Exception as e:\n            response = render_template('lab1.html', error=str(e))\n    return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "critical",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can craft a malicious pickle payload and set it as the 'token' cookie to execute arbitrary code on the server during deserialization, leading to remote code execution.",
+      "rationale": "The application directly deserializes user-controlled data from a cookie using pickle.loads without any validation or integrity checks, which is a well-known critical security vulnerability.",
+      "recommendation": "Avoid using pickle for deserializing untrusted data. Use safer serialization formats like JSON with strict schema validation. If pickle must be used, implement strong integrity checks such as HMAC signatures and do not deserialize data from untrusted sources.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The vulnerability depends on the attacker being able to set the 'token' cookie; however, cookies are client-controlled, so this is trivially achievable.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-b81f2f7adb89",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Potential Missing Authorization Check on File Download Endpoint",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "    @app.route('/download/<path:filename>')\n    def serve_file(filename):\n        return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An authenticated or unauthenticated user may be able to download any file from the 'static' directory without restriction, potentially exposing sensitive files if any exist there.",
+      "rationale": "There is no visible authorization or authentication check before serving files from the static directory. It is unclear if all files in 'static' are safe for public download.",
+      "recommendation": "Implement authorization checks to ensure only authorized users can download certain files. Consider restricting the filenames to an allow-list or validating user permissions.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The static directory contents and intended access policy are not fully known; if all files are public, this may not be a vulnerability.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1284,
+    "completion_tokens": 691,
+    "total_tokens": 1975,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

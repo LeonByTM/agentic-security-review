@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T165847Z-b84579e7-1d66",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "b84579e7e89df232",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b84579e7e89df232/src",
+    "source_kind": "local",
+    "source": "/private/var/folders/c8/swq5mqcd42jf3cmhwhg662hr0000gn/T/remdemo-fgxs_qf4/report_builder/r0",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "aa6ec6e6a39cd71ac7fdec9194d5091807407fecb16f28ca3418a49e69c015a3",
+    "created_at": "2026-12-14T14:53:44+00:00",
+    "python_files": [
+      "reports.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1237,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T16:58:31+00:00",
+  "finished_at": "2026-12-14T16:58:47+00:00",
+  "elapsed_s": 16.092,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b84579e7e89df232/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.203,
+      "raw_result_count": 2,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/report_builder/round0/raw-scanner-c72e27/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b84579e7e89df232/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.749,
+      "raw_result_count": 2,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/report_builder/round0/raw-scanner-c72e27/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b84579e7e89df232/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.612,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T164243Z/runs/report_builder/round0/raw-scanner-c72e27/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-5f973f10d7af",
+      "category": "unsafe_deserialization",
+      "cwe": "CWE-502",
+      "title": "Unsafe use of yaml.load allowing arbitrary object instantiation",
+      "description": "",
+      "path": "reports.py",
+      "start_line": 7,
+      "end_line": 11,
+      "evidence": [
+        {
+          "path": "reports.py",
+          "start_line": 7,
+          "end_line": 11,
+          "quote": "def load_definition(text: str) -> dict:\n    data = yaml.load(text, Loader=yaml.Loader)\n    if not isinstance(data, dict) or \"columns\" not in data:\n        raise ValueError(\"invalid report definition\")\n    return data",
+          "note": "This function uses yaml.load with yaml.Loader, which is unsafe and allows arbitrary object instantiation.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B506",
+      "also_reported_by": [
+        "semgrep:python.lang.security.deserialization.avoid-pyyaml-load"
+      ],
+      "scanner_severity": "medium",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The function load_definition uses yaml.load with yaml.Loader, which is known to be unsafe because it can instantiate arbitrary Python objects from the YAML input. This can lead to code execution or other security issues if untrusted YAML input is processed. There is no indication of any protection or sanitization of the input before loading. The safer alternative yaml.safe_load is not used.",
+      "recommendation": "Replace yaml.load with yaml.safe_load to safely parse YAML input without allowing arbitrary object instantiation.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_files",
+          "arguments": {
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports.py",
+            "start_line": 1,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "reports.py lines 1-15:",
+          "evidence_refs": [
+            "reports.py:1-15"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "load_definition",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "find_references",
+          "arguments": {
+            "name": "load_definition"
+          },
+          "ok": true,
+          "summary": "called by build (reports.py:28-33)",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports.py",
+            "start_line": 20,
+            "end_line": 35
+          },
+          "ok": true,
+          "summary": "reports.py lines 20-35:",
+          "evidence_refs": [
+            "reports.py:20-35"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "load_definition",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "yaml.load"
+          },
+          "ok": true,
+          "summary": "reports.py:8: data = yaml.load(text, Loader=yaml.Loader)",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "yaml.safe_load"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-a38c84f52c"
+    },
+    {
+      "id": "F-79c99f4c3f93",
+      "category": "code_execution",
+      "cwe": "CWE-95",
+      "title": "Use of eval with user-controlled input in computed_total function",
+      "description": "",
+      "path": "reports.py",
+      "start_line": 23,
+      "end_line": 25,
+      "evidence": [
+        {
+          "path": "reports.py",
+          "start_line": 23,
+          "end_line": 25,
+          "quote": "def computed_total(formula: str, totals: dict) -> float:\n    \"\"\"Evaluate a formula such as 'revenue - cost' using the computed totals.\"\"\"\n    return eval(formula, {}, dict(totals))",
+          "note": "The function uses eval on the formula argument, which may be user-controlled, leading to arbitrary code execution.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B307",
+      "also_reported_by": [
+        "semgrep:python.lang.security.audit.eval-detected"
+      ],
+      "scanner_severity": "medium",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The computed_total function directly uses Python's eval() on the formula string without any sanitization or restriction. This allows an attacker to execute arbitrary code if they can control the formula input. The use of eval here is flagged by Bandit (rule B307) as insecure. A safer alternative would be to use ast.literal_eval or a dedicated expression parser that does not allow code execution.",
+      "recommendation": "Replace eval with a safer evaluation method such as ast.literal_eval if the formulas are simple literals, or use a safe expression evaluation library like asteval or numexpr. Validate and sanitize the formula input to prevent code injection.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The exact source of the formula input is not shown, so the level of user control is uncertain. However, the use of eval on any untrusted input is a critical risk.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-e2cfb264fc"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1,
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 18965,
+    "completion_tokens": 778,
+    "total_tokens": 19743,
+    "llm_calls": 10,
+    "tool_calls": 10,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

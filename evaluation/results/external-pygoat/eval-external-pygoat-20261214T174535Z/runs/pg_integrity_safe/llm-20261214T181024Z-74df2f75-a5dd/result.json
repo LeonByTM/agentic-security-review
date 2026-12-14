@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T181024Z-74df2f75-a5dd",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "74df2f7573a3d958",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/74df2f7573a3d958/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_integrity_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "e9e16a48fc5354fdaeb590ca008992c141ef2cb99f32afb13952f6ae568a5bc1",
+    "created_at": "2026-12-14T18:09:32+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2096,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:10:15+00:00",
+  "finished_at": "2026-12-14T18:10:24+00:00",
+  "elapsed_s": 9.09,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-b81f2f7adb89",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on file download endpoint",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "@app.route('/download/<path:filename>')\ndef serve_file(filename):\n    return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "Any authenticated or unauthenticated user can download any file from the 'static' directory, potentially exposing sensitive files.",
+      "rationale": "The route '/download/<path:filename>' allows arbitrary file names to be passed and served from the 'static' directory without any authorization or authentication checks. There is no verification that the user is allowed to access the requested file.",
+      "recommendation": "Implement proper authorization checks to ensure that only authorized users can download specific files. Consider validating the filename against an allow-list or user permissions before serving the file.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any authentication or authorization middleware or decorators that might protect this route, so the conclusion is based on the visible code only.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-bd1ba9f73e6f",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Potential path traversal vulnerability in file download endpoint",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "@app.route('/download/<path:filename>')\ndef serve_file(filename):\n    return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can craft a filename with path traversal sequences (e.g., '../') to access files outside the intended 'static' directory, potentially exposing sensitive files on the server.",
+      "rationale": "The 'filename' parameter is taken directly from the URL and passed to send_from_directory without any sanitization or canonicalization. Flask's send_from_directory does some protection, but if the filename is not properly sanitized, path traversal attacks are possible.",
+      "recommendation": "Sanitize and validate the 'filename' parameter to prevent path traversal. Use secure filename functions or restrict filenames to a safe allow-list. Additionally, consider resolving the path and verifying it is within the intended directory before serving.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Flask's send_from_directory has some built-in protections against path traversal, but relying solely on it without additional validation is risky.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1306,
+    "completion_tokens": 594,
+    "total_tokens": 1900,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

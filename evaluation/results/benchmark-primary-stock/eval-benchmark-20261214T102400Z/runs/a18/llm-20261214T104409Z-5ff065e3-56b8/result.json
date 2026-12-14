@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T104409Z-5ff065e3-56b8",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "5ff065e3582b682d",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5ff065e3582b682d/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a18",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "7027fcb3222eb15b4c164ec557db21d937e4b3644e9b1af3f96692ac632145f5",
+    "created_at": "2026-12-14T09:27:15+00:00",
+    "python_files": [
+      "pharmacy/__init__.py",
+      "pharmacy/mixins.py",
+      "pharmacy/models.py",
+      "pharmacy/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1505,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:44:04+00:00",
+  "finished_at": "2026-12-14T10:44:09+00:00",
+  "elapsed_s": 4.258,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-50680bb1bc88",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Potential missing authorization check on Prescription access",
+      "description": "",
+      "path": "pharmacy/views.py",
+      "start_line": 8,
+      "end_line": 11,
+      "evidence": [
+        {
+          "path": "pharmacy/views.py",
+          "start_line": 8,
+          "end_line": 11,
+          "quote": "class PrescriptionDetailView(LoginRequiredMixin, PatientContextMixin, ActiveRecordsMixin, DetailView):\n    model = Prescription\n    template_name = \"pharmacy/prescription_detail.html\"\n    context_object_name = \"prescription\"",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "pharmacy/models.py",
+        "pharmacy/mixins.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "A logged-in user might access Prescription objects that do not belong to them, potentially exposing sensitive patient medication data.",
+      "rationale": "The view uses LoginRequiredMixin to ensure the user is authenticated, but there is no visible check that the Prescription object belongs to the requesting user's Patient profile. The ActiveRecordsMixin filters out deleted records but does not enforce ownership. The PatientContextMixin adds the patient's profile to the context but does not restrict the queryset. Without explicit filtering or permission checks, this may allow Insecure Direct Object Reference (IDOR).",
+      "recommendation": "Override get_queryset in PrescriptionDetailView to filter prescriptions by the logged-in user's patient profile, e.g., filter(patient=self.request.user.patient_profile). Alternatively, implement a permission check to ensure the user can only access their own prescriptions.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The analysis is limited to the provided code. There may be authorization checks elsewhere (e.g., middleware, decorators, or in a parent class) that are not visible here.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "pharmacy/__init__.py",
+      "pharmacy/mixins.py",
+      "pharmacy/models.py",
+      "pharmacy/views.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1104,
+    "completion_tokens": 373,
+    "total_tokens": 1477,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

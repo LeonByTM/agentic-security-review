@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T091034Z-f40ae78f-7814",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "f40ae78f2605201b",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/f40ae78f2605201b/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a03",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "3b110e5522237406c23eb032ee0141b64a5fbb464dee07750ed65be005919edb",
+    "created_at": "2026-12-14T09:09:43+00:00",
+    "python_files": [
+      "tracker/__init__.py",
+      "tracker/deps.py",
+      "tracker/models.py",
+      "tracker/repository.py",
+      "tracker/routes.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 4121,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:10:26+00:00",
+  "finished_at": "2026-12-14T09:10:34+00:00",
+  "elapsed_s": 7.479,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-e23ca6aa5706",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check for task ownership in update_task route",
+      "description": "",
+      "path": "tracker/routes.py",
+      "start_line": 29,
+      "end_line": 42,
+      "evidence": [
+        {
+          "path": "tracker/routes.py",
+          "start_line": 29,
+          "end_line": 42,
+          "quote": "@router.patch(\"/projects/{project_id}/tasks/{task_id}\", response_model=TaskOut)\ndef update_task(\n    project_id: int,\n    task_id: int,\n    changes: TaskPatch,\n    membership: Membership = Depends(project_member),\n    db: Session = Depends(get_db),\n):\n    repo = TaskRepository(db)\n    task = repo.get(task_id)\n    if task is None:\n        raise HTTPException(status_code=404, detail=\"Task not found\")\n    for field, value in changes.dict(exclude_unset=True).items():\n        setattr(task, field, value)\n    return repo.save(task)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "tracker/deps.py",
+        "tracker/repository.py",
+        "tracker/models.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "A user who is a member of a project can update any task by ID, even if the task belongs to a different project. This allows unauthorized modification of tasks, violating access control policies.",
+      "rationale": "The route depends on project_member to verify membership for the given project_id, but does not verify that the task with task_id actually belongs to that project or that the user has rights to modify that specific task. The task is fetched by ID alone without filtering by project_id or checking ownership.",
+      "recommendation": "Add an authorization check to ensure the task belongs to the project specified by project_id and that the user has permission to modify it. For example, verify task.project_id == project_id before allowing updates.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The analysis assumes no other authorization checks are performed outside this code snippet. If additional middleware or database-level policies exist, they are not visible here.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "tracker/__init__.py",
+      "tracker/deps.py",
+      "tracker/models.py",
+      "tracker/repository.py",
+      "tracker/routes.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 2009,
+    "completion_tokens": 452,
+    "total_tokens": 2461,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

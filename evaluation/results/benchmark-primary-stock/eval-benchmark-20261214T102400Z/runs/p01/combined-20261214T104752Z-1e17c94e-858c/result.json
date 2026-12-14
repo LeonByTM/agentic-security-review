@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T104752Z-1e17c94e-858c",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "3 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "1e17c94ee0c311ef",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/1e17c94ee0c311ef/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p01",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "df1884e0a510f0aea29889ace24491d0611dad90dc2f52e48eda82dfbc444c2d",
+    "created_at": "2026-12-14T09:29:57+00:00",
+    "python_files": [
+      "reports/__init__.py",
+      "reports/api.py",
+      "reports/catalog.py",
+      "reports/storage.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1773,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:47:19+00:00",
+  "finished_at": "2026-12-14T10:47:52+00:00",
+  "elapsed_s": 33.565,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/1e17c94ee0c311ef/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.3,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p01/raw-scanner-67f9db/bandit.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/1e17c94ee0c311ef/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 24.677,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p01/raw-scanner-67f9db/semgrep-stock.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-17c194847787",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing object-level authorization check in download_report endpoint",
+      "description": "",
+      "path": "reports/api.py",
+      "start_line": 16,
+      "end_line": 21,
+      "evidence": [
+        {
+          "path": "reports/api.py",
+          "start_line": 16,
+          "end_line": 21,
+          "quote": "@router.get(\"/{report_id}/download\")\ndef download_report(report_id: int):\n    entry = catalog.get(report_id)\n    if entry is None:\n        raise HTTPException(status_code=404)\n    return report_response(entry.stored_name, entry.title)",
+          "note": "The route handler fetches a report by ID and returns it without any authorization checks.",
+          "status": "valid"
+        },
+        {
+          "path": "reports/catalog.py",
+          "start_line": 27,
+          "end_line": 31,
+          "quote": "def get(self, report_id: int) -> ReportEntry | None:\n    row = self.conn.execute(\n        \"SELECT id, title, stored_name FROM reports WHERE id = ?\", (report_id,)\n    ).fetchone()\n    return ReportEntry(*row) if row else None",
+          "note": "The catalog.get method fetches the report entry from the database but does not perform any authorization checks.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The download_report function fetches a report entry by ID and returns it if found. There is no evidence of any authorization or ownership check to ensure the current user is allowed to access this report. The catalog.get method only retrieves the report data from the database without any permission checks. No other authorization mechanisms were found in the codebase related to this endpoint or the catalog.get method. This indicates a missing object-level authorization vulnerability (IDOR).",
+      "recommendation": "Implement an authorization check in the download_report function or in the catalog.get method to verify that the current user has permission to access the requested report. This could involve checking report ownership or user roles before returning the report data.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Authorization checks might exist outside the inspected code, such as middleware or external services, but no evidence was found in the available codebase.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "catalog.get"
+          },
+          "ok": true,
+          "summary": "called by create_report (reports/api.py:10-13)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "download_report",
+            "path": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"download_report\", \"path\": \"reports/api.py\", \"lines\": [16, 21], \"params\": [\"report_id\"], \"decorators\": [\"router.get(\\\"/{report_id}/download\\\")\"], \"is_route\": true, \"route\": \"/{report_id}/",
+          "evidence_refs": [
+            "reports/api.py:16-21"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports/catalog.py",
+            "start_line": 20,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "reports/catalog.py lines 20-40:",
+          "evidence_refs": [
+            "reports/catalog.py:20-40"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "download_report",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "reports/api.py:17: def download_report(report_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "permission",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "user",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "auth",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-31a22d2846"
+    },
+    {
+      "id": "F-847f4fda6af9",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "No path traversal vulnerability in report_response with stored_name",
+      "description": "",
+      "path": "reports/storage.py",
+      "start_line": 8,
+      "end_line": 10,
+      "evidence": [
+        {
+          "path": "reports/storage.py",
+          "start_line": 8,
+          "end_line": 10,
+          "quote": "def report_response(stored_name: str, title: str) -> FileResponse:\n    path = os.path.join(REPORTS_DIR, stored_name)\n    return FileResponse(path, media_type=\"text/csv\", filename=f\"{title}.csv\")",
+          "note": "report_response joins stored_name with a fixed REPORTS_DIR and returns a FileResponse.",
+          "status": "valid"
+        },
+        {
+          "path": "reports/api.py",
+          "start_line": 16,
+          "end_line": 21,
+          "quote": "@router.get(\"/{report_id}/download\")\ndef download_report(report_id: int):\n    entry = catalog.get(report_id)\n    if entry is None:\n        raise HTTPException(status_code=404)\n    return report_response(entry.stored_name, entry.title)",
+          "note": "download_report fetches report entry by id and calls report_response with stored_name and title.",
+          "status": "valid"
+        },
+        {
+          "path": "reports/catalog.py",
+          "start_line": 27,
+          "end_line": 31,
+          "quote": "def get(self, report_id: int) -> ReportEntry | None:\n    row = self.conn.execute(\n        \"SELECT id, title, stored_name FROM reports WHERE id = ?\", (report_id,)\n    ).fetchone()\n    return ReportEntry(*row) if row else None",
+          "note": "catalog.get fetches stored_name from database by report_id, ensuring stored_name is from a trusted source.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The stored_name used in report_response is retrieved from the database via catalog.get by report_id in download_report. This ensures stored_name is not user-controlled input but a trusted filename. The path is constructed by joining a fixed REPORTS_DIR with stored_name, preventing path traversal. Therefore, no path traversal vulnerability exists.",
+      "recommendation": "Ensure stored_name values in the database are sanitized and validated to prevent malicious entries. Consider adding canonicalization and containment checks if stored_name can be influenced externally.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "download_report",
+            "glob": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "reports/api.py:17: def download_report(report_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "report_response",
+            "glob": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "reports/api.py:4: from .storage import report_response",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "REPORTS_DIR"
+          },
+          "ok": true,
+          "summary": "reports/storage.py:5: REPORTS_DIR = \"/var/lib/reporting/files\"",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "report_response",
+            "path": "reports/storage.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"report_response\", \"path\": \"reports/storage.py\", \"lines\": [8, 10], \"params\": [\"stored_name\", \"title\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"FileResponse\", \"os.pa",
+          "evidence_refs": [
+            "reports/storage.py:8-10"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports/api.py",
+            "start_line": 10,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "reports/api.py lines 10-30:",
+          "evidence_refs": [
+            "reports/api.py:10-30"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "catalog.get",
+            "glob": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "reports/api.py:18: entry = catalog.get(report_id)",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "find_references",
+          "arguments": {
+            "name": "catalog.get"
+          },
+          "ok": true,
+          "summary": "called by create_report (reports/api.py:10-13)",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports/catalog.py",
+            "start_line": 20,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "reports/catalog.py lines 20-40:",
+          "evidence_refs": [
+            "reports/catalog.py:20-40"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-85897f8c71"
+    },
+    {
+      "id": "F-4ef6a5c1c093",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Potential missing authorization check on report access in ReportCatalog.get usage",
+      "description": "",
+      "path": "reports/catalog.py",
+      "start_line": 27,
+      "end_line": 31,
+      "evidence": [
+        {
+          "path": "reports/catalog.py",
+          "start_line": 27,
+          "end_line": 31,
+          "quote": "def get(self, report_id: int) -> ReportEntry | None:\n    row = self.conn.execute(\n        \"SELECT id, title, stored_name FROM reports WHERE id = ?\", (report_id,)\n    ).fetchone()\n    return ReportEntry(*row) if row else None",
+          "note": "ReportCatalog.get fetches a report by ID without any authorization check.",
+          "status": "valid"
+        },
+        {
+          "path": "reports/api.py",
+          "start_line": 16,
+          "end_line": 21,
+          "quote": "@router.get(\"/{report_id}/download\")\ndef download_report(report_id: int):\n    entry = catalog.get(report_id)\n    if entry is None:\n        raise HTTPException(status_code=404)\n    return report_response(entry.stored_name, entry.title)",
+          "note": "download_report route calls ReportCatalog.get but does not perform any authorization or ownership check on the retrieved report.",
+          "status": "valid"
+        },
+        {
+          "path": "reports/api.py",
+          "start_line": 10,
+          "end_line": 13,
+          "quote": "@router.post(\"\")\ndef create_report(payload: dict):\n    entry = catalog.register(payload.get(\"title\", \"untitled\"))\n    return {\"id\": entry.id, \"title\": entry.title}",
+          "note": "create_report route does not call ReportCatalog.get and is unrelated to authorization on report retrieval.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "reports/api.py"
+      ],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "",
+      "rationale": "The ReportCatalog.get method retrieves a report by ID without any authorization or ownership verification. The download_report route calls this method and returns the report content if found, but does not check if the current user is authorized to access the report. No authorization checks or user context are visible in the route or the get method. There is no evidence of ownership or permission checks in the provided code. However, it is possible that authorization is enforced elsewhere (e.g., middleware, dependencies, or external decorators) which are not visible in the snapshot.",
+      "recommendation": "Add explicit authorization checks in the download_report route or inside ReportCatalog.get to verify that the current user has permission to access the requested report. Consider integrating user context and ownership verification before returning report data.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Authorization enforcement might be implemented outside the visible code, such as in middleware, dependency injection, or external decorators not included in the snapshot.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "ReportCatalog.get"
+          },
+          "ok": true,
+          "summary": "called by create_report (reports/api.py:10-13)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "create_report"
+          },
+          "ok": true,
+          "summary": "reports/api.py:11: def create_report(payload: dict):",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "download_report"
+          },
+          "ok": true,
+          "summary": "reports/api.py:17: def download_report(report_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports/api.py",
+            "start_line": 10,
+            "end_line": 21
+          },
+          "ok": true,
+          "summary": "reports/api.py lines 10-21:",
+          "evidence_refs": [
+            "reports/api.py:10-21"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization",
+            "glob": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "permission",
+            "glob": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "@router.get",
+            "glob": "reports/api.py"
+          },
+          "ok": true,
+          "summary": "reports/api.py:16: @router.get(\"/{report_id}/download\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "reports/api.py",
+            "start_line": 1,
+            "end_line": 21
+          },
+          "ok": true,
+          "summary": "reports/api.py lines 1-21:",
+          "evidence_refs": [
+            "reports/api.py:1-21"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "uncertain"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-ea2c4fff38"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 3,
+    "candidates_investigated": 3,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 3
+    }
+  },
+  "usage": {
+    "prompt_tokens": 39551,
+    "completion_tokens": 2070,
+    "total_tokens": 41621,
+    "llm_calls": 19,
+    "tool_calls": 27,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T152733Z-11bec836-1cb4",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "3 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "11bec836eb582654",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/11bec836eb582654/src",
+    "source_kind": "local",
+    "source": "/private/var/folders/c8/swq5mqcd42jf3cmhwhg662hr0000gn/T/remdemo-uyenicrh/notes_app",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "ba494ba221189e6190085ca54d04e782260765668b244d6e9983bd6236581efb",
+    "created_at": "2026-12-14T14:53:07+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2329,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T15:27:18+00:00",
+  "finished_at": "2026-12-14T15:27:33+00:00",
+  "elapsed_s": 15.113,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/11bec836eb582654/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.284,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T151504Z/runs/notes_app/after/raw-scanner-30c0d4/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/11bec836eb582654/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 21.028,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T151504Z/runs/notes_app/after/raw-scanner-30c0d4/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/11bec836eb582654/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.903,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T151504Z/runs/notes_app/after/raw-scanner-30c0d4/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-fb4d2281b655",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Object-level authorization enforced in get_note route handler",
+      "description": "",
+      "path": "app.py",
+      "start_line": 50,
+      "end_line": 58,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 50,
+          "end_line": 58,
+          "quote": "@app.get(\"/notes/<int:note_id>\")\ndef get_note(note_id):\n    user = current_user()\n    row = get_db().execute(\"SELECT id, owner, title, body FROM notes WHERE id = ?\", (note_id,)).fetchone()\n    if row is None:\n        abort(404)\n    if row[\"owner\"] != user:\n        abort(403)\n    return jsonify(dict(row))",
+          "note": "The handler fetches the note by ID, checks if it exists, then verifies the current user is the owner before returning the note.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The get_note function queries the note by note_id and retrieves the owner field. It then compares the owner to the current user and aborts with 403 if they do not match, enforcing object-level authorization. This prevents unauthorized access to notes owned by other users.",
+      "recommendation": "No change needed; authorization is correctly enforced.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-c258e10e4c"
+    },
+    {
+      "id": "F-496b470e2aab",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Object-level authorization enforced in delete_note route",
+      "description": "",
+      "path": "app.py",
+      "start_line": 71,
+      "end_line": 82,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 71,
+          "end_line": 82,
+          "quote": "@app.delete(\"/notes/<int:note_id>\")\ndef delete_note(note_id):\n    user = current_user()\n    db = get_db()\n    row = db.execute(\"SELECT owner FROM notes WHERE id = ?\", (note_id,)).fetchone()\n    if row is None:\n        abort(404)\n    if row[\"owner\"] != user:\n        abort(403)\n    db.execute(\"DELETE FROM notes WHERE id = ?\", (note_id,))\n    db.commit()\n    return \"\", 204",
+          "note": "The function checks if the note exists and verifies that the current user is the owner before deleting.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The delete_note function explicitly queries the note's owner from the database and compares it to the current user. If the user is not the owner, it aborts with a 403 Forbidden error. This is a clear object-level authorization check preventing unauthorized deletion of notes.",
+      "recommendation": "No changes needed; the authorization check is correctly implemented.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-ed099735d3"
+    },
+    {
+      "id": "F-3211213650e2",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding to all interfaces (0.0.0.0) is intentional and not a security vulnerability by itself",
+      "description": "",
+      "path": "app.py",
+      "start_line": 88,
+      "end_line": 88,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 85,
+          "end_line": 88,
+          "quote": "if __name__ == \"__main__\":\n    with sqlite3.connect(DB_PATH) as conn:\n        init_db(conn)\n    app.run(host=\"0.0.0.0\", port=5000, debug=False)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_app_run_with_bad_host",
+      "also_reported_by": [
+        "bandit:B104"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code binds the Flask app to 0.0.0.0, which means it listens on all network interfaces. This is a common and intentional configuration for making the app accessible externally, especially in containerized or cloud environments. This setting alone is not a security vulnerability; security depends on other factors such as authentication, authorization, and network controls.",
+      "recommendation": "Ensure that proper authentication and authorization are in place and that network-level protections (firewalls, security groups) restrict access as needed.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-7175babcc2"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 3,
+    "candidates_investigated": 3,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 3
+    }
+  },
+  "usage": {
+    "prompt_tokens": 4645,
+    "completion_tokens": 864,
+    "total_tokens": 5509,
+    "llm_calls": 3,
+    "tool_calls": 3,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T103101Z-c12eae00-f1af",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "c12eae005c4529b2",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/c12eae005c4529b2/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a06",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "eb05975d9e53775dd23606130da14f0ccbf06236bf090feec0ab14a172ad5ca3",
+    "created_at": "2026-12-14T09:13:35+00:00",
+    "python_files": [
+      "billing/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1560,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:30:56+00:00",
+  "finished_at": "2026-12-14T10:31:01+00:00",
+  "elapsed_s": 5.305,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-2fccadd77e62",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check in invoice_void view",
+      "description": "",
+      "path": "billing/views.py",
+      "start_line": 33,
+      "end_line": 44,
+      "evidence": [
+        {
+          "path": "billing/views.py",
+          "start_line": 33,
+          "end_line": 44,
+          "quote": "@require_POST\n@login_required\ndef invoice_void(request, number):\n    with transaction.atomic():\n        invoice = get_object_or_404(Invoice.objects.select_for_update(), number=number)\n        if invoice.status != Invoice.Status.OPEN:\n            return JsonResponse({\"error\": \"only open invoices can be voided\"}, status=409)\n        invoice.status = Invoice.Status.VOID\n        invoice.voided_at = timezone.now()\n        invoice.voided_by = request.user\n        invoice.save(update_fields=[\"status\", \"voided_at\", \"voided_by\"])\n    return JsonResponse(_invoice_payload(invoice))",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An authenticated user might be able to void invoices they do not own or have permission to modify, potentially causing unauthorized changes to billing data.",
+      "rationale": "Unlike the invoice_detail view which filters invoices by account membership (account__members=request.user), the invoice_void view fetches the invoice by number only without checking if the requesting user is authorized to modify it.",
+      "recommendation": "Add an authorization check in invoice_void similar to invoice_detail, for example filtering the invoice query by account__members=request.user or implementing a permission check to ensure the user can void the invoice.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The full authorization model and account membership logic are not visible; it is possible authorization is enforced elsewhere (middleware, decorators, or model methods), so this finding is uncertain.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "billing/views.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1095,
+    "completion_tokens": 398,
+    "total_tokens": 1493,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

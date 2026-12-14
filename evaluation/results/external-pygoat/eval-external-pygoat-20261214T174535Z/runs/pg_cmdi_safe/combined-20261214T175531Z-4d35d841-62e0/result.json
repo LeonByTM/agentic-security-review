@@ -1,0 +1,532 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T175531Z-4d35d841-62e0",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "6 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "4d35d8418c743969",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/4d35d8418c743969/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_cmdi_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2620da2701606d785293d23d5805d30c367dbc89e6ab7476cc462c1cb1efd894",
+    "created_at": "2026-12-14T17:52:54+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1691,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:55:00+00:00",
+  "finished_at": "2026-12-14T17:55:31+00:00",
+  "elapsed_s": 31.216,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/4d35d8418c743969/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.348,
+      "raw_result_count": 5,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_cmdi_safe/raw-scanner-edd10b/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/4d35d8418c743969/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 30.358,
+      "raw_result_count": 6,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_cmdi_safe/raw-scanner-edd10b/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-e82ba211e3ad",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "title": "No command injection in subprocess call with domain argument",
+      "description": "",
+      "path": "app.py",
+      "start_line": 15,
+      "end_line": 31,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 15,
+          "end_line": 31,
+          "quote": "def lab1():\n    if request.method == 'POST':\n        domain = request.form.get('domain', '')\n        os_type = request.form.get('os', '')\n        if not DOMAIN_RE.match(domain) or domain.startswith('-'):\n            return render_template('lab1.html', output='invalid domain')\n        if os_type == 'win':\n            command = ['nslookup', domain]\n        else:\n            command = ['dig', domain]\n        try:\n            process = subprocess.Popen(command, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n            stdout, stderr = process.communicate()\n            output = stdout.decode('utf-8') + stderr.decode('utf-8')\n        except Exception as e:\n            output = str(e)\n        return render_template('lab1.html', output=output)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B404",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The subprocess.Popen call uses a list of arguments with shell=False, which prevents shell injection. The domain argument is validated against a strict regex DOMAIN_RE that only allows alphanumeric characters, dots, and hyphens, and also disallows domains starting with a hyphen. This validation effectively prevents command injection via the domain parameter.",
+      "recommendation": "Continue to validate and sanitize user input before passing to subprocess calls. Avoid using shell=True with user input.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "subprocess"
+          },
+          "ok": true,
+          "summary": "app.py:2: import subprocess",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 20,
+            "end_line": 35
+          },
+          "ok": true,
+          "summary": "app.py lines 20-35:",
+          "evidence_refs": [
+            "app.py:20-35"
+          ]
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 10,
+            "end_line": 19
+          },
+          "ok": true,
+          "summary": "app.py lines 10-19:",
+          "evidence_refs": [
+            "app.py:10-19"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 15,
+            "end_line": 31
+          },
+          "ok": true,
+          "summary": "app.py lines 15-31:",
+          "evidence_refs": [
+            "app.py:15-31"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 5,
+            "end_line": 7
+          },
+          "ok": true,
+          "summary": "app.py lines 5-7:",
+          "evidence_refs": [
+            "app.py:5-7"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "DOMAIN_RE"
+          },
+          "ok": true,
+          "summary": "app.py:5: DOMAIN_RE = re.compile('^[A-Za-z0-9.-]{1,253}$')",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "domain"
+          },
+          "ok": true,
+          "summary": "app.py:17: domain = request.form.get('domain', '')",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-362ef7d661"
+    },
+    {
+      "id": "F-f8821f6fa16b",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded secret key in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key in Flask app configuration, which is a security risk.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app sets a hardcoded secret key directly in the source code. This key is used for session signing and other cryptographic operations. Hardcoding such secrets in source code is insecure because it can be exposed if the code is shared or leaked. It is recommended to load secrets from environment variables or secure vaults instead.",
+      "recommendation": "Replace the hardcoded secret key with a value loaded from an environment variable or a secure configuration management system. For example, use app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') and ensure the environment variable is set securely.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-0d9f0e951f"
+    },
+    {
+      "id": "F-37d05de6460e",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Hardcoded Flask SECRET_KEY in app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key in Flask app configuration",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_hardcoded_config_SECRET_KEY",
+      "also_reported_by": [],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app sets a hardcoded SECRET_KEY in the configuration, which is a security risk. This key should be loaded from environment variables or secure configuration files to avoid exposure in source code and to allow different keys in different environments.",
+      "recommendation": "Use environment variables or external configuration management to set the SECRET_KEY instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-79981f2000"
+    },
+    {
+      "id": "F-3e4236b6e202",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "title": "No command injection in subprocess call with list argument and domain validation",
+      "description": "",
+      "path": "app.py",
+      "start_line": 14,
+      "end_line": 32,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 17,
+          "end_line": 26,
+          "quote": "        domain = request.form.get('domain', '')\n        os_type = request.form.get('os', '')\n        if not DOMAIN_RE.match(domain) or domain.startswith('-'):\n            return render_template('lab1.html', output='invalid domain')\n        if os_type == 'win':\n            command = ['nslookup', domain]\n        else:\n            command = ['dig', domain]\n        try:\n            process = subprocess.Popen(command, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B603",
+      "also_reported_by": [
+        "semgrep:python.flask.security.injection.subprocess-injection",
+        "semgrep:python.lang.security.audit.dangerous-subprocess-use-audit",
+        "semgrep:python.lang.security.dangerous-subprocess-use"
+      ],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The subprocess.Popen call uses a list argument with shell=False, which prevents shell injection. The domain input is validated against DOMAIN_RE regex and checked to not start with a dash, mitigating injection risks. The command is constructed safely without string concatenation or shell=True. Therefore, no command injection vulnerability is present.",
+      "recommendation": "Ensure DOMAIN_RE is a strict regex that only allows valid domain names to maintain security.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-0f053dfff6"
+    },
+    {
+      "id": "F-ccc856d0a9b9",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding Flask app to all interfaces (0.0.0.0) is intentional and not a security vulnerability by itself",
+      "description": "",
+      "path": "app.py",
+      "start_line": 49,
+      "end_line": 49,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 49,
+          "end_line": 49,
+          "quote": "app.run(host='0.0.0.0', port=5013, debug=True)",
+          "note": "Binding to 0.0.0.0 allows external access, which is often intentional for development or containerized environments.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B104",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.avoid_app_run_with_bad_host"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "Binding a Flask app to 0.0.0.0 means it listens on all network interfaces, which is common and often intentional in development or containerized deployments. This is not a vulnerability by itself unless combined with other misconfigurations or lack of access controls, which are not evident here.",
+      "recommendation": "Ensure that this binding is intentional and that appropriate network-level protections (firewalls, VPNs) or application-level authentication/authorization are in place if the app is exposed to untrusted networks.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-3862be4670"
+    },
+    {
+      "id": "F-8b715604e7a8",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Flask app is run with debug=True exposing Werkzeug debugger",
+      "description": "",
+      "path": "app.py",
+      "start_line": 49,
+      "end_line": 49,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 39,
+          "end_line": 49,
+          "quote": "if __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5013, debug=True)",
+          "note": "Flask app is run with debug=True, which exposes the Werkzeug debugger and allows execution of arbitrary code.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B201",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.debug-enabled"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application is explicitly run with debug=True on line 49 in app.py. This enables the Werkzeug debugger, which can allow remote code execution if accessed by an attacker. This is a critical security risk in production environments.",
+      "recommendation": "Set debug=False or remove the debug parameter when running the Flask app in production to prevent exposure of the Werkzeug debugger.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-67594453cd"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 6,
+    "candidates_investigated": 6,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 6
+    }
+  },
+  "usage": {
+    "prompt_tokens": 24602,
+    "completion_tokens": 1750,
+    "total_tokens": 26352,
+    "llm_calls": 13,
+    "tool_calls": 13,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

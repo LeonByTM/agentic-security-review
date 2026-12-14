@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T095434Z-b465197a-8ca5",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "b465197a3f9340e5",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b465197a3f9340e5/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p17",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "61a10063d26f9df92ca420f0ccf7ee38e4d5179fff3b7ec5a91789b25832e0fd",
+    "created_at": "2026-12-14T09:54:08+00:00",
+    "python_files": [
+      "report_service.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 704,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:54:28+00:00",
+  "finished_at": "2026-12-14T09:54:34+00:00",
+  "elapsed_s": 6.164,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-b7c37de0e95e",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check for tenant report access",
+      "description": "",
+      "path": "report_service.py",
+      "start_line": 10,
+      "end_line": 21,
+      "evidence": [
+        {
+          "path": "report_service.py",
+          "start_line": 10,
+          "end_line": 21,
+          "quote": "@routes.get(\"/reports\")\nasync def get_report(request: web.Request) -> web.Response:\n    tenant = request.headers.get(\"X-Tenant\", \"default\")\n    report = os.path.basename(request.query.get(\"name\", \"\"))\n    if not report:\n        raise web.HTTPBadRequest(text=\"name is required\")\n    path = os.path.abspath(os.path.join(REPORT_ROOT, tenant, report))\n    if not os.path.isfile(path):\n        raise web.HTTPNotFound()\n    with open(path, \"rb\") as fh:\n        data = fh.read()\n    return web.Response(body=data, content_type=\"application/octet-stream\")",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An authenticated user could potentially access reports belonging to other tenants by specifying a different tenant in the X-Tenant header, leading to unauthorized data disclosure.",
+      "rationale": "The code uses the X-Tenant header to determine the tenant directory but does not verify that the requesting user is authorized to access that tenant's reports. There is no authentication or authorization check visible in this snippet.",
+      "recommendation": "Implement proper authentication and authorization checks to ensure that the user making the request is permitted to access the specified tenant's reports. Validate the tenant identity against the authenticated user's permissions.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any authentication or authorization middleware or decorators that might be applied elsewhere in the application. Without full context, it is uncertain if such checks exist.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "report_service.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 896,
+    "completion_tokens": 407,
+    "total_tokens": 1303,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

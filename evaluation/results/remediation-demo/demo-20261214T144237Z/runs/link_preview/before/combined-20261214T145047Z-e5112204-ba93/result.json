@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T145047Z-e5112204-ba93",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "e51122047ef1f6b1",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/e51122047ef1f6b1/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/remediation_demo/cases/link_preview",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "8177425223b12786123c5d97b5afbdd89e7423ff50587b78416c97429a345e6e",
+    "created_at": "2026-12-14T14:49:59+00:00",
+    "python_files": [
+      "preview.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 974,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T14:50:24+00:00",
+  "finished_at": "2026-12-14T14:50:47+00:00",
+  "elapsed_s": 23.568,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/e51122047ef1f6b1/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.287,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T144237Z/runs/link_preview/before/raw-scanner-c764f0/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/e51122047ef1f6b1/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 19.008,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T144237Z/runs/link_preview/before/raw-scanner-c764f0/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/e51122047ef1f6b1/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.905,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T144237Z/runs/link_preview/before/raw-scanner-c764f0/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-0599c9545b43",
+      "category": "other",
+      "cwe": null,
+      "title": "No arbitrary file read via urllib.request.urlopen in fetch()",
+      "description": "",
+      "path": "preview.py",
+      "start_line": 18,
+      "end_line": 21,
+      "evidence": [
+        {
+          "path": "preview.py",
+          "start_line": 18,
+          "end_line": 21,
+          "quote": "def fetch(url: str) -> str:\n    \"\"\"Download up to MAX_BYTES of the page at `url` (user supplied).\"\"\"\n    with urllib.request.urlopen(url, timeout=5, context=_context()) as resp:\n        return resp.read(MAX_BYTES).decode(\"utf-8\", errors=\"replace\")",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "preview.py",
+          "start_line": 29,
+          "end_line": 33,
+          "quote": "def preview(url: str) -> dict:\n    if not url.startswith((\"http://\", \"https://\")):\n        raise ValueError(\"unsupported scheme\")\n    html = fetch(url)\n    return {\"url\": url, \"title\": title_of(html)[:200]}",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The fetch() function uses urllib.request.urlopen with a user-supplied URL. However, the preview() function, which calls fetch(), enforces a strict scheme check allowing only 'http://' or 'https://' URLs. This prevents file:// or other potentially dangerous schemes from being used, mitigating the risk of arbitrary file reads. There is no indication that fetch() is called elsewhere without this check. Therefore, the use of urlopen here is safe in the given context.",
+      "recommendation": "Ensure that fetch() is not called from other code paths without similar scheme validation to maintain security.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "urlopen",
+            "glob": "preview.py"
+          },
+          "ok": true,
+          "summary": "preview.py:20: with urllib.request.urlopen(url, timeout=5, context=_context()) as resp:",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_context",
+            "glob": "preview.py"
+          },
+          "ok": true,
+          "summary": "preview.py:11: def _context():",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "fetch",
+            "glob": "preview.py"
+          },
+          "ok": true,
+          "summary": "preview.py:1: \"\"\"Link preview helper: fetches a URL submitted by a user and extracts the page title.\"\"\"",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "preview.py",
+            "start_line": 1,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "preview.py lines 1-40:",
+          "evidence_refs": [
+            "preview.py:1-40"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "fetch",
+            "glob": "*.py"
+          },
+          "ok": true,
+          "summary": "preview.py:1: \"\"\"Link preview helper: fetches a URL submitted by a user and extracts the page title.\"\"\"",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "preview",
+            "glob": "*.py"
+          },
+          "ok": true,
+          "summary": "preview.py:1: \"\"\"Link preview helper: fetches a URL submitted by a user and extracts the page title.\"\"\"",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "preview",
+            "path": "preview.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"preview\", \"path\": \"preview.py\", \"lines\": [29, 33], \"params\": [\"url\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"ValueError\", \"fetch\", \"title_of\", \"url.startswith\"]}",
+          "evidence_refs": [
+            "preview.py:29-33"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-2963bd78de"
+    },
+    {
+      "id": "F-59b50a448b2b",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "title": "URL scheme validation prevents SSRF in fetch function",
+      "description": "",
+      "path": "preview.py",
+      "start_line": 18,
+      "end_line": 33,
+      "evidence": [
+        {
+          "path": "preview.py",
+          "start_line": 18,
+          "end_line": 21,
+          "quote": "def fetch(url: str) -> str:\n    \"\"\"Download up to MAX_BYTES of the page at `url` (user supplied).\"\"\"\n    with urllib.request.urlopen(url, timeout=5, context=_context()) as resp:\n        return resp.read(MAX_BYTES).decode(\"utf-8\", errors=\"replace\")",
+          "note": "fetch calls urlopen without scheme validation",
+          "status": "valid"
+        },
+        {
+          "path": "preview.py",
+          "start_line": 29,
+          "end_line": 33,
+          "quote": "def preview(url: str) -> dict:\n    if not url.startswith((\"http://\", \"https://\")):\n        raise ValueError(\"unsupported scheme\")\n    html = fetch(url)\n    return {\"url\": url, \"title\": title_of(html)[:200]}",
+          "note": "preview validates URL scheme before calling fetch",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B310",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The fetch function itself does not validate the URL scheme, but the preview function, which calls fetch, enforces that the URL must start with http:// or https://. This prevents the use of file: or other schemes that could lead to SSRF. Therefore, the risk is mitigated by the caller, and the candidate issue is dismissed.",
+      "recommendation": "Ensure fetch is not exposed as a public API without scheme validation.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "fetch"
+          },
+          "ok": true,
+          "summary": "preview.py:1: \"\"\"Link preview helper: fetches a URL submitted by a user and extracts the page title.\"\"\"",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "_context"
+          },
+          "ok": true,
+          "summary": "preview.py:11: def _context():",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "urlopen"
+          },
+          "ok": true,
+          "summary": "preview.py:20: with urllib.request.urlopen(url, timeout=5, context=_context()) as resp:",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "url"
+          },
+          "ok": true,
+          "summary": "preview.py:4: import urllib.request",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "fetch",
+            "path": "preview.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"fetch\", \"path\": \"preview.py\", \"lines\": [18, 21], \"params\": [\"url\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"_context\", \"resp.read\", \"resp.read.decode\", \"urllib.req",
+          "evidence_refs": [
+            "preview.py:18-21"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "preview.py",
+            "start_line": 1,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "preview.py lines 1-40:",
+          "evidence_refs": [
+            "preview.py:1-40"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-608568fd17"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 2
+    }
+  },
+  "usage": {
+    "prompt_tokens": 19234,
+    "completion_tokens": 1351,
+    "total_tokens": 20585,
+    "llm_calls": 9,
+    "tool_calls": 15,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

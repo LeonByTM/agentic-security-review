@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T104449Z-f957a0ac-2328",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "f957a0ac7b824136",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/f957a0ac7b824136/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a19",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "b75cb43427db764ad554465803d75a987a150bddd27d05ce700a74fb76b814b3",
+    "created_at": "2026-12-14T09:27:51+00:00",
+    "python_files": [
+      "core/__init__.py",
+      "core/models.py",
+      "core/viewsets.py",
+      "orders/__init__.py",
+      "orders/models.py",
+      "orders/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2555,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 6,
+    "python_file_count": 6,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:44:44+00:00",
+  "finished_at": "2026-12-14T10:44:49+00:00",
+  "elapsed_s": 4.993,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-7742838ac181",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing explicit authorization check on Order object in OrderViewSet",
+      "description": "",
+      "path": "orders/views.py",
+      "start_line": 23,
+      "end_line": 30,
+      "evidence": [
+        {
+          "path": "orders/views.py",
+          "start_line": 23,
+          "end_line": 30,
+          "quote": "    def refund(self, request, pk=None):\n        order = self.get_object()\n        if order.status == Order.Status.REFUNDED:\n            return Response({\"detail\": \"Already refunded\"}, status=status.HTTP_409_CONFLICT)\n        order.status = Order.Status.REFUNDED\n        order.refunded_at = timezone.now()\n        order.save(update_fields=[\"status\", \"refunded_at\"])\n        return Response(self.get_serializer(order).data)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "core/viewsets.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An authenticated user who is staff of any store may be able to refund orders belonging to other stores if the queryset filtering is bypassed or if get_object does not enforce store membership, leading to unauthorized refunds.",
+      "rationale": "The OrderViewSet inherits from StoreScopedViewSet which filters queryset by stores where the user is staff. However, the refund action calls get_object() without additional authorization checks. If get_object() uses the filtered queryset, it may be safe, but this depends on DRF internals and is not explicitly enforced here. There is no explicit check that the user is staff of the order's store before refunding.",
+      "recommendation": "Add an explicit authorization check in the refund method to verify that the request.user is staff of the order's store before allowing the refund operation. For example, check order.store.staff.filter(pk=request.user.pk).exists() and raise PermissionDenied if not.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The StoreScopedViewSet's get_queryset filters by stores where the user is staff, and DRF's get_object() uses get_queryset(), so this may implicitly enforce authorization. However, explicit checks improve clarity and reduce risk if the code changes or if get_object() is overridden.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 6,
+    "files_scanned": 6,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "core/__init__.py",
+      "core/models.py",
+      "core/viewsets.py",
+      "orders/__init__.py",
+      "orders/models.py",
+      "orders/views.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1418,
+    "completion_tokens": 462,
+    "total_tokens": 1880,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

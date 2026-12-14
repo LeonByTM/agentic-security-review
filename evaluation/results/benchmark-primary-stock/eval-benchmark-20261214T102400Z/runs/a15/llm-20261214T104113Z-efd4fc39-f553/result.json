@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T104113Z-efd4fc39-f553",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "efd4fc3950b490cc",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/efd4fc3950b490cc/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a15",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "85e542d3d4d549841e28f0cb08d3a0b2bd7c768c3361ade22aac4d3799ceb63c",
+    "created_at": "2026-12-14T09:24:23+00:00",
+    "python_files": [
+      "shipments.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1784,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:41:05+00:00",
+  "finished_at": "2026-12-14T10:41:13+00:00",
+  "elapsed_s": 7.736,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-ba426bbf7718",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on shipment access",
+      "description": "",
+      "path": "shipments.py",
+      "start_line": 31,
+      "end_line": 53,
+      "evidence": [
+        {
+          "path": "shipments.py",
+          "start_line": 31,
+          "end_line": 53,
+          "quote": "def get_tracking(self, current_user: CurrentUser, shipment_id: int) -> dict:\n    with self.conn.cursor() as cur:\n        cur.execute(\n            \"SELECT id, reference, destination, status, eta FROM shipments WHERE id = %s\",\n            (shipment_id,),\n        )\n        row = cur.fetchone()\n        if row is None:\n            raise ShipmentNotFound(shipment_id)\n        cur.execute(\n            \"SELECT occurred_at, location, description FROM shipment_events \"\n            \"WHERE shipment_id = %s ORDER BY occurred_at\",\n            (shipment_id,),\n        )\n        events = cur.fetchall()\n    return {\n        \"id\": row[0],\n        \"reference\": row[1],\n        \"destination\": row[2],\n        \"status\": row[3],\n        \"eta\": row[4].isoformat() if isinstance(row[4], datetime) else None,\n        \"events\": [{\"at\": e[0].isoformat(), \"location\": e[1], \"description\": e[2]} for e in events],\n    }",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "Any authenticated user can access shipment details and events for any shipment ID, potentially exposing sensitive shipment information across companies.",
+      "rationale": "The get_tracking method queries shipment data by shipment_id without verifying that the shipment belongs to the current_user's company or that the user is authorized to view it. The current_user parameter is passed but not used for authorization checks.",
+      "recommendation": "Add an authorization check to ensure the shipment belongs to the current_user's company_id before returning shipment details. For example, modify the SQL query to include a company_id filter or verify ownership after fetching the shipment.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The review is limited to the provided code snippet. If authorization checks are enforced elsewhere (e.g., middleware, decorators, or database row-level security), this may mitigate the issue but is not visible here.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "shipments.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1184,
+    "completion_tokens": 519,
+    "total_tokens": 1703,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

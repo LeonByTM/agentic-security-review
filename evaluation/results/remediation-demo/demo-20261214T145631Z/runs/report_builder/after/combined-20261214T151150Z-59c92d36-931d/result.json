@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T151150Z-59c92d36-931d",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "59c92d3653522bba",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/59c92d3653522bba/src",
+    "source_kind": "local",
+    "source": "/private/var/folders/c8/swq5mqcd42jf3cmhwhg662hr0000gn/T/remdemo-m3a7_q0g/report_builder",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "de3a579e55bf57bdcd81f09abc24126d40066c5300873a6d3a45ffa5055961ae",
+    "created_at": "2026-12-14T15:11:13+00:00",
+    "python_files": [
+      "reports.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2125,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T15:11:40+00:00",
+  "finished_at": "2026-12-14T15:11:50+00:00",
+  "elapsed_s": 9.793,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/59c92d3653522bba/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.247,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T145631Z/runs/report_builder/after/raw-scanner-77f4e6/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/59c92d3653522bba/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 21.208,
+      "raw_result_count": 1,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T145631Z/runs/report_builder/after/raw-scanner-77f4e6/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/59c92d3653522bba/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.765,
+      "raw_result_count": 0,
+      "raw_output_file": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/results/remediation-demo/demo-20261214T145631Z/runs/report_builder/after/raw-scanner-77f4e6/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-c4b634d4e919",
+      "category": "code_execution",
+      "cwe": "CWE-95",
+      "title": "Unsafe use of eval in computed_total function",
+      "description": "",
+      "path": "reports.py",
+      "start_line": 25,
+      "end_line": 46,
+      "evidence": [
+        {
+          "path": "reports.py",
+          "start_line": 25,
+          "end_line": 46,
+          "quote": "def computed_total(formula: str, totals: dict) -> float:\n    \"\"\"Evaluate a formula such as 'revenue - cost' using the computed totals safely.\"\"\"\n    # Parse the formula into an AST\n    node = ast.parse(formula, mode='eval')\n\n    # Define allowed node types\n    allowed_nodes = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Num, ast.Name, ast.Load, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod, ast.Pow, ast.USub, ast.UAdd, ast.Constant, ast.Call)\n\n    for n in ast.walk(node):\n        if not isinstance(n, allowed_nodes):\n            raise ValueError(f\"Disallowed expression in formula: {type(n).__name__}\")\n        # Disallow function calls\n        if isinstance(n, ast.Call):\n            raise ValueError(\"Function calls are not allowed in formula\")\n\n    # Only allow names that exist in totals\n    for n in [n for n in ast.walk(node) if isinstance(n, ast.Name)]:\n        if n.id not in totals:\n            raise ValueError(f\"Unknown variable in formula: {n.id}\")\n\n    # Evaluate the expression safely\n    return eval(compile(node, '<string>', 'eval'), {}, dict(totals))",
+          "note": "The function attempts to restrict AST nodes and disallow function calls, but still uses eval on compiled AST, which can be risky if the input formula is attacker-controlled.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B307",
+      "also_reported_by": [
+        "semgrep:python.lang.security.audit.eval-detected"
+      ],
+      "scanner_severity": "medium",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The function computed_total parses a formula string into an AST and restricts node types and disallows function calls, then evaluates the compiled AST using eval with a restricted globals and locals dictionary. However, using eval even on compiled AST can be risky if the input formula is attacker-controlled, as subtle bypasses or future changes could lead to code execution vulnerabilities. The scanner flagged this as a use of possibly insecure function eval and recommended using safer alternatives like ast.literal_eval, which is safer but limited to literals. Since the formula involves variables and operators, a safer approach would be to use a dedicated expression evaluator library or a carefully implemented safe evaluator rather than eval.",
+      "recommendation": "Replace eval with a safer evaluation method, such as a dedicated expression evaluator library or a custom safe evaluator that does not use eval. Avoid using eval on user-controlled input even if AST checks are performed.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-f060f446cd"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 1730,
+    "completion_tokens": 585,
+    "total_tokens": 2315,
+    "llm_calls": 1,
+    "tool_calls": 1,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

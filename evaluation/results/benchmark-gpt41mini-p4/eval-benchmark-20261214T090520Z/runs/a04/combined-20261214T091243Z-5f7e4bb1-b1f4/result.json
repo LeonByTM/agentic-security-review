@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T091243Z-5f7e4bb1-b1f4",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "5f7e4bb1fe5fc986",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f7e4bb1fe5fc986/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a04",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "bf26264e77e5197026e77d4f49bedc1d1d34bf3716f6fa1e462c32b074419041",
+    "created_at": "2026-12-14T09:12:03+00:00",
+    "python_files": [
+      "main.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1938,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:12:28+00:00",
+  "finished_at": "2026-12-14T09:12:43+00:00",
+  "elapsed_s": 15.215,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f7e4bb1fe5fc986/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.289,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a04/raw-scanner-c13f03/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f7e4bb1fe5fc986/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 17.164,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a04/raw-scanner-c13f03/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f7e4bb1fe5fc986/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.341,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/a04/raw-scanner-c13f03/semgrep-custom.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-5815092f0a4d",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Object-level authorization enforced in read_entry route",
+      "description": "",
+      "path": "main.py",
+      "start_line": 61,
+      "end_line": 67,
+      "evidence": [
+        {
+          "path": "main.py",
+          "start_line": 61,
+          "end_line": 67,
+          "quote": "@app.get(\"/entries/{entry_id}\", response_model=EntryOut)\ndef read_entry(entry_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):\n    stmt = select(Entry).where(Entry.id == entry_id, Entry.author_id == user.id)\n    entry = db.execute(stmt).scalar_one_or_none()\n    if entry is None:\n        raise HTTPException(status_code=404, detail=\"Entry not found\")\n    return entry",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "main.py",
+          "start_line": 54,
+          "end_line": 58,
+          "quote": "def current_user(x_api_key: str = Header(...), db: Session = Depends(get_db)) -> User:\n    user = db.execute(select(User).where(User.api_key_hash == hash_key(x_api_key))).scalar_one_or_none()\n    if user is None:\n        raise HTTPException(status_code=401, detail=\"Unknown API key\")\n    return user",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The read_entry route handler queries the Entry object filtering by both entry_id and the current user's id (Entry.author_id == user.id), ensuring that only entries owned by the authenticated user are accessible. The current_user dependency enforces authentication by validating the API key and returning the User object or raising an HTTP 401 error. This combination enforces object-level authorization, preventing unauthorized access to entries owned by other users.",
+      "recommendation": "Continue to ensure that all routes accessing sensitive objects apply similar ownership or permission checks to enforce object-level authorization.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "current_user",
+            "path": "main.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"current_user\", \"path\": \"main.py\", \"lines\": [54, 58], \"params\": [\"x_api_key\", \"db\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"Depends\", \"HTTPException\", \"Header\", \"d",
+          "evidence_refs": [
+            "main.py:54-58"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "Entry",
+            "path": "main.py"
+          },
+          "ok": false,
+          "summary": "function 'Entry' not found in main.py",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "get_db",
+            "path": "main.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"get_db\", \"path\": \"main.py\", \"lines\": [42, 47], \"params\": [], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"SessionLocal\", \"db.close\"]}",
+          "evidence_refs": [
+            "main.py:42-47"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "Entry",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "Entry",
+            "glob": "**/*.sql"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "Entry",
+            "glob": "**/*.pyd"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "Entry",
+            "glob": "**/*.json"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "Entry",
+            "glob": "**/*.txt"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-d50c6de11d"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 14463,
+    "completion_tokens": 557,
+    "total_tokens": 15020,
+    "llm_calls": 7,
+    "tool_calls": 9,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

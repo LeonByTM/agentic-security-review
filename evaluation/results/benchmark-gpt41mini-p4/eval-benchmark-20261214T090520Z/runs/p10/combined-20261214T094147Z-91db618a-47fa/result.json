@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T094147Z-91db618a-47fa",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "91db618ad78e2457",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/91db618ad78e2457/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p10",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "9e38edda4008a1c11ea6b7f9909291789d4f6da104127f2678829f6b20b40a2f",
+    "created_at": "2026-12-14T09:41:13+00:00",
+    "python_files": [
+      "intake/__init__.py",
+      "intake/naming.py",
+      "intake/store.py",
+      "intake/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1073,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:41:35+00:00",
+  "finished_at": "2026-12-14T09:41:47+00:00",
+  "elapsed_s": 12.56,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/91db618ad78e2457/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.17,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p10/raw-scanner-aaa029/bandit.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/91db618ad78e2457/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.115,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p10/raw-scanner-aaa029/semgrep-stock.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/91db618ad78e2457/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.239,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p10/raw-scanner-aaa029/semgrep-custom.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-137927553533",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal mitigated by filename cleaning before file write",
+      "description": "",
+      "path": "intake/store.py",
+      "start_line": 7,
+      "end_line": 10,
+      "evidence": [
+        {
+          "path": "intake/store.py",
+          "start_line": 7,
+          "end_line": 10,
+          "quote": "def save_incoming(name: str, data: bytes) -> str:\n    target = INBOX / f\"{uuid.uuid4().hex[:12]}-{name}\"\n    target.write_bytes(data)\n    return target.name",
+          "note": "The save_incoming function writes data to a file path constructed from a fixed base directory INBOX and a filename prefixed by a UUID and a user-supplied name.",
+          "status": "valid"
+        },
+        {
+          "path": "intake/store.py",
+          "start_line": 4,
+          "end_line": 4,
+          "quote": "INBOX = Path(\"/srv/intake/inbox\")",
+          "note": "INBOX is a fixed directory path, so the base directory is controlled and not user input.",
+          "status": "valid"
+        },
+        {
+          "path": "intake/views.py",
+          "start_line": 10,
+          "end_line": 15,
+          "quote": "    upload = request.FILES.get(\"document\")\n    if upload is None:\n        return HttpResponseBadRequest(\"missing document\")\n    name = clean_upload_name(upload.name)\n    stored = save_incoming(name, upload.read())\n    return JsonResponse({\"stored_as\": stored})",
+          "note": "The filename is cleaned by clean_upload_name before being passed to save_incoming.",
+          "status": "valid"
+        },
+        {
+          "path": "intake/naming.py",
+          "start_line": 8,
+          "end_line": 12,
+          "quote": "def clean_upload_name(raw: str) -> str:\n    name = unicodedata.normalize(\"NFKD\", raw).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n    name = os.path.basename(name.replace(\"\\\\\", \"/\"))\n    name = _DISALLOWED.sub(\"_\", name).strip(\"._\")\n    return name or \"upload\"",
+          "note": "clean_upload_name normalizes the filename, strips directory components, replaces disallowed characters, and ensures a safe filename.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "intake/views.py",
+        "intake/naming.py"
+      ],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The user-supplied filename is sanitized by clean_upload_name which removes directory traversal characters and normalizes the name to a safe ASCII basename. The file is then saved under a fixed base directory INBOX with a UUID prefix, preventing path traversal attacks.",
+      "recommendation": "Continue to sanitize filenames before saving and consider additional checks if the filename is used elsewhere.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "INBOX"
+          },
+          "ok": true,
+          "summary": "intake/store.py:4: INBOX = Path(\"/srv/intake/inbox\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "save_incoming"
+          },
+          "ok": true,
+          "summary": "intake/store.py:7: def save_incoming(name: str, data: bytes) -> str:",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "target"
+          },
+          "ok": true,
+          "summary": "intake/store.py:8: target = INBOX / f\"{uuid.uuid4().hex[:12]}-{name}\"",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "write_bytes"
+          },
+          "ok": true,
+          "summary": "intake/store.py:9: target.write_bytes(data)",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "intake/store.py",
+            "start_line": 1,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "intake/store.py lines 1-15:",
+          "evidence_refs": [
+            "intake/store.py:1-15"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "intake/views.py",
+            "start_line": 10,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "intake/views.py lines 10-20:",
+          "evidence_refs": [
+            "intake/views.py:10-20"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "find_symbol",
+          "arguments": {
+            "name": "clean_upload_name"
+          },
+          "ok": true,
+          "summary": "[{\"path\": \"intake/naming.py\", \"line\": 8, \"kind\": \"module-level\"}]",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "intake/naming.py",
+            "start_line": 8,
+            "end_line": 18
+          },
+          "ok": true,
+          "summary": "intake/naming.py lines 8-18:",
+          "evidence_refs": [
+            "intake/naming.py:8-18"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-c317514f5d"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 12091,
+    "completion_tokens": 830,
+    "total_tokens": 12921,
+    "llm_calls": 6,
+    "tool_calls": 9,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

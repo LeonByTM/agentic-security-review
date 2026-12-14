@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T175254Z-325df35c-3a33",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "7 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "325df35c68075f51",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/325df35c68075f51/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_cmdi_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0b30c174b65122edd3ad5ed1bea2a97fd913521b93909b7709983a6473ce13bf",
+    "created_at": "2026-12-14T17:50:17+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1469,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:52:27+00:00",
+  "finished_at": "2026-12-14T17:52:54+00:00",
+  "elapsed_s": 26.607,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/325df35c68075f51/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.299,
+      "raw_result_count": 6,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_cmdi_vuln/raw-scanner-7683d0/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/325df35c68075f51/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 17.673,
+      "raw_result_count": 10,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_cmdi_vuln/raw-scanner-7683d0/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-2348510b820c",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "title": "Command Injection via subprocess.Popen with shell=True and unsanitized user input",
+      "description": "",
+      "path": "app.py",
+      "start_line": 12,
+      "end_line": 26,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 12,
+          "end_line": 26,
+          "quote": "def lab1():\n    if request.method == 'POST':\n        domain = request.form.get('domain', '')\n        os_type = request.form.get('os', '')\n        if os_type == 'win':\n            command = f'nslookup {domain}'\n        else:\n            command = f'dig {domain}'\n        try:\n            process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n            stdout, stderr = process.communicate()\n            output = stdout.decode('utf-8') + stderr.decode('utf-8')\n        except Exception as e:\n            output = str(e)\n        return render_template('lab1.html', output=output)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B404",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The lab1 route constructs a shell command string using unsanitized user input from the 'domain' form field and executes it with subprocess.Popen using shell=True. This allows an attacker to inject arbitrary shell commands, leading to command injection vulnerability.",
+      "recommendation": "Avoid using shell=True with user input. Use subprocess.run with a list of arguments and validate or sanitize the 'domain' input to allow only safe domain names or IP addresses.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 12,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "app.py lines 12-40:",
+          "evidence_refs": [
+            "app.py:12-40"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-362ef7d661"
+    },
+    {
+      "id": "F-649f398b9f98",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Hardcoded SECRET_KEY in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 5,
+      "end_line": 5,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 5,
+          "end_line": 5,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded SECRET_KEY detected in Flask app configuration.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_hardcoded_config_SECRET_KEY",
+      "also_reported_by": [],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app in app.py sets the SECRET_KEY configuration directly to a hardcoded string 'your-secret-key-here'. This is a security risk because the secret key should be kept confidential and ideally loaded from environment variables or secure configuration files, not hardcoded in source code. Hardcoded secret keys can lead to session hijacking and other security issues.",
+      "recommendation": "Use environment variables or external configuration files to set the SECRET_KEY securely, avoiding hardcoding secrets in source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-1e3cb0358d"
+    },
+    {
+      "id": "F-9c76bd522c9b",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded secret key in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 5,
+      "end_line": 5,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 5,
+          "end_line": 5,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key in Flask app configuration",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app configuration contains a hardcoded secret key string 'your-secret-key-here' on line 5. Hardcoded secret keys are a security risk because they can be exposed in source code repositories and are not rotated easily, potentially allowing attackers to forge session cookies or other signed data.",
+      "recommendation": "Use environment variables or a secure secrets management system to inject the secret key at runtime instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-489bfcbe9b"
+    },
+    {
+      "id": "F-7bd313770cb8",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "title": "Command Injection via Unsanitized User Input in subprocess.Popen with shell=True",
+      "description": "",
+      "path": "app.py",
+      "start_line": 16,
+      "end_line": 21,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 14,
+          "end_line": 21,
+          "quote": "    domain = request.form.get('domain', '')\n    os_type = request.form.get('os', '')\n    if os_type == 'win':\n        command = f'nslookup {domain}'\n    else:\n        command = f'dig {domain}'\n    try:\n        process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B602",
+      "also_reported_by": [
+        "semgrep:python.flask.security.injection.subprocess-injection",
+        "semgrep:python.lang.security.audit.dangerous-subprocess-use-audit",
+        "semgrep:python.lang.security.audit.subprocess-shell-true",
+        "semgrep:python.lang.security.dangerous-subprocess-use"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The code constructs a shell command string using unsanitized user input from the 'domain' form field and executes it with subprocess.Popen using shell=True. This allows an attacker to inject arbitrary shell commands by manipulating the 'domain' parameter, leading to command injection vulnerability.",
+      "recommendation": "Avoid using shell=True with user input. Use subprocess.run or subprocess.Popen with a list of arguments without shell=True to safely pass user input. Additionally, validate and sanitize the 'domain' input to allow only expected domain name characters.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-54dac36271"
+    },
+    {
+      "id": "F-3db8b6e59f48",
+      "category": "code_execution",
+      "cwe": "CWE-95",
+      "title": "Use of eval() on user input without sanitization in lab2 route",
+      "description": "",
+      "path": "app.py",
+      "start_line": 33,
+      "end_line": 34,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 33,
+          "end_line": 34,
+          "quote": "expression = request.form.get('val', '')\noutput = eval(expression)",
+          "note": "User input from request.form is passed directly to eval() without any sanitization or validation.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.django.security.injection.code.user-eval",
+      "also_reported_by": [
+        "bandit:B307",
+        "semgrep:python.flask.security.injection.eval-injection",
+        "semgrep:python.lang.security.audit.eval-detected"
+      ],
+      "scanner_severity": "medium",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The code takes user input from a POST request form field 'val' and directly passes it to Python's eval() function. This allows an attacker to execute arbitrary Python code on the server, leading to remote code execution vulnerabilities.",
+      "recommendation": "Avoid using eval() on user input. Instead, use a safe parsing or evaluation library designed for the expected input format, or strictly validate and sanitize the input before evaluation.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-30fdf00d1d"
+    },
+    {
+      "id": "F-3d1fb16b0a69",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding Flask app to all interfaces (0.0.0.0) is intentional and not a security vulnerability by itself",
+      "description": "",
+      "path": "app.py",
+      "start_line": 44,
+      "end_line": 44,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 40,
+          "end_line": 44,
+          "quote": "@app.route('/health')\ndef health_check():\n    return ('OK', 200)\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5013, debug=True)",
+          "note": "Shows the app is run with host='0.0.0.0' which binds to all interfaces.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_app_run_with_bad_host",
+      "also_reported_by": [
+        "bandit:B104"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "Binding a Flask app to 0.0.0.0 is a common practice to allow external access and is not a vulnerability by itself. It is not a security issue unless combined with other misconfigurations or lack of access controls, which are not evident here.",
+      "recommendation": "Ensure proper access controls and firewall rules are in place when binding to all interfaces to avoid unintended exposure.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-78a0fabb62"
+    },
+    {
+      "id": "F-d600693b9d25",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Flask app is run with debug=True, exposing Werkzeug debugger",
+      "description": "",
+      "path": "app.py",
+      "start_line": 44,
+      "end_line": 44,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 44,
+          "end_line": 44,
+          "quote": "app.run(host='0.0.0.0', port=5013, debug=True)",
+          "note": "Flask app is run with debug=True, which exposes the Werkzeug debugger allowing arbitrary code execution.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B201",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.debug-enabled"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application is explicitly run with debug=True on line 44 in app.py. This enables the Werkzeug debugger, which can allow remote code execution if accessed by an attacker. Running a Flask app with debug=True in production is a critical security risk.",
+      "recommendation": "Set debug=False or remove the debug parameter when running the Flask app in production environments.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-90c4b53586"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 7,
+    "candidates_investigated": 7,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 7
+    }
+  },
+  "usage": {
+    "prompt_tokens": 12759,
+    "completion_tokens": 1735,
+    "total_tokens": 14494,
+    "llm_calls": 8,
+    "tool_calls": 8,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

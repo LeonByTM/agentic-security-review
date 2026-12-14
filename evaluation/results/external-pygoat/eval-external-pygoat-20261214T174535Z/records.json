@@ -1,0 +1,5150 @@
+{
+  "scanner": [
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T174555Z-b5643965-41f2",
+      "status": "completed",
+      "elapsed_s": 20.056,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-0c6af2636323"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-600aa2e18801",
+          "F-ada560592823",
+          "F-7d5d99b3659a",
+          "F-13cfd11cafd3",
+          "F-a2e935cafe51",
+          "F-f02de05f85fa"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-0c6af2636323"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-600aa2e18801",
+          "F-ada560592823",
+          "F-7d5d99b3659a",
+          "F-13cfd11cafd3",
+          "F-a2e935cafe51",
+          "F-f02de05f85fa"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T174821Z-c8e1b71b-8a33",
+      "status": "completed",
+      "elapsed_s": 20.408,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-50ef0900ac75"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-a5aee499a527",
+          "F-3aeb318f78b7",
+          "F-a4754e67abe7",
+          "F-e18966a07dbd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-50ef0900ac75"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-a5aee499a527",
+          "F-3aeb318f78b7",
+          "F-a4754e67abe7",
+          "F-e18966a07dbd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T175037Z-325df35c-7ebe",
+      "status": "completed",
+      "elapsed_s": 20.177,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-0bff9024736f"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [
+          "F-7d80efc700cd"
+        ],
+        "unmatched_categories": {
+          "F-7d80efc700cd": "command_injection"
+        },
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-d600693b9d25",
+          "F-9c76bd522c9b",
+          "F-af2f15e4f514",
+          "F-3d1fb16b0a69"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-0bff9024736f"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [
+          "F-7d80efc700cd"
+        ],
+        "unmatched_categories": {
+          "F-7d80efc700cd": "command_injection"
+        },
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-d600693b9d25",
+          "F-9c76bd522c9b",
+          "F-af2f15e4f514",
+          "F-3d1fb16b0a69"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T175327Z-4d35d841-fada",
+      "status": "completed",
+      "elapsed_s": 33.815,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-257c24985df0"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [
+          "F-7d80efc700cd"
+        ],
+        "unmatched_categories": {
+          "F-7d80efc700cd": "command_injection"
+        },
+        "extra_findings": [
+          "F-37d05de6460e",
+          "F-8b715604e7a8",
+          "F-f8821f6fa16b",
+          "F-ccc856d0a9b9",
+          "F-f5f202987c7d"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-257c24985df0"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [
+          "F-7d80efc700cd"
+        ],
+        "unmatched_categories": {
+          "F-7d80efc700cd": "command_injection"
+        },
+        "extra_findings": [
+          "F-37d05de6460e",
+          "F-8b715604e7a8",
+          "F-f8821f6fa16b",
+          "F-ccc856d0a9b9",
+          "F-f5f202987c7d"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T175555Z-ed58bf48-5293",
+      "status": "completed",
+      "elapsed_s": 24.024,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-868b2068a4cd",
+          "F-3172429a03e0",
+          "F-6c0b5e2ad86b",
+          "F-a28331089370"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-868b2068a4cd",
+          "F-3172429a03e0",
+          "F-6c0b5e2ad86b",
+          "F-a28331089370"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T175826Z-185c1f0e-a0fc",
+      "status": "completed",
+      "elapsed_s": 55.956,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-868b2068a4cd",
+          "F-3172429a03e0",
+          "F-6c0b5e2ad86b",
+          "F-a28331089370"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-868b2068a4cd",
+          "F-3172429a03e0",
+          "F-6c0b5e2ad86b",
+          "F-a28331089370"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T180010Z-2a0df53e-49ed",
+      "status": "completed",
+      "elapsed_s": 33.531,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ecd3b44074c2"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-6861dde2c16e"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-3172429a03e0",
+          "F-6d528b51cbb9",
+          "F-3746d2e9b079",
+          "F-cc9ce706ddfa",
+          "F-c69df7d6f49e"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ecd3b44074c2"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-6861dde2c16e"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-3172429a03e0",
+          "F-6d528b51cbb9",
+          "F-3746d2e9b079",
+          "F-cc9ce706ddfa",
+          "F-c69df7d6f49e"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T180256Z-20687736-6bc4",
+      "status": "completed",
+      "elapsed_s": 21.393,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-f508160002b2",
+          "F-ecf7bd64ea3e",
+          "F-2d13aa8b6c5a",
+          "F-da46034d8207"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-f508160002b2",
+          "F-ecf7bd64ea3e",
+          "F-2d13aa8b6c5a",
+          "F-da46034d8207"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T180502Z-b85962ab-7f51",
+      "status": "completed",
+      "elapsed_s": 26.57,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ca94e3661042"
+            ]
+          }
+        ],
+        "unmatched_positive": [
+          "F-ed3323c26628",
+          "F-cfd6c13c91c1"
+        ],
+        "unmatched_categories": {
+          "F-ed3323c26628": "unsafe_deserialization",
+          "F-cfd6c13c91c1": "unsafe_deserialization"
+        },
+        "extra_findings": [
+          "F-37d05de6460e",
+          "F-b2c7ac22a84f",
+          "F-f8821f6fa16b",
+          "F-c63c4737e7ae",
+          "F-86e3c7d4fc43",
+          "F-576a8dfcaf92",
+          "F-f2f54cde5b2a",
+          "F-89d8d8a6f0b1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ca94e3661042"
+            ]
+          }
+        ],
+        "unmatched_positive": [
+          "F-ed3323c26628",
+          "F-cfd6c13c91c1"
+        ],
+        "unmatched_categories": {
+          "F-ed3323c26628": "unsafe_deserialization",
+          "F-cfd6c13c91c1": "unsafe_deserialization"
+        },
+        "extra_findings": [
+          "F-37d05de6460e",
+          "F-b2c7ac22a84f",
+          "F-f8821f6fa16b",
+          "F-c63c4737e7ae",
+          "F-86e3c7d4fc43",
+          "F-576a8dfcaf92",
+          "F-f2f54cde5b2a",
+          "F-89d8d8a6f0b1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T180955Z-74df2f75-a91f",
+      "status": "completed",
+      "elapsed_s": 22.455,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-37d05de6460e",
+          "F-b2c7ac22a84f",
+          "F-f8821f6fa16b",
+          "F-c63c4737e7ae",
+          "F-86e3c7d4fc43",
+          "F-576a8dfcaf92",
+          "F-f2f54cde5b2a",
+          "F-89d8d8a6f0b1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-37d05de6460e",
+          "F-b2c7ac22a84f",
+          "F-f8821f6fa16b",
+          "F-c63c4737e7ae",
+          "F-86e3c7d4fc43",
+          "F-576a8dfcaf92",
+          "F-f2f54cde5b2a",
+          "F-89d8d8a6f0b1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    }
+  ],
+  "llm": [
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T174603Z-b5643965-472f",
+      "status": "completed",
+      "elapsed_s": 8.265,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1207,
+        "completion_tokens": 355,
+        "total_tokens": 1562,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-836d7040edee"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-836d7040edee"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T174608Z-b5643965-7f18",
+      "status": "completed",
+      "elapsed_s": 5.239,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1207,
+        "completion_tokens": 350,
+        "total_tokens": 1557,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-836d7040edee"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-836d7040edee"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T174614Z-b5643965-29ae",
+      "status": "completed",
+      "elapsed_s": 5.43,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1207,
+        "completion_tokens": 357,
+        "total_tokens": 1564,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-836d7040edee"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-836d7040edee"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T174834Z-c8e1b71b-3dc8",
+      "status": "completed",
+      "elapsed_s": 12.881,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1335,
+        "completion_tokens": 914,
+        "total_tokens": 2249,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-bf343f464741"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-bf343f464741"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-924ce3ee403e"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T174844Z-c8e1b71b-9f40",
+      "status": "completed",
+      "elapsed_s": 9.812,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1335,
+        "completion_tokens": 780,
+        "total_tokens": 2115,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-bf343f464741"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-bf343f464741"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b67b749e332c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T174851Z-c8e1b71b-be7a",
+      "status": "completed",
+      "elapsed_s": 6.976,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1335,
+        "completion_tokens": 498,
+        "total_tokens": 1833,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-bf343f464741"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-bf343f464741"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T175045Z-325df35c-7b3e",
+      "status": "completed",
+      "elapsed_s": 8.209,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 630,
+        "total_tokens": 1740,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-042d98eb5add",
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-042d98eb5add",
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T175054Z-325df35c-3e05",
+      "status": "completed",
+      "elapsed_s": 8.79,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 635,
+        "total_tokens": 1745,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-042d98eb5add",
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-042d98eb5add",
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T175102Z-325df35c-b5f0",
+      "status": "completed",
+      "elapsed_s": 8.093,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 647,
+        "total_tokens": 1757,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-042d98eb5add",
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-042d98eb5add",
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T175336Z-4d35d841-4e27",
+      "status": "completed",
+      "elapsed_s": 8.143,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 533,
+        "total_tokens": 1706,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bf343f464741"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bf343f464741"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T175344Z-4d35d841-4be5",
+      "status": "completed",
+      "elapsed_s": 8.31,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 598,
+        "total_tokens": 1771,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bf343f464741"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bf343f464741"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T175355Z-4d35d841-9b9e",
+      "status": "completed",
+      "elapsed_s": 10.941,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 811,
+        "total_tokens": 1984,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b17f66670d26"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b17f66670d26",
+          "F-e1cd4170acc8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T175600Z-ed58bf48-eef9",
+      "status": "completed",
+      "elapsed_s": 4.962,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1178,
+        "completion_tokens": 388,
+        "total_tokens": 1566,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-6855c753141c"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T175608Z-ed58bf48-3684",
+      "status": "completed",
+      "elapsed_s": 8.042,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1178,
+        "completion_tokens": 515,
+        "total_tokens": 1693,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T175616Z-ed58bf48-0b9d",
+      "status": "completed",
+      "elapsed_s": 7.344,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1178,
+        "completion_tokens": 527,
+        "total_tokens": 1705,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T175834Z-185c1f0e-d716",
+      "status": "completed",
+      "elapsed_s": 7.942,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1174,
+        "completion_tokens": 530,
+        "total_tokens": 1704,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T175841Z-185c1f0e-9d4e",
+      "status": "completed",
+      "elapsed_s": 7.228,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1174,
+        "completion_tokens": 488,
+        "total_tokens": 1662,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T175848Z-185c1f0e-a874",
+      "status": "completed",
+      "elapsed_s": 6.594,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1174,
+        "completion_tokens": 481,
+        "total_tokens": 1655,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-8e2983a27b18"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T180020Z-2a0df53e-7a55",
+      "status": "completed",
+      "elapsed_s": 9.921,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1679,
+        "completion_tokens": 720,
+        "total_tokens": 2399,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-7aa9fb498f3f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-7aa9fb498f3f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T180029Z-2a0df53e-33da",
+      "status": "completed",
+      "elapsed_s": 9.102,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1679,
+        "completion_tokens": 716,
+        "total_tokens": 2395,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-7aa9fb498f3f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-7aa9fb498f3f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T180045Z-2a0df53e-fc1d",
+      "status": "completed",
+      "elapsed_s": 15.988,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1679,
+        "completion_tokens": 1282,
+        "total_tokens": 2961,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-fe3a80c9df2e",
+          "F-7aa9fb498f3f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-fe3a80c9df2e",
+          "F-7aa9fb498f3f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T180307Z-20687736-3681",
+      "status": "completed",
+      "elapsed_s": 10.669,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1975,
+        "completion_tokens": 706,
+        "total_tokens": 2681,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f2de4db016b5"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f2de4db016b5"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T180316Z-20687736-491b",
+      "status": "completed",
+      "elapsed_s": 9.756,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1975,
+        "completion_tokens": 703,
+        "total_tokens": 2678,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f2de4db016b5"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f2de4db016b5"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T180327Z-20687736-d155",
+      "status": "completed",
+      "elapsed_s": 10.478,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1975,
+        "completion_tokens": 717,
+        "total_tokens": 2692,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f2de4db016b5"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f2de4db016b5"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T180512Z-b85962ab-34d2",
+      "status": "completed",
+      "elapsed_s": 10.546,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1284,
+        "completion_tokens": 618,
+        "total_tokens": 1902,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-979ede523f35"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-979ede523f35",
+          "F-b81f2f7adb89"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T180527Z-b85962ab-ea0b",
+      "status": "completed",
+      "elapsed_s": 15.088,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1284,
+        "completion_tokens": 748,
+        "total_tokens": 2032,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bed099a300ff"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bed099a300ff",
+          "F-bd1ba9f73e6f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T180538Z-b85962ab-fb9f",
+      "status": "completed",
+      "elapsed_s": 10.494,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1284,
+        "completion_tokens": 691,
+        "total_tokens": 1975,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-979ede523f35"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-979ede523f35",
+          "F-b81f2f7adb89"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "llm",
+      "repeat": 0,
+      "run_id": "llm-20261214T181005Z-74df2f75-fb23",
+      "status": "completed",
+      "elapsed_s": 10.468,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1306,
+        "completion_tokens": 746,
+        "total_tokens": 2052,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bed099a300ff"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-bed099a300ff",
+          "F-bd1ba9f73e6f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "llm",
+      "repeat": 1,
+      "run_id": "llm-20261214T181015Z-74df2f75-777e",
+      "status": "completed",
+      "elapsed_s": 9.724,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1306,
+        "completion_tokens": 554,
+        "total_tokens": 1860,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b81f2f7adb89"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b81f2f7adb89",
+          "F-bd1ba9f73e6f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "llm",
+      "repeat": 2,
+      "run_id": "llm-20261214T181024Z-74df2f75-a5dd",
+      "status": "completed",
+      "elapsed_s": 9.09,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 1306,
+        "completion_tokens": 594,
+        "total_tokens": 1900,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b81f2f7adb89",
+          "F-bd1ba9f73e6f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-b81f2f7adb89",
+          "F-bd1ba9f73e6f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    }
+  ],
+  "combined": [
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T174650Z-b5643965-33c9",
+      "status": "completed",
+      "elapsed_s": 36.375,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 24352,
+        "completion_tokens": 1944,
+        "total_tokens": 26296,
+        "llm_calls": 14,
+        "tool_calls": 14,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-8e77df351a47"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ec81f91fd968"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-13cfd11cafd3"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-8e77df351a47"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ec81f91fd968"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-13cfd11cafd3"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T174730Z-b5643965-78ad",
+      "status": "completed",
+      "elapsed_s": 39.432,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 24494,
+        "completion_tokens": 2119,
+        "total_tokens": 26613,
+        "llm_calls": 14,
+        "tool_calls": 14,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-8e77df351a47"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ec81f91fd968"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-286cf4a891a6"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-8e77df351a47"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ec81f91fd968"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-286cf4a891a6"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_ssrf_vuln",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T174801Z-b5643965-3a87",
+      "status": "completed",
+      "elapsed_s": 31.358,
+      "snapshot_id": "b5643965e8e95d5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 9402,
+        "completion_tokens": 2227,
+        "total_tokens": 11629,
+        "llm_calls": 6,
+        "tool_calls": 6,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-8e77df351a47"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ec81f91fd968"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-286cf4a891a6"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_vuln#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-8e77df351a47"
+            ]
+          },
+          {
+            "instance_id": "pg_ssrf_vuln#2",
+            "category": "ssrf",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-ec81f91fd968"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9c76bd522c9b",
+          "F-286cf4a891a6"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T174920Z-c8e1b71b-0a8a",
+      "status": "completed",
+      "elapsed_s": 28.501,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 9650,
+        "completion_tokens": 2000,
+        "total_tokens": 11650,
+        "llm_calls": 6,
+        "tool_calls": 6,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-a5aee499a527",
+          "F-7d5d99b3659a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-a5aee499a527",
+          "F-7d5d99b3659a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T174948Z-c8e1b71b-de88",
+      "status": "completed",
+      "elapsed_s": 28.302,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 9650,
+        "completion_tokens": 1917,
+        "total_tokens": 11567,
+        "llm_calls": 6,
+        "tool_calls": 6,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-7d5d99b3659a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-7d5d99b3659a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_ssrf_safe",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T175016Z-c8e1b71b-6a5f",
+      "status": "completed",
+      "elapsed_s": 28.604,
+      "snapshot_id": "c8e1b71b671f1503",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 9650,
+        "completion_tokens": 1822,
+        "total_tokens": 11472,
+        "llm_calls": 6,
+        "tool_calls": 6,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-7d5d99b3659a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_ssrf_safe",
+        "instances": [
+          {
+            "instance_id": "pg_ssrf_safe#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_ssrf_safe#2",
+            "category": "ssrf",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-7d5d99b3659a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T175151Z-325df35c-da0e",
+      "status": "completed",
+      "elapsed_s": 49.182,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 49029,
+        "completion_tokens": 2492,
+        "total_tokens": 51521,
+        "llm_calls": 23,
+        "tool_calls": 23,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-140e1fdbb36e",
+              "F-b15b0054b10c"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-9c76bd522c9b",
+          "F-d600693b9d25"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-140e1fdbb36e",
+              "F-b15b0054b10c"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-9c76bd522c9b",
+          "F-d600693b9d25"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T175227Z-325df35c-2240",
+      "status": "completed",
+      "elapsed_s": 35.926,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 29699,
+        "completion_tokens": 2049,
+        "total_tokens": 31748,
+        "llm_calls": 15,
+        "tool_calls": 15,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-140e1fdbb36e",
+              "F-b15b0054b10c"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-9c76bd522c9b",
+          "F-d600693b9d25"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-140e1fdbb36e",
+              "F-b15b0054b10c"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-9c76bd522c9b",
+          "F-d600693b9d25"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_cmdi_vuln",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T175254Z-325df35c-3a33",
+      "status": "completed",
+      "elapsed_s": 26.607,
+      "snapshot_id": "325df35c68075f51",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 12759,
+        "completion_tokens": 1735,
+        "total_tokens": 14494,
+        "llm_calls": 8,
+        "tool_calls": 8,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-2348510b820c",
+              "F-7bd313770cb8"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-9c76bd522c9b",
+          "F-d600693b9d25"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_vuln#1",
+            "category": "command_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-2348510b820c",
+              "F-7bd313770cb8"
+            ]
+          },
+          {
+            "instance_id": "pg_cmdi_vuln#2",
+            "category": "code_execution",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-3db8b6e59f48"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-649f398b9f98",
+          "F-9c76bd522c9b",
+          "F-d600693b9d25"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T175425Z-4d35d841-ca34",
+      "status": "completed",
+      "elapsed_s": 30.359,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 17408,
+        "completion_tokens": 2059,
+        "total_tokens": 19467,
+        "llm_calls": 10,
+        "tool_calls": 10,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-8b715604e7a8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-8b715604e7a8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T175500Z-4d35d841-1dc9",
+      "status": "completed",
+      "elapsed_s": 34.722,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 15009,
+        "completion_tokens": 2169,
+        "total_tokens": 17178,
+        "llm_calls": 9,
+        "tool_calls": 9,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-8b715604e7a8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-8b715604e7a8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_cmdi_safe",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T175531Z-4d35d841-62e0",
+      "status": "completed",
+      "elapsed_s": 31.216,
+      "snapshot_id": "4d35d8418c743969",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 24602,
+        "completion_tokens": 1750,
+        "total_tokens": 26352,
+        "llm_calls": 13,
+        "tool_calls": 13,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-8b715604e7a8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_cmdi_safe",
+        "instances": [
+          {
+            "instance_id": "pg_cmdi_safe#1",
+            "category": "command_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_cmdi_safe#2",
+            "category": "code_execution",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-8b715604e7a8"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T175638Z-ed58bf48-b5cb",
+      "status": "completed",
+      "elapsed_s": 22.032,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 8044,
+        "completion_tokens": 1454,
+        "total_tokens": 9498,
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T175702Z-ed58bf48-9462",
+      "status": "completed",
+      "elapsed_s": 24.3,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 8044,
+        "completion_tokens": 1478,
+        "total_tokens": 9522,
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_sqli_vuln",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T175730Z-ed58bf48-7078",
+      "status": "completed",
+      "elapsed_s": 27.846,
+      "snapshot_id": "ed58bf4831da3c07",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 8044,
+        "completion_tokens": 1551,
+        "total_tokens": 9595,
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_vuln#1",
+            "category": "sql_injection",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-f1f88ee3bef8"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T175904Z-185c1f0e-2c6f",
+      "status": "completed",
+      "elapsed_s": 16.518,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 6351,
+        "completion_tokens": 1021,
+        "total_tokens": 7372,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T175920Z-185c1f0e-3d19",
+      "status": "completed",
+      "elapsed_s": 16.44,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 6351,
+        "completion_tokens": 1006,
+        "total_tokens": 7357,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_sqli_safe",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T175937Z-185c1f0e-a498",
+      "status": "completed",
+      "elapsed_s": 16.105,
+      "snapshot_id": "185c1f0e5e7dd4cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 6351,
+        "completion_tokens": 1067,
+        "total_tokens": 7418,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_sqli_safe",
+        "instances": [
+          {
+            "instance_id": "pg_sqli_safe#1",
+            "category": "sql_injection",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-c17f096a2b8c",
+          "F-3172429a03e0",
+          "F-868b2068a4cd"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T180114Z-2a0df53e-d182",
+      "status": "completed",
+      "elapsed_s": 28.645,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 9898,
+        "completion_tokens": 1811,
+        "total_tokens": 11709,
+        "llm_calls": 6,
+        "tool_calls": 6,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-d6813e5a4a11"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-caa4f15bc763"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-6d528b51cbb9",
+          "F-803501e5b9a1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-d6813e5a4a11"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-caa4f15bc763"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-6d528b51cbb9",
+          "F-803501e5b9a1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T180146Z-2a0df53e-b7d7",
+      "status": "completed",
+      "elapsed_s": 31.931,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 9898,
+        "completion_tokens": 1957,
+        "total_tokens": 11855,
+        "llm_calls": 6,
+        "tool_calls": 6,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-d6813e5a4a11"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-caa4f15bc763"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9f0c7a39b55f",
+          "F-803501e5b9a1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-d6813e5a4a11"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-caa4f15bc763"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-9f0c7a39b55f",
+          "F-803501e5b9a1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_crypto_vuln",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T180235Z-2a0df53e-04eb",
+      "status": "completed",
+      "elapsed_s": 48.787,
+      "snapshot_id": "2a0df53ee7add4d8",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 24928,
+        "completion_tokens": 2213,
+        "total_tokens": 27141,
+        "llm_calls": 13,
+        "tool_calls": 13,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-d6813e5a4a11"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-caa4f15bc763"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-3172429a03e0",
+          "F-f3f8435359a1",
+          "F-803501e5b9a1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_vuln#1",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-d6813e5a4a11"
+            ]
+          },
+          {
+            "instance_id": "pg_crypto_vuln#2",
+            "category": "weak_crypto",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-caa4f15bc763"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-3172429a03e0",
+          "F-f3f8435359a1",
+          "F-803501e5b9a1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 2,
+        "evidence_total": 2
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T180348Z-20687736-11fa",
+      "status": "completed",
+      "elapsed_s": 20.79,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 7199,
+        "completion_tokens": 1413,
+        "total_tokens": 8612,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-e4a4aef4a40a",
+          "F-9c04c28ca4ed"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-e4a4aef4a40a",
+          "F-9c04c28ca4ed"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T180409Z-20687736-29b8",
+      "status": "completed",
+      "elapsed_s": 21.219,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 7199,
+        "completion_tokens": 1400,
+        "total_tokens": 8599,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-e4a4aef4a40a",
+          "F-9c04c28ca4ed"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-e4a4aef4a40a",
+          "F-9c04c28ca4ed"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_crypto_safe",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T180435Z-20687736-f34c",
+      "status": "completed",
+      "elapsed_s": 25.972,
+      "snapshot_id": "20687736cfa37d8a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 7199,
+        "completion_tokens": 1433,
+        "total_tokens": 8632,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-e4a4aef4a40a",
+          "F-9c04c28ca4ed"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_crypto_safe",
+        "instances": [
+          {
+            "instance_id": "pg_crypto_safe#1",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "pg_crypto_safe#2",
+            "category": "weak_crypto",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-939e2c8e4ea9",
+          "F-e4a4aef4a40a",
+          "F-9c04c28ca4ed"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T180654Z-b85962ab-a372",
+      "status": "completed",
+      "elapsed_s": 75.958,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 49192,
+        "completion_tokens": 4160,
+        "total_tokens": 53352,
+        "llm_calls": 27,
+        "tool_calls": 27,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-a54569851a80",
+              "F-265c5e6c3ff9",
+              "F-06ccd863c4ec"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-a54569851a80",
+              "F-265c5e6c3ff9",
+              "F-06ccd863c4ec"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T180814Z-b85962ab-106d",
+      "status": "completed",
+      "elapsed_s": 80.09,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 48628,
+        "completion_tokens": 4311,
+        "total_tokens": 52939,
+        "llm_calls": 27,
+        "tool_calls": 27,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-a54569851a80",
+              "F-2c6275ae30a0",
+              "F-06ccd863c4ec"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-a54569851a80",
+              "F-2c6275ae30a0",
+              "F-06ccd863c4ec"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_integrity_vuln",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T180932Z-b85962ab-4ee4",
+      "status": "completed",
+      "elapsed_s": 78.298,
+      "snapshot_id": "b85962ab46a0468b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 55148,
+        "completion_tokens": 4015,
+        "total_tokens": 59163,
+        "llm_calls": 29,
+        "tool_calls": 30,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-a54569851a80",
+              "F-265c5e6c3ff9",
+              "F-06ccd863c4ec"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_vuln",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_vuln#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": true,
+            "outcome": "TP",
+            "matched_findings": [
+              "F-a54569851a80",
+              "F-265c5e6c3ff9",
+              "F-06ccd863c4ec"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 3,
+        "evidence_total": 3
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "combined",
+      "repeat": 0,
+      "run_id": "combined-20261214T181112Z-74df2f75-82ed",
+      "status": "completed",
+      "elapsed_s": 48.545,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 26117,
+        "completion_tokens": 2606,
+        "total_tokens": 28723,
+        "llm_calls": 15,
+        "tool_calls": 16,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "combined",
+      "repeat": 1,
+      "run_id": "combined-20261214T181203Z-74df2f75-1f8f",
+      "status": "completed",
+      "elapsed_s": 50.561,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 27510,
+        "completion_tokens": 2735,
+        "total_tokens": 30245,
+        "llm_calls": 16,
+        "tool_calls": 16,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "pg_integrity_safe",
+      "mode": "combined",
+      "repeat": 2,
+      "run_id": "combined-20261214T181254Z-74df2f75-8bd3",
+      "status": "completed",
+      "elapsed_s": 50.815,
+      "snapshot_id": "74df2f7573a3d958",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": 40776,
+        "completion_tokens": 2614,
+        "total_tokens": 43390,
+        "llm_calls": 22,
+        "tool_calls": 22,
+        "cost_usd": null,
+        "cost_kind": "unknown"
+      },
+      "score": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f",
+          "F-89d8d8a6f0b1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "pg_integrity_safe",
+        "instances": [
+          {
+            "instance_id": "pg_integrity_safe#1",
+            "category": "unsafe_deserialization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-aef9d08a3b6f",
+          "F-f8821f6fa16b",
+          "F-37d05de6460e",
+          "F-c63c4737e7ae",
+          "F-b2c7ac22a84f",
+          "F-89d8d8a6f0b1"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T110344Z-da9cebe3-f538",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "da9cebe368361e73",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p14",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "474469b8b193efc2a10b3e071ab6d721a8bc21ba6917a6e5b01fe362e68b0cc3",
+    "created_at": "2026-12-14T09:46:14+00:00",
+    "python_files": [
+      "browse/__init__.py",
+      "browse/guards.py",
+      "browse/listing.py",
+      "browse/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1122,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:03:38+00:00",
+  "finished_at": "2026-12-14T11:03:44+00:00",
+  "elapsed_s": 6.174,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-7a7c036225f0",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal protection via path resolution and containment check",
+      "description": "",
+      "path": "browse/guards.py",
+      "start_line": 9,
+      "end_line": 22,
+      "evidence": [
+        {
+          "path": "browse/guards.py",
+          "start_line": 9,
+          "end_line": 22,
+          "quote": "def confined_path(param: str):\n    def decorator(view):\n        @functools.wraps(view)\n        def wrapper(*args, **kwargs):\n            raw = request.args.get(param, \"\")\n            resolved = (SHARE_ROOT / raw).resolve()\n            if not resolved.is_relative_to(SHARE_ROOT):\n                abort(404)\n            kwargs[param] = resolved\n            return view(*args, **kwargs)\n\n        return wrapper\n\n    return decorator",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "browse/views.py",
+        "browse/listing.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "Prevents attackers from accessing files outside the intended shared directory by ensuring the requested path is within the SHARE_ROOT directory.",
+      "rationale": "The decorator confined_path resolves the user-supplied path and checks if it is relative to the SHARE_ROOT directory, aborting with 404 if not. This prevents path traversal attacks.",
+      "recommendation": "Continue using path resolution and is_relative_to containment checks for user-supplied paths. Consider logging attempts to access forbidden paths for monitoring.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The security depends on SHARE_ROOT being correctly set and the filesystem not having symlinks that could bypass the check after resolution. Also, the user input is taken from query parameters, which is properly handled here.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "browse/__init__.py",
+      "browse/guards.py",
+      "browse/listing.py",
+      "browse/views.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1047,
+    "completion_tokens": 373,
+    "total_tokens": 1420,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

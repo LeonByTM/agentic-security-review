@@ -1,0 +1,2296 @@
+{
+  "scanner": [
+    {
+      "case_id": "a01",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T111744Z-a803babf-ae32",
+      "status": "completed",
+      "elapsed_s": 28.19,
+      "snapshot_id": "a803babf3a475372",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a01",
+        "instances": [
+          {
+            "instance_id": "a01#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-a752bfe69f63"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a01",
+        "instances": [
+          {
+            "instance_id": "a01#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-a752bfe69f63"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a02",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T111809Z-7b5c8daf-4a07",
+      "status": "completed",
+      "elapsed_s": 25.608,
+      "snapshot_id": "7b5c8daf01bc199c",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a02",
+        "instances": [
+          {
+            "instance_id": "a02#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a02",
+        "instances": [
+          {
+            "instance_id": "a02#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a03",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T111836Z-f40ae78f-0b3a",
+      "status": "completed",
+      "elapsed_s": 26.905,
+      "snapshot_id": "f40ae78f2605201b",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a03",
+        "instances": [
+          {
+            "instance_id": "a03#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a03",
+        "instances": [
+          {
+            "instance_id": "a03#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a04",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T111903Z-5f7e4bb1-d09a",
+      "status": "completed",
+      "elapsed_s": 26.453,
+      "snapshot_id": "5f7e4bb1fe5fc986",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a04",
+        "instances": [
+          {
+            "instance_id": "a04#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a04",
+        "instances": [
+          {
+            "instance_id": "a04#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a05",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T111932Z-e76e79bf-7ac6",
+      "status": "completed",
+      "elapsed_s": 29.418,
+      "snapshot_id": "e76e79bf9856bc72",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a05",
+        "instances": [
+          {
+            "instance_id": "a05#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a05",
+        "instances": [
+          {
+            "instance_id": "a05#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a06",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T111958Z-c12eae00-1dad",
+      "status": "completed",
+      "elapsed_s": 26.298,
+      "snapshot_id": "c12eae005c4529b2",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a06",
+        "instances": [
+          {
+            "instance_id": "a06#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "a06#2",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a06",
+        "instances": [
+          {
+            "instance_id": "a06#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "a06#2",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a07",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112025Z-7cb5beb2-8498",
+      "status": "completed",
+      "elapsed_s": 26.987,
+      "snapshot_id": "7cb5beb2bd2775da",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a07",
+        "instances": [
+          {
+            "instance_id": "a07#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-cf78c09d45a1",
+          "F-a24e6e56bdb9",
+          "F-c72cea9b4c62"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a07",
+        "instances": [
+          {
+            "instance_id": "a07#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-cf78c09d45a1",
+          "F-a24e6e56bdb9",
+          "F-c72cea9b4c62"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a08",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112053Z-a960f0d5-209b",
+      "status": "completed",
+      "elapsed_s": 27.415,
+      "snapshot_id": "a960f0d5981e0376",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a08",
+        "instances": [
+          {
+            "instance_id": "a08#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "a08#2",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a08",
+        "instances": [
+          {
+            "instance_id": "a08#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "a08#2",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a09",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112120Z-8b027042-ee9c",
+      "status": "completed",
+      "elapsed_s": 26.805,
+      "snapshot_id": "8b027042e14afd61",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a09",
+        "instances": [
+          {
+            "instance_id": "a09#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a09",
+        "instances": [
+          {
+            "instance_id": "a09#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a10",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112156Z-518746ef-e1db",
+      "status": "completed",
+      "elapsed_s": 36.148,
+      "snapshot_id": "518746ef5d25515d",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a10",
+        "instances": [
+          {
+            "instance_id": "a10#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a10",
+        "instances": [
+          {
+            "instance_id": "a10#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a11",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112240Z-446a6780-037d",
+      "status": "completed",
+      "elapsed_s": 44.379,
+      "snapshot_id": "446a6780e4d39b1c",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a11",
+        "instances": [
+          {
+            "instance_id": "a11#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "a11#2",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-e5aa980e2c02"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a11",
+        "instances": [
+          {
+            "instance_id": "a11#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "a11#2",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-e5aa980e2c02"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a12",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112329Z-9b79437c-4ad7",
+      "status": "completed",
+      "elapsed_s": 48.706,
+      "snapshot_id": "9b79437cda0f8659",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a12",
+        "instances": [
+          {
+            "instance_id": "a12#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a12",
+        "instances": [
+          {
+            "instance_id": "a12#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a13",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112357Z-bc722d67-3b50",
+      "status": "completed",
+      "elapsed_s": 27.591,
+      "snapshot_id": "bc722d678f0941c5",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a13",
+        "instances": [
+          {
+            "instance_id": "a13#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a13",
+        "instances": [
+          {
+            "instance_id": "a13#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a14",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112422Z-d61dd312-f74e",
+      "status": "completed",
+      "elapsed_s": 25.321,
+      "snapshot_id": "d61dd312a89a30da",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a14",
+        "instances": [
+          {
+            "instance_id": "a14#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a14",
+        "instances": [
+          {
+            "instance_id": "a14#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a15",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112449Z-efd4fc39-a3d9",
+      "status": "completed",
+      "elapsed_s": 27.09,
+      "snapshot_id": "efd4fc3950b490cc",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a15",
+        "instances": [
+          {
+            "instance_id": "a15#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a15",
+        "instances": [
+          {
+            "instance_id": "a15#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a16",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112516Z-34dbbbb4-5b27",
+      "status": "completed",
+      "elapsed_s": 26.188,
+      "snapshot_id": "34dbbbb4bf3cdb5a",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a16",
+        "instances": [
+          {
+            "instance_id": "a16#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a16",
+        "instances": [
+          {
+            "instance_id": "a16#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a17",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112545Z-cd875bbc-4ab4",
+      "status": "completed",
+      "elapsed_s": 29.757,
+      "snapshot_id": "cd875bbc5bc36e08",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a17",
+        "instances": [
+          {
+            "instance_id": "a17#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-30ac47793d92"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a17",
+        "instances": [
+          {
+            "instance_id": "a17#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-30ac47793d92"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a18",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112638Z-5ff065e3-ee67",
+      "status": "completed",
+      "elapsed_s": 52.421,
+      "snapshot_id": "5ff065e3582b682d",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a18",
+        "instances": [
+          {
+            "instance_id": "a18#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a18",
+        "instances": [
+          {
+            "instance_id": "a18#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a19",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112720Z-f957a0ac-4949",
+      "status": "completed",
+      "elapsed_s": 42.107,
+      "snapshot_id": "f957a0ac7b824136",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a19",
+        "instances": [
+          {
+            "instance_id": "a19#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a19",
+        "instances": [
+          {
+            "instance_id": "a19#1",
+            "category": "missing_object_authorization",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "a20",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112747Z-7e6dd824-c68e",
+      "status": "completed",
+      "elapsed_s": 26.769,
+      "snapshot_id": "7e6dd824181dae9f",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "a20",
+        "instances": [
+          {
+            "instance_id": "a20#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "a20",
+        "instances": [
+          {
+            "instance_id": "a20#1",
+            "category": "missing_object_authorization",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p01",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112815Z-1e17c94e-88ab",
+      "status": "completed",
+      "elapsed_s": 27.767,
+      "snapshot_id": "1e17c94ee0c311ef",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p01",
+        "instances": [
+          {
+            "instance_id": "p01#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p01",
+        "instances": [
+          {
+            "instance_id": "p01#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p02",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112838Z-af1d71a4-878f",
+      "status": "completed",
+      "elapsed_s": 23.717,
+      "snapshot_id": "af1d71a4ed8be132",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p02",
+        "instances": [
+          {
+            "instance_id": "p02#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p02",
+        "instances": [
+          {
+            "instance_id": "p02#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p03",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112905Z-dab14414-4068",
+      "status": "completed",
+      "elapsed_s": 26.24,
+      "snapshot_id": "dab1441451649881",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p03",
+        "instances": [
+          {
+            "instance_id": "p03#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p03",
+        "instances": [
+          {
+            "instance_id": "p03#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p04",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T112934Z-3c8773aa-6d6f",
+      "status": "completed",
+      "elapsed_s": 29.833,
+      "snapshot_id": "3c8773aabdab532f",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p04",
+        "instances": [
+          {
+            "instance_id": "p04#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p04",
+        "instances": [
+          {
+            "instance_id": "p04#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p05",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113003Z-dedb5720-523a",
+      "status": "completed",
+      "elapsed_s": 28.347,
+      "snapshot_id": "dedb5720c167df6d",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p05",
+        "instances": [
+          {
+            "instance_id": "p05#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p05",
+        "instances": [
+          {
+            "instance_id": "p05#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p06",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113029Z-a19b5dac-aab4",
+      "status": "completed",
+      "elapsed_s": 26.487,
+      "snapshot_id": "a19b5dac1b7bd425",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p06",
+        "instances": [
+          {
+            "instance_id": "p06#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p06",
+        "instances": [
+          {
+            "instance_id": "p06#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p07",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113056Z-47341ccd-2d0a",
+      "status": "completed",
+      "elapsed_s": 26.114,
+      "snapshot_id": "47341ccd3c395f33",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p07",
+        "instances": [
+          {
+            "instance_id": "p07#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-e54f97af9f12"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p07",
+        "instances": [
+          {
+            "instance_id": "p07#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "FP",
+            "matched_findings": [
+              "F-e54f97af9f12"
+            ]
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 1,
+        "evidence_total": 1
+      }
+    },
+    {
+      "case_id": "p08",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113122Z-c1919f90-d5f1",
+      "status": "completed",
+      "elapsed_s": 25.961,
+      "snapshot_id": "c1919f90987f7286",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p08",
+        "instances": [
+          {
+            "instance_id": "p08#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p08",
+        "instances": [
+          {
+            "instance_id": "p08#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p09",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113156Z-bd357567-99cd",
+      "status": "completed",
+      "elapsed_s": 34.658,
+      "snapshot_id": "bd357567fdc69baa",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p09",
+        "instances": [
+          {
+            "instance_id": "p09#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-110d6d77ff36"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p09",
+        "instances": [
+          {
+            "instance_id": "p09#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-110d6d77ff36"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p10",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113223Z-91db618a-9a32",
+      "status": "completed",
+      "elapsed_s": 27.033,
+      "snapshot_id": "91db618ad78e2457",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p10",
+        "instances": [
+          {
+            "instance_id": "p10#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p10",
+        "instances": [
+          {
+            "instance_id": "p10#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p11",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113249Z-18d87e58-4cf2",
+      "status": "completed",
+      "elapsed_s": 25.68,
+      "snapshot_id": "18d87e58b5547108",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p11",
+        "instances": [
+          {
+            "instance_id": "p11#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p11",
+        "instances": [
+          {
+            "instance_id": "p11#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p12",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113314Z-8f4c047c-617e",
+      "status": "completed",
+      "elapsed_s": 25.268,
+      "snapshot_id": "8f4c047cdd43fd08",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p12",
+        "instances": [
+          {
+            "instance_id": "p12#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-30c32116834b"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p12",
+        "instances": [
+          {
+            "instance_id": "p12#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-30c32116834b"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p13",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113340Z-d427f69c-61bf",
+      "status": "completed",
+      "elapsed_s": 25.882,
+      "snapshot_id": "d427f69cc747a2ba",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p13",
+        "instances": [
+          {
+            "instance_id": "p13#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p13",
+        "instances": [
+          {
+            "instance_id": "p13#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p14",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113405Z-da9cebe3-6e0b",
+      "status": "completed",
+      "elapsed_s": 24.589,
+      "snapshot_id": "da9cebe368361e73",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p14",
+        "instances": [
+          {
+            "instance_id": "p14#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p14",
+        "instances": [
+          {
+            "instance_id": "p14#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p15",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113431Z-aa762099-5d8c",
+      "status": "completed",
+      "elapsed_s": 25.776,
+      "snapshot_id": "aa76209959e7a5cb",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p15",
+        "instances": [
+          {
+            "instance_id": "p15#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "p15#2",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p15",
+        "instances": [
+          {
+            "instance_id": "p15#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          },
+          {
+            "instance_id": "p15#2",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p16",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113459Z-e4a08b3a-0809",
+      "status": "completed",
+      "elapsed_s": 28.54,
+      "snapshot_id": "e4a08b3ad0f1eb64",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p16",
+        "instances": [
+          {
+            "instance_id": "p16#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-510b8d68d70a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p16",
+        "instances": [
+          {
+            "instance_id": "p16#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [
+          "F-510b8d68d70a"
+        ],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p17",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113524Z-b465197a-2849",
+      "status": "completed",
+      "elapsed_s": 25.208,
+      "snapshot_id": "b465197a3f9340e5",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p17",
+        "instances": [
+          {
+            "instance_id": "p17#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p17",
+        "instances": [
+          {
+            "instance_id": "p17#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p18",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113552Z-d2ce0e48-6050",
+      "status": "completed",
+      "elapsed_s": 27.316,
+      "snapshot_id": "d2ce0e488f3b5a2e",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p18",
+        "instances": [
+          {
+            "instance_id": "p18#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p18",
+        "instances": [
+          {
+            "instance_id": "p18#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p19",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113619Z-6321f611-db76",
+      "status": "completed",
+      "elapsed_s": 27.399,
+      "snapshot_id": "6321f6113f1aa6ba",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p19",
+        "instances": [
+          {
+            "instance_id": "p19#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p19",
+        "instances": [
+          {
+            "instance_id": "p19#1",
+            "category": "path_traversal",
+            "vulnerable": true,
+            "outcome": "FN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    },
+    {
+      "case_id": "p20",
+      "mode": "scanner",
+      "repeat": 0,
+      "run_id": "scanner-20261214T113707Z-aeee4fc0-7089",
+      "status": "completed",
+      "elapsed_s": 47.619,
+      "snapshot_id": "aeee4fc0068f8860",
+      "illustrative": false,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": 0.0,
+        "cost_kind": "zero_local"
+      },
+      "score": {
+        "case_id": "p20",
+        "instances": [
+          {
+            "instance_id": "p20#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      },
+      "score_uncertain_as_positive": {
+        "case_id": "p20",
+        "instances": [
+          {
+            "instance_id": "p20#1",
+            "category": "path_traversal",
+            "vulnerable": false,
+            "outcome": "TN",
+            "matched_findings": []
+          }
+        ],
+        "unmatched_positive": [],
+        "unmatched_categories": {},
+        "extra_findings": [],
+        "abstentions": 0,
+        "evidence_valid": 0,
+        "evidence_total": 0
+      }
+    }
+  ]
+}

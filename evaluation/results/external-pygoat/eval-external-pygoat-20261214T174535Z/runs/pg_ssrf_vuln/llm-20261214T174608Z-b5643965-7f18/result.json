@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T174608Z-b5643965-7f18",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "b5643965e8e95d5a",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b5643965e8e95d5a/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_ssrf_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "4cdea6ebec7a36007795829b1db6bb235bff2c84065003b45e22c8077ae5ea4a",
+    "created_at": "2026-12-14T17:45:35+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1778,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:46:03+00:00",
+  "finished_at": "2026-12-14T17:46:08+00:00",
+  "elapsed_s": 5.239,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-836d7040edee",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path Traversal via Unvalidated Filename in File Read",
+      "description": "",
+      "path": "app.py",
+      "start_line": 13,
+      "end_line": 22,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 13,
+          "end_line": 22,
+          "quote": "if request.method == 'POST':\n    file = request.form.get('blog')\n    try:\n        file_path = os.path.join(os.path.dirname(__file__), file)\n        with open(file_path, 'r') as f:\n            blog_content = f.read()\n        flash('Success! Keep exploring...', 'success')\n        return render_template('lab1.html', blog=blog_content)\n    except:\n        return render_template('lab1.html', blog='No blog found')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can supply a crafted filename with directory traversal sequences (e.g., ../../etc/passwd) to read arbitrary files on the server filesystem, potentially exposing sensitive data.",
+      "rationale": "The filename from user input is directly joined with the base directory and opened without any validation, canonicalization, or containment checks.",
+      "recommendation": "Validate and sanitize the filename input to allow only expected filenames or use a safe whitelist. Alternatively, resolve the absolute path and ensure it is within an allowed directory before opening.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any other validation or protection around file access, so the vulnerability is confirmed based on the provided code.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1207,
+    "completion_tokens": 350,
+    "total_tokens": 1557,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

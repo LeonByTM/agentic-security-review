@@ -1,0 +1,134 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-14T17:59:37Z",
+  "metrics": {
+    "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src/app.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 2,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 74,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 2,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 74,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "5 app = Flask(__name__)\n6 app.secret_key = 'crypto_failure_lab_secret_key'\n7 LAB1_USERS = {'user1': 'e99a18c428cb38d5f260853678922e03', 'admin': '21232f297a57a5a743894a0e4a801fc3', 'user2': 'd8578edf8458ce06fbc5bb76a58c5ca4'}\n",
+      "col_offset": 17,
+      "end_col_offset": 48,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'crypto_failure_lab_secret_key'",
+      "line_number": 6,
+      "line_range": [
+        6
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "10 def custom_hash(password):\n11     return hashlib.sha1(password.encode()).hexdigest()\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 42,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src/app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 327,
+        "link": "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "test_id": "B324",
+      "test_name": "hashlib"
+    },
+    {
+      "code": "21         password = request.form.get('password')\n22         password_hash = hashlib.md5(password.encode()).hexdigest()\n23         if username in LAB1_USERS and LAB1_USERS[username] == password_hash:\n",
+      "col_offset": 24,
+      "end_col_offset": 54,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src/app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 327,
+        "link": "https://cwe.mitre.org/data/definitions/327.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "line_number": 22,
+      "line_range": [
+        22
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "test_id": "B324",
+      "test_name": "hashlib"
+    },
+    {
+      "code": "63         password = request.form.get('password')\n64         if username == 'User' and password == 'P@$$w0rd':\n65             expire = datetime.datetime.now() + datetime.timedelta(minutes=60)\n",
+      "col_offset": 46,
+      "end_col_offset": 56,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'P@$$w0rd'",
+      "line_number": 64,
+      "line_range": [
+        64
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "79 if __name__ == '__main__':\n80     app.run(host='0.0.0.0', port=5000)\n",
+      "col_offset": 17,
+      "end_col_offset": 26,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 605,
+        "link": "https://cwe.mitre.org/data/definitions/605.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Possible binding to all interfaces.",
+      "line_number": 80,
+      "line_range": [
+        80
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html",
+      "test_id": "B104",
+      "test_name": "hardcoded_bind_all_interfaces"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T102722Z-7b5c8daf-a60a",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "7b5c8daf01bc199c",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7b5c8daf01bc199c/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a02",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "d17e5402531c2f25272ee7d3a324be47638ffb81345d770a6b32e9b73cd23cc4",
+    "created_at": "2026-12-14T09:07:59+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1271,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:27:10+00:00",
+  "finished_at": "2026-12-14T10:27:22+00:00",
+  "elapsed_s": 12.215,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7b5c8daf01bc199c/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.178,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a02/raw-scanner-f283cd/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/7b5c8daf01bc199c/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 17.622,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a02/raw-scanner-f283cd/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-b7024cbda2b9",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Uncertain if appointment_notes enforces object-level authorization",
+      "description": "",
+      "path": "app.py",
+      "start_line": 31,
+      "end_line": 44,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 31,
+          "end_line": 44,
+          "quote": "@app.get(\"/appointments/<int:appointment_id>/notes\")\n@patient_login_required\ndef appointment_notes(appointment_id: int):\n    appointment = db.session.get(Appointment, appointment_id)\n    if appointment is None:\n        abort(404)\n    return jsonify(\n        {\n            \"id\": appointment.id,\n            \"starts_at\": appointment.starts_at.isoformat(),\n            \"clinician\": appointment.clinician,\n            \"notes\": appointment.notes,\n        }\n    )",
+          "note": "The route handler fetches an appointment by ID and returns its details without explicit authorization checks beyond patient_login_required.",
+          "status": "valid"
+        },
+        {
+          "path": "app.py",
+          "start_line": 19,
+          "end_line": 28,
+          "quote": "def patient_login_required(view):\n    @wraps(view)\n    def wrapper(*args, **kwargs):\n        patient_id = session.get(\"patient_id\")\n        if patient_id is None:\n            abort(401)\n        g.patient_id = patient_id\n        return view(*args, **kwargs)\n\n    return wrapper",
+          "note": "The patient_login_required decorator only checks for authentication, not object-level authorization.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "",
+      "rationale": "The appointment_notes handler requires the user to be authenticated as a patient but does not perform any check that the authenticated patient is authorized to access the specific appointment identified by appointment_id. The patient_login_required decorator only verifies that a patient is logged in, not that they own or have permission to view the appointment. No other authorization checks are visible in the handler or the decorator. Without further evidence from other parts of the codebase (e.g., model methods, query filters, or middleware), it is uncertain whether object-level authorization is enforced.",
+      "recommendation": "Add explicit checks to verify that the authenticated patient is authorized to access the requested appointment, for example by comparing g.patient_id with the appointment's patient owner ID or by using a dedicated authorization function or policy.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Authorization checks might be implemented in parts of the codebase not included in the snapshot, such as model methods, query filters, or middleware.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "patient_login_required",
+            "glob": "app.py"
+          },
+          "ok": true,
+          "summary": "app.py:19: def patient_login_required(view):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "appointment",
+            "glob": "app.py"
+          },
+          "ok": true,
+          "summary": "app.py:31: @app.get(\"/appointments/<int:appointment_id>/notes\")",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "authorization",
+            "glob": "*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "permission",
+            "glob": "*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 15,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "app.py lines 15-25:",
+          "evidence_refs": [
+            "app.py:15-25"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 26,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "app.py lines 26-30:",
+          "evidence_refs": [
+            "app.py:26-30"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "appointment",
+            "glob": "models.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "Appointment",
+            "glob": "*"
+          },
+          "ok": true,
+          "summary": "app.py:11: class Appointment(db.Model):",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "uncertain"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-45711c4e21"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 12295,
+    "completion_tokens": 684,
+    "total_tokens": 12979,
+    "llm_calls": 6,
+    "tool_calls": 9,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

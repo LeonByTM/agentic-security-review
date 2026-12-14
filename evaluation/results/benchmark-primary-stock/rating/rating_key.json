@@ -1,0 +1,115 @@
+{
+  "source": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z",
+  "repeat": 0,
+  "seed": 20261214,
+  "items": {
+    "1": {
+      "mode": "llm",
+      "run_id": "llm-20261214T105947Z-18d87e58-c3b0",
+      "case_id": "p11",
+      "finding_id": "F-fab052d1a63c"
+    },
+    "2": {
+      "mode": "llm",
+      "run_id": "llm-20261214T111206Z-d2ce0e48-604e",
+      "case_id": "p18",
+      "finding_id": "F-2f04ea8593bf"
+    },
+    "3": {
+      "mode": "combined",
+      "run_id": "combined-20261214T110008Z-18d87e58-b03b",
+      "case_id": "p11",
+      "finding_id": "F-45e8817ab05e"
+    },
+    "4": {
+      "mode": "combined",
+      "run_id": "combined-20261214T110638Z-aa762099-7cfd",
+      "case_id": "p15",
+      "finding_id": "F-6909eb7408ef"
+    },
+    "5": {
+      "mode": "llm",
+      "run_id": "llm-20261214T104227Z-cd875bbc-50b1",
+      "case_id": "a17",
+      "finding_id": "F-dc7654ad04b0"
+    },
+    "6": {
+      "mode": "combined",
+      "run_id": "combined-20261214T104952Z-dab14414-f3d4",
+      "case_id": "p03",
+      "finding_id": "F-f3eb8f5efc7d"
+    },
+    "7": {
+      "mode": "llm",
+      "run_id": "llm-20261214T102630Z-7b5c8daf-2b0e",
+      "case_id": "a02",
+      "finding_id": "F-688924b27828"
+    },
+    "8": {
+      "mode": "combined",
+      "run_id": "combined-20261214T105630Z-bd357567-4490",
+      "case_id": "p09",
+      "finding_id": "F-f5f7b7ee0dcb"
+    },
+    "9": {
+      "mode": "llm",
+      "run_id": "llm-20261214T102748Z-f40ae78f-1a10",
+      "case_id": "a03",
+      "finding_id": "F-e23ca6aa5706"
+    },
+    "10": {
+      "mode": "combined",
+      "run_id": "combined-20261214T105511Z-c1919f90-12a3",
+      "case_id": "p08",
+      "finding_id": "F-a6b548769574"
+    },
+    "11": {
+      "mode": "llm",
+      "run_id": "llm-20261214T111056Z-b465197a-a8dd",
+      "case_id": "p17",
+      "finding_id": "F-7aee6fb39282"
+    },
+    "12": {
+      "mode": "combined",
+      "run_id": "combined-20261214T103350Z-8b027042-c83c",
+      "case_id": "a09",
+      "finding_id": "F-88579b9807ad"
+    },
+    "13": {
+      "mode": "llm",
+      "run_id": "llm-20261214T103336Z-8b027042-8e9d",
+      "case_id": "a09",
+      "finding_id": "F-367cb6eac339"
+    },
+    "14": {
+      "mode": "combined",
+      "run_id": "combined-20261214T103608Z-446a6780-3dba",
+      "case_id": "a11",
+      "finding_id": "F-c24733432497"
+    },
+    "15": {
+      "mode": "llm",
+      "run_id": "llm-20261214T103944Z-d61dd312-61b3",
+      "case_id": "a14",
+      "finding_id": "F-ca22c1a527b4"
+    },
+    "16": {
+      "mode": "combined",
+      "run_id": "combined-20261214T103608Z-446a6780-3dba",
+      "case_id": "a11",
+      "finding_id": "F-c24733432497"
+    },
+    "17": {
+      "mode": "llm",
+      "run_id": "llm-20261214T104113Z-efd4fc39-f553",
+      "case_id": "a15",
+      "finding_id": "F-ba426bbf7718"
+    },
+    "18": {
+      "mode": "llm",
+      "run_id": "llm-20261214T103455Z-446a6780-e45a",
+      "case_id": "a11",
+      "finding_id": "F-afe5bc53087c"
+    }
+  }
+}

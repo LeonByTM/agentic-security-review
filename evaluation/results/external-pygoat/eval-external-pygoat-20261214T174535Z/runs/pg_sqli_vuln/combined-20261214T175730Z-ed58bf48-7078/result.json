@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T175730Z-ed58bf48-7078",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "5 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "ed58bf4831da3c07",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/ed58bf4831da3c07/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_sqli_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2239b9338accbe0ece91cf245bd3796260a25eaeda4d0558e6db6ac97b4000ee",
+    "created_at": "2026-12-14T17:55:31+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1753,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:57:02+00:00",
+  "finished_at": "2026-12-14T17:57:30+00:00",
+  "elapsed_s": 27.846,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/ed58bf4831da3c07/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.315,
+      "raw_result_count": 4,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_sqli_vuln/raw-scanner-b7abdb/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/ed58bf4831da3c07/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 20.761,
+      "raw_result_count": 9,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_sqli_vuln/raw-scanner-b7abdb/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-c17f096a2b8c",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Hardcoded SECRET_KEY in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded SECRET_KEY in Flask app configuration, which is a security risk.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_hardcoded_config_SECRET_KEY",
+      "also_reported_by": [],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app sets the SECRET_KEY configuration directly in the source code with a hardcoded string. This is a security risk because the secret key is used for session signing and other cryptographic operations. Hardcoding it in source code can lead to exposure if the code is shared or leaked. Best practice is to load the SECRET_KEY from environment variables or secure configuration files.",
+      "recommendation": "Use environment variables or external configuration files to set the SECRET_KEY instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-86675cf8a0"
+    },
+    {
+      "id": "F-3172429a03e0",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded secret key in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key in Flask app configuration, which is a security risk.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app configuration contains a hardcoded secret key string 'your-secret-key-here'. Hardcoded secret keys can lead to security vulnerabilities such as session hijacking or other attacks if the key is exposed or reused in production. The secret key should be securely generated and loaded from environment variables or secure vaults.",
+      "recommendation": "Remove the hardcoded secret key from the source code. Instead, load the secret key from a secure environment variable or configuration management system. Use a strong, randomly generated secret key for production deployments.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-dc283527a4"
+    },
+    {
+      "id": "F-f1f88ee3bef8",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "title": "SQL Injection vulnerability in lab() function due to unsafe string formatting in SQL query",
+      "description": "",
+      "path": "app.py",
+      "start_line": 29,
+      "end_line": 42,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 29,
+          "end_line": 42,
+          "quote": "29:         username = request.form.get('username', '')\n30:         password = request.form.get('password', '')\n31:         sql_query = f\"SELECT * FROM users WHERE username='{username}' AND password='[REDACTED]'\"\n32:         try:\n33:             conn = sqlite3.connect('database.db')\n34:             c = conn.cursor()\n35:             result = c.execute(sql_query).fetchone()\n36:             conn.close()\n37:             if result:\n38:                 return render_template('lab.html', logged_in_user=result[0])\n39:             else:\n40:                 return render_template('lab.html', error='Invalid username or password', sql_query=sql_query)\n41:         except sqlite3.Error as e:\n42:             return render_template('lab.html', error=str(e), sql_query=sql_query)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.django.security.injection.sql.sql-injection-db-cursor-execute",
+      "also_reported_by": [
+        "semgrep:python.django.security.injection.sql.sql-injection-db-cursor-execute",
+        "bandit:B608",
+        "semgrep:python.django.security.injection.tainted-sql-string",
+        "semgrep:python.flask.security.injection.tainted-sql-string",
+        "semgrep:python.lang.security.audit.formatted-sql-query",
+        "semgrep:python.sqlalchemy.security.sqlalchemy-execute-raw-query"
+      ],
+      "scanner_severity": "medium",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can manipulate the username input to execute arbitrary SQL commands, potentially bypassing authentication, extracting sensitive data, or modifying the database.",
+      "rationale": "The lab() function constructs an SQL query by directly embedding user-controlled input (username) into the query string using f-string formatting. This query string is then passed directly to the SQLite cursor's execute() method without any parameterization or sanitization. This pattern is a classic SQL injection vulnerability, allowing an attacker to inject arbitrary SQL code via the username field. The password field is redacted but appears unused in the query, so the vulnerability is focused on the username parameter. The code does not use Django ORM or parameterized queries, which would mitigate this risk.",
+      "recommendation": "Use parameterized queries with placeholders instead of string formatting to construct SQL queries. For example, use c.execute(\"SELECT * FROM users WHERE username=? AND password=?\", (username, password)) to safely pass user inputs. Alternatively, use Django's ORM QuerySets which handle parameterization automatically.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-53a272d5c3"
+    },
+    {
+      "id": "F-868b2068a4cd",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Flask app is run with debug=True, exposing Werkzeug debugger",
+      "description": "",
+      "path": "app.py",
+      "start_line": 46,
+      "end_line": 46,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 44,
+          "end_line": 46,
+          "quote": "if __name__ == '__main__':\n    init_db()\n    app.run(host='0.0.0.0', port=5012, debug=True)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B201",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.debug-enabled"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application is explicitly run with debug=True on line 46 in app.py. This enables the Werkzeug debugger, which can allow arbitrary code execution by an attacker if accessed remotely. Running a Flask app with debug=True in a production or publicly accessible environment is a serious security risk.",
+      "recommendation": "Disable debug mode by setting debug=False or removing the debug parameter before deploying the application to production.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-e807127fe8"
+    },
+    {
+      "id": "F-6c0b5e2ad86b",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding Flask app to all interfaces (0.0.0.0) is not a vulnerability by itself",
+      "description": "",
+      "path": "app.py",
+      "start_line": 46,
+      "end_line": 46,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 44,
+          "end_line": 46,
+          "quote": "44: if __name__ == '__main__':\n45:     init_db()\n46:     app.run(host='0.0.0.0', port=5012, debug=True)",
+          "note": "The app is run with host='0.0.0.0', which binds to all interfaces.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B104",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.avoid_app_run_with_bad_host"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "Binding a Flask app to 0.0.0.0 is a common practice to allow external access. This is not a vulnerability by itself. Security depends on other factors such as authentication, authorization, and network controls. No direct security issue is evident from this line alone.",
+      "recommendation": "Ensure proper authentication and authorization are implemented and network controls are in place to restrict access as needed.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-eb24b63ce4"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 5,
+    "candidates_investigated": 5,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 5
+    }
+  },
+  "usage": {
+    "prompt_tokens": 8044,
+    "completion_tokens": 1551,
+    "total_tokens": 9595,
+    "llm_calls": 5,
+    "tool_calls": 5,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

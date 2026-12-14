@@ -1,0 +1,462 @@
+{
+  "dataset": "benchmark",
+  "dataset_file": "evaluation/benchmark/ground_truth.json",
+  "run_at": "20261214T090520Z",
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "modes": {
+    "scanner": {
+      "runs_total": 40,
+      "runs_scored": 40,
+      "runs_failed_or_blocked": 0,
+      "runs_partial": 0,
+      "illustrative": false,
+      "metrics_per_repeat": [
+        {
+          "missing_object_authorization": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 13,
+            "FN": 10,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 0,
+            "FP": 1,
+            "TN": 10,
+            "FN": 10,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": null,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 0,
+            "FP": 1,
+            "TN": 23,
+            "FN": 20,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": null,
+            "n_instances": 44
+          }
+        }
+      ],
+      "metrics_uncertain_as_positive_first_repeat": {
+        "missing_object_authorization": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 13,
+          "FN": 10,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "n_instances": 23
+        },
+        "path_traversal": {
+          "TP": 0,
+          "FP": 1,
+          "TN": 10,
+          "FN": 10,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "n_instances": 21
+        },
+        "ALL": {
+          "TP": 0,
+          "FP": 1,
+          "TN": 23,
+          "FN": 20,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null,
+          "n_instances": 44
+        }
+      },
+      "f1_mean": null,
+      "f1_stdev": null,
+      "abstentions": 0,
+      "evidence_valid": 1,
+      "evidence_total": 1,
+      "elapsed_s_total": 868.53,
+      "tokens_total": null
+    },
+    "llm": {
+      "runs_total": 120,
+      "runs_scored": 120,
+      "runs_failed_or_blocked": 0,
+      "runs_partial": 0,
+      "illustrative": false,
+      "metrics_per_repeat": [
+        {
+          "missing_object_authorization": {
+            "TP": 5,
+            "FP": 2,
+            "TN": 11,
+            "FN": 5,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 2,
+            "precision": 0.7142857142857143,
+            "recall": 0.5,
+            "f1": 0.588235294117647,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 5,
+            "FP": 1,
+            "TN": 10,
+            "FN": 5,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 1,
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "f1": 0.625,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 10,
+            "FP": 3,
+            "TN": 21,
+            "FN": 10,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 3,
+            "precision": 0.7692307692307693,
+            "recall": 0.5,
+            "f1": 0.6060606060606061,
+            "n_instances": 44
+          }
+        },
+        {
+          "missing_object_authorization": {
+            "TP": 5,
+            "FP": 2,
+            "TN": 11,
+            "FN": 5,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 2,
+            "precision": 0.7142857142857143,
+            "recall": 0.5,
+            "f1": 0.588235294117647,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 7,
+            "FP": 1,
+            "TN": 10,
+            "FN": 3,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 1,
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1": 0.7777777777777777,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 12,
+            "FP": 3,
+            "TN": 21,
+            "FN": 8,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 3,
+            "precision": 0.8,
+            "recall": 0.6,
+            "f1": 0.6857142857142857,
+            "n_instances": 44
+          }
+        },
+        {
+          "missing_object_authorization": {
+            "TP": 6,
+            "FP": 2,
+            "TN": 11,
+            "FN": 4,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 2,
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6666666666666665,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 7,
+            "FP": 1,
+            "TN": 10,
+            "FN": 3,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 1,
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1": 0.7777777777777777,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 13,
+            "FP": 3,
+            "TN": 21,
+            "FN": 7,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 3,
+            "precision": 0.8125,
+            "recall": 0.65,
+            "f1": 0.7222222222222223,
+            "n_instances": 44
+          }
+        }
+      ],
+      "metrics_uncertain_as_positive_first_repeat": {
+        "missing_object_authorization": {
+          "TP": 9,
+          "FP": 3,
+          "TN": 10,
+          "FN": 1,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 3,
+          "precision": 0.75,
+          "recall": 0.9,
+          "f1": 0.8181818181818182,
+          "n_instances": 23
+        },
+        "path_traversal": {
+          "TP": 7,
+          "FP": 1,
+          "TN": 10,
+          "FN": 3,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 1,
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.7777777777777777,
+          "n_instances": 21
+        },
+        "ALL": {
+          "TP": 16,
+          "FP": 4,
+          "TN": 20,
+          "FN": 4,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 4,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8000000000000002,
+          "n_instances": 44
+        }
+      },
+      "f1_mean": 0.6713323713323713,
+      "f1_stdev": 0.059401261462078414,
+      "abstentions": 20,
+      "evidence_valid": 44,
+      "evidence_total": 44,
+      "elapsed_s_total": 545.77,
+      "tokens_total": 180735
+    },
+    "combined": {
+      "runs_total": 120,
+      "runs_scored": 120,
+      "runs_failed_or_blocked": 0,
+      "runs_partial": 0,
+      "illustrative": false,
+      "metrics_per_repeat": [
+        {
+          "missing_object_authorization": {
+            "TP": 3,
+            "FP": 0,
+            "TN": 13,
+            "FN": 7,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615384615384615,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 5,
+            "FP": 0,
+            "TN": 11,
+            "FN": 5,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 8,
+            "FP": 0,
+            "TN": 24,
+            "FN": 12,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "n_instances": 44
+          }
+        },
+        {
+          "missing_object_authorization": {
+            "TP": 1,
+            "FP": 0,
+            "TN": 13,
+            "FN": 9,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.1,
+            "f1": 0.18181818181818182,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 7,
+            "FP": 0,
+            "TN": 11,
+            "FN": 3,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235294117647058,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 8,
+            "FP": 0,
+            "TN": 24,
+            "FN": 12,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715,
+            "n_instances": 44
+          }
+        },
+        {
+          "missing_object_authorization": {
+            "TP": 3,
+            "FP": 0,
+            "TN": 13,
+            "FN": 7,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615384615384615,
+            "n_instances": 23
+          },
+          "path_traversal": {
+            "TP": 3,
+            "FP": 0,
+            "TN": 11,
+            "FN": 7,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615384615384615,
+            "n_instances": 21
+          },
+          "ALL": {
+            "TP": 6,
+            "FP": 0,
+            "TN": 24,
+            "FN": 14,
+            "unmatched_positive": 0,
+            "FP_including_unmatched": 0,
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615384615384615,
+            "n_instances": 44
+          }
+        }
+      ],
+      "metrics_uncertain_as_positive_first_repeat": {
+        "missing_object_authorization": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 13,
+          "FN": 7,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 0,
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "n_instances": 23
+        },
+        "path_traversal": {
+          "TP": 6,
+          "FP": 0,
+          "TN": 11,
+          "FN": 4,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 0,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "n_instances": 21
+        },
+        "ALL": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 24,
+          "FN": 11,
+          "unmatched_positive": 0,
+          "FP_including_unmatched": 0,
+          "precision": 1.0,
+          "recall": 0.45,
+          "f1": 0.6206896551724138,
+          "n_instances": 44
+        }
+      },
+      "f1_mean": 0.5347985347985349,
+      "f1_stdev": 0.06344508452633256,
+      "abstentions": 11,
+      "evidence_valid": 23,
+      "evidence_total": 23,
+      "elapsed_s_total": 1813.92,
+      "tokens_total": 1802772
+    }
+  },
+  "protocol": "Three-mode experiment runner and metrics (EVAL-003 / EVAL-004).\n\nUsage:\n    python -m security_agent.evaluation evaluation/development/ground_truth.json --modes scanner\n    python -m security_agent.evaluation evaluation/development/ground_truth.json --modes scanner,llm,combined --repeats 3\n\nProtocol (predeclared; see docs/EVALUATION.md):\n  * Each case directory is snapshotted on its own, so labels (stored outside the case\n    directories) are never part of the reviewed context.\n  * All requested modes run on the SAME snapshot of a case.\n  * A finding is *positive* when:   mode A -> any scanner finding;\n                                    modes B/C -> status == confirmed.\n    `uncertain` counts as an abstention (reported separately; negative for primary metrics).\n    A secondary metric treats uncertain as positive.\n  * A positive finding is matched to a labeled instance of the same category whose location\n    it overlaps (exact overlap preferred, else within `matching_tolerance_lines`).\n      vulnerable instance + matched positive -> TP;  no matched positive -> FN\n      safe instance + matched positive       -> FP;  none               -> TN\n    Positives of a labeled category that match no instance -> `unmatched_positive`, counted as FP.\n    Findings of categories not labeled in the case are ignored for metrics and listed as extra.\n  * Failed / blocked runs are excluded from the denominator and reported as failures\n    (never as negatives). Partial runs are included and flagged.\n  * TN and accuracy refer to labeled instances (case-level), not all lines of code.\n"
+}

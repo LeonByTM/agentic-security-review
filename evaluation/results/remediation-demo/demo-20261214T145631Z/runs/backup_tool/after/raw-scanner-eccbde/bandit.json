@@ -1,0 +1,154 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-14T15:00:40Z",
+  "metrics": {
+    "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py": {
+      "CONFIDENCE.HIGH": 6,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 1,
+      "SEVERITY.LOW": 5,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 51,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 6,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 1,
+      "SEVERITY.LOW": 5,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 51,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "3 import shutil\n4 import subprocess\n5 import tarfile\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 4,
+      "line_range": [
+        4
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "20     target = BACKUP_ROOT / f\"{label}.tar.gz\"\n21     subprocess.run([\"tar\", \"-czf\", str(target), \"-C\", project_dir, \".\"], check=True)\n22     return target\n",
+      "col_offset": 4,
+      "end_col_offset": 84,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 21,
+      "line_range": [
+        21
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "20     target = BACKUP_ROOT / f\"{label}.tar.gz\"\n21     subprocess.run([\"tar\", \"-czf\", str(target), \"-C\", project_dir, \".\"], check=True)\n22     return target\n",
+      "col_offset": 4,
+      "end_col_offset": 84,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 21,
+      "line_range": [
+        21
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "25 def disk_usage(path: str) -> str:\n26     out = subprocess.run([\"du\", \"-sh\", path], capture_output=True, text=True, check=True)\n27     return out.stdout.split()[0]\n",
+      "col_offset": 10,
+      "end_col_offset": 89,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "25 def disk_usage(path: str) -> str:\n26     out = subprocess.run([\"du\", \"-sh\", path], capture_output=True, text=True, check=True)\n27     return out.stdout.split()[0]\n",
+      "col_offset": 10,
+      "end_col_offset": 89,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "44                 raise Exception(\"Attempted Path Traversal in Tar File\")\n45         tar.extractall(dest)\n46     return dest\n",
+      "col_offset": 8,
+      "end_col_offset": 28,
+      "filename": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/5f564355745da965/src/backup.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 22,
+        "link": "https://cwe.mitre.org/data/definitions/22.html"
+      },
+      "issue_severity": "HIGH",
+      "issue_text": "tarfile.extractall used without any validation. Please check and discard dangerous members.",
+      "line_number": 45,
+      "line_range": [
+        45
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b202_tarfile_unsafe_members.html",
+      "test_id": "B202",
+      "test_name": "tarfile_unsafe_members"
+    }
+  ]
+}

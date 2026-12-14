@@ -1,0 +1,687 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T181254Z-74df2f75-8bd3",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "8 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "74df2f7573a3d958",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/74df2f7573a3d958/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_integrity_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "e9e16a48fc5354fdaeb590ca008992c141ef2cb99f32afb13952f6ae568a5bc1",
+    "created_at": "2026-12-14T18:09:32+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2096,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:12:03+00:00",
+  "finished_at": "2026-12-14T18:12:54+00:00",
+  "elapsed_s": 50.815,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/74df2f7573a3d958/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.325,
+      "raw_result_count": 3,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_integrity_safe/raw-scanner-2f7679/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/74df2f7573a3d958/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 19.805,
+      "raw_result_count": 6,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_integrity_safe/raw-scanner-2f7679/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-aef9d08a3b6f",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal vulnerability in serve_file using send_from_directory with user-controlled filename",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "@app.route('/download/<path:filename>')\ndef serve_file(filename):\n    return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "The filename parameter is directly passed to send_from_directory without any canonicalization or containment checks.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The serve_file function exposes a route that takes a user-controlled filename parameter and passes it directly to Flask's send_from_directory function with the base directory 'static'. There is no evidence of any canonicalization, sanitization, or containment checks on the filename parameter to prevent path traversal attacks. This allows an attacker to craft a filename with path traversal sequences (e.g., '../') to access files outside the intended 'static' directory, leading to a path traversal vulnerability.",
+      "recommendation": "Implement strict validation and canonicalization of the filename parameter before passing it to send_from_directory. Use secure filename functions or check that the resolved path is within the intended directory to prevent path traversal.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "send_from_directory"
+          },
+          "ok": true,
+          "summary": "app.py:1: from flask import Flask, render_template, request, make_response, send_from_directory",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "filename"
+          },
+          "ok": true,
+          "summary": "app.py:45: @app.route('/download/<path:filename>')",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "serve_file"
+          },
+          "ok": true,
+          "summary": "app.py:46: def serve_file(filename):",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "@app.route"
+          },
+          "ok": true,
+          "summary": "app.py:16: @app.route('/')",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 40,
+            "end_line": 55
+          },
+          "ok": true,
+          "summary": "app.py lines 40-55:",
+          "evidence_refs": [
+            "app.py:40-55"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "send_from_directory"
+          },
+          "ok": true,
+          "summary": "app.py:1: from flask import Flask, render_template, request, make_response, send_from_directory",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "filename"
+          },
+          "ok": true,
+          "summary": "app.py:45: @app.route('/download/<path:filename>')",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-7e381149ad"
+    },
+    {
+      "id": "F-f8821f6fa16b",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded secret key in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key string in Flask app configuration",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app configuration contains a hardcoded secret key string 'your-secret-key-here' at line 8 in app.py. Hardcoded secret keys are a security risk because they can be exposed in source code repositories, leading to potential compromise of session management and other cryptographic operations relying on this key.",
+      "recommendation": "Use environment variables or secure secret management solutions to inject the secret key at runtime instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-0d9f0e951f"
+    },
+    {
+      "id": "F-37d05de6460e",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Hardcoded SECRET_KEY in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 8,
+          "end_line": 8,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded SECRET_KEY in Flask app configuration, which is a security risk. It should be set via environment variables or secure config files.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_hardcoded_config_SECRET_KEY",
+      "also_reported_by": [],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app sets the SECRET_KEY directly in the source code as a hardcoded string. This is a security risk because the secret key is used for session signing and other cryptographic operations. Hardcoding it in source code can lead to exposure if the code is shared or leaked. Best practice is to load the SECRET_KEY from environment variables or secure configuration files.",
+      "recommendation": "Use environment variables or external configuration files to set the SECRET_KEY instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-79981f2000"
+    },
+    {
+      "id": "F-c63c4737e7ae",
+      "category": "other",
+      "cwe": null,
+      "title": "Insecure cookie configuration in Flask response.set_cookie",
+      "description": "",
+      "path": "app.py",
+      "start_line": 27,
+      "end_line": 27,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 20,
+          "end_line": 36,
+          "quote": "20: @app.route('/lab1')\n21: def lab1():\n22:     response = render_template('lab1.html', message='Only Admins can see this page')\n23:     token = request.cookies.get('token')\n24:     if token is None:\n25:         token = encoded_user\n26:         response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n27:         response.set_cookie(key='token', value=token.decode('utf-8'))\n28:     else:\n29:         try:\n30:             token = base64.b64decode(token)\n31:             admin = TestUser(**{'admin': int(json.loads(token).get('admin', 0))})\n32:             if admin.admin == 1:\n33:                 response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n34:         except Exception as e:\n35:             response = render_template('lab1.html', error=str(e))\n36:     return response",
+          "note": "The set_cookie call on line 27 does not set secure, httponly, or samesite attributes, which are recommended for security.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.secure-set-cookie",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask route handler lab1 sets a cookie named 'token' without specifying secure, httponly, or samesite flags. This can lead to security issues such as cookie theft via cross-site scripting or transmission over insecure channels. The scanner flagged this as insecure cookie configuration.",
+      "recommendation": "Set the cookie with secure=True, httponly=True, and samesite='Lax' or 'Strict' to improve security, e.g. response.set_cookie(key='token', value=token.decode('utf-8'), secure=True, httponly=True, samesite='Lax').",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-c3d928df8a"
+    },
+    {
+      "id": "F-86e3c7d4fc43",
+      "category": "other",
+      "cwe": null,
+      "title": "Missing 'encoding' parameter in open() calls for writing static files",
+      "description": "",
+      "path": "app.py",
+      "start_line": 55,
+      "end_line": 58,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 55,
+          "end_line": 58,
+          "quote": "with open(static_dir / 'real.txt', 'w') as f:\n    f.write('Congratulations! You downloaded the real file.')\nwith open(static_dir / 'fake.txt', 'w') as f:\n    f.write('This is a fake file that could contain malicious code.')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.best-practice.unspecified-open-encoding",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code opens files for writing without specifying an encoding parameter, which can lead to issues with special characters on different platforms. However, this is a low severity best practice issue rather than a security vulnerability. The files are written in text mode with simple ASCII content, so the risk of corruption or security impact is minimal.",
+      "recommendation": "Specify encoding='utf-8' in the open() calls to ensure consistent behavior across platforms.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-2081b0ab01"
+    },
+    {
+      "id": "F-86e3c7d4fc43",
+      "category": "other",
+      "cwe": null,
+      "title": "Missing encoding parameter in open() calls for writing static files",
+      "description": "",
+      "path": "app.py",
+      "start_line": 55,
+      "end_line": 58,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 55,
+          "end_line": 58,
+          "quote": "    with open(static_dir / 'real.txt', 'w') as f:\n        f.write('Congratulations! You downloaded the real file.')\n    with open(static_dir / 'fake.txt', 'w') as f:\n        f.write('This is a fake file that could contain malicious code.')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.best-practice.unspecified-open-encoding",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code opens files for writing text without specifying an encoding parameter. This can lead to issues with character encoding on different platforms or locales, potentially corrupting files with special characters. However, this is not a security vulnerability but a best practice issue affecting cross-platform compatibility.",
+      "recommendation": "Specify encoding='utf-8' in the open() calls to ensure consistent encoding across platforms, e.g. open(static_dir / 'real.txt', 'w', encoding='utf-8').",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-5414743f4f"
+    },
+    {
+      "id": "F-b2c7ac22a84f",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Flask app is run with debug=True, exposing Werkzeug debugger",
+      "description": "",
+      "path": "app.py",
+      "start_line": 59,
+      "end_line": 59,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 52,
+          "end_line": 59,
+          "quote": "if __name__ == '__main__':\n    static_dir = Path('./static')\n    static_dir.mkdir(exist_ok=True)\n    with open(static_dir / 'real.txt', 'w') as f:\n        f.write('Congratulations! You downloaded the real file.')\n    with open(static_dir / 'fake.txt', 'w') as f:\n        f.write('This is a fake file that could contain malicious code.')\n    app.run(host='0.0.0.0', port=5011, debug=True)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B201",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.debug-enabled"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application is explicitly run with debug=True on line 59 in app.py. This enables the Werkzeug debugger, which can allow arbitrary code execution if accessed by an attacker. Running a Flask app with debug=True in production is a critical security risk.",
+      "recommendation": "Disable debug mode in production by setting debug=False or removing the debug parameter when calling app.run(). Use environment variables or configuration files to control debug mode securely.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-974c167c3b"
+    },
+    {
+      "id": "F-89d8d8a6f0b1",
+      "category": "other",
+      "cwe": null,
+      "title": "Flask app.run binding to all interfaces with debug=True",
+      "description": "",
+      "path": "app.py",
+      "start_line": 59,
+      "end_line": 59,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 59,
+          "end_line": 59,
+          "quote": "app.run(host='0.0.0.0', port=5011, debug=True)",
+          "note": "Binding to all interfaces with debug=True in Flask app.run",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_app_run_with_bad_host",
+      "also_reported_by": [
+        "bandit:B104"
+      ],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application is configured to run with app.run(host='0.0.0.0', debug=True), which binds the server to all network interfaces and enables debug mode. Binding to all interfaces exposes the server to external network access, and debug mode enables the interactive debugger, which can lead to remote code execution if accessed by an attacker. This combination is a known security risk in production environments.",
+      "recommendation": "Avoid running Flask with debug=True in production. Use debug=False or remove the debug parameter. Bind to localhost (127.0.0.1) if external access is not needed.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 40,
+            "end_line": 69
+          },
+          "ok": true,
+          "summary": "app.py lines 40-69:",
+          "evidence_refs": [
+            "app.py:40-69"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "app.run"
+          },
+          "ok": true,
+          "summary": "app.py:59: app.run(host='0.0.0.0', port=5011, debug=True)",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "host='0.0.0.0'"
+          },
+          "ok": true,
+          "summary": "app.py:59: app.run(host='0.0.0.0', port=5011, debug=True)",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "app.run"
+          },
+          "ok": true,
+          "summary": "app.py:59: app.run(host='0.0.0.0', port=5011, debug=True)",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "debug=True"
+          },
+          "ok": true,
+          "summary": "app.py:59: app.run(host='0.0.0.0', port=5011, debug=True)",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "app.run",
+            "glob": "*"
+          },
+          "ok": true,
+          "summary": "app.py:59: app.run(host='0.0.0.0', port=5011, debug=True)",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "debug"
+          },
+          "ok": true,
+          "summary": "app.py:59: app.run(host='0.0.0.0', port=5011, debug=True)",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-fdaa552c62"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 8,
+    "candidates_investigated": 8,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 8
+    }
+  },
+  "usage": {
+    "prompt_tokens": 40776,
+    "completion_tokens": 2614,
+    "total_tokens": 43390,
+    "llm_calls": 22,
+    "tool_calls": 22,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

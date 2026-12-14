@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T092337Z-d61dd312-8584",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "d61dd312a89a30da",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d61dd312a89a30da/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a14",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "e1eb71c140876d1ee9a3ea5d63d4020bbbf140eb03a93062c543df9fccd9d554",
+    "created_at": "2026-12-14T09:23:07+00:00",
+    "python_files": [
+      "media/__init__.py",
+      "media/deps.py",
+      "media/models.py",
+      "media/routes.py",
+      "media/schemas.py",
+      "media/service.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3300,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 6,
+    "python_file_count": 6,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:23:28+00:00",
+  "finished_at": "2026-12-14T09:23:37+00:00",
+  "elapsed_s": 8.794,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-ca22c1a527b4",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on playlist ownership in service.replace_playlist",
+      "description": "",
+      "path": "media/service.py",
+      "start_line": 8,
+      "end_line": 17,
+      "evidence": [
+        {
+          "path": "media/service.py",
+          "start_line": 8,
+          "end_line": 17,
+          "quote": "def replace_playlist(db: Session, playlist_id: int, data: PlaylistIn) -> Playlist:\n    playlist = db.get(Playlist, playlist_id)\n    if playlist is None:\n        raise HTTPException(status_code=404, detail=\"Playlist not found\")\n    for field, value in data.dict(exclude={\"track_ids\"}).items():\n        setattr(playlist, field, value)\n    playlist.tracks = db.query(Track).filter(Track.id.in_(data.track_ids)).all()\n    db.commit()\n    db.refresh(playlist)\n    return playlist",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "media/routes.py",
+          "start_line": 12,
+          "end_line": 21,
+          "quote": "@router.put(\"/{playlist_id}\", response_model=PlaylistOut)\ndef put_playlist(\n    playlist_id: int,\n    body: PlaylistIn,\n    listener: Listener = Depends(current_listener),\n    db: Session = Depends(get_db),\n):\n    if body.owner_id != listener.id:\n        raise HTTPException(status_code=403, detail=\"You can only edit your own playlists\")\n    return service.replace_playlist(db, playlist_id, body)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "media/routes.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An attacker could potentially update playlists they do not own by calling the service.replace_playlist function directly or via other routes if they exist, because the service function does not verify that the playlist's owner matches the current user.",
+      "rationale": "The route handler put_playlist checks that the owner_id in the request body matches the current listener's id before calling replace_playlist. However, the service.replace_playlist function itself does not perform any ownership check on the playlist object it loads. If replace_playlist is called from elsewhere without such a check, unauthorized modifications could occur.",
+      "recommendation": "Add an explicit ownership check inside service.replace_playlist to verify that the playlist.owner_id matches data.owner_id or the current user's id before applying updates. This defense-in-depth prevents bypass if the service function is called from other code paths.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The current code excerpt only shows one route calling replace_playlist, which performs an ownership check on the input owner_id. It is uncertain if other code paths call replace_playlist without authorization checks.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 6,
+    "files_scanned": 6,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "media/__init__.py",
+      "media/deps.py",
+      "media/models.py",
+      "media/routes.py",
+      "media/schemas.py",
+      "media/service.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1732,
+    "completion_tokens": 615,
+    "total_tokens": 2347,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

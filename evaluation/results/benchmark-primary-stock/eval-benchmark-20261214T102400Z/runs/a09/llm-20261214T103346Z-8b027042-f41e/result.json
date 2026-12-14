@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T103346Z-8b027042-f41e",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "8b027042e14afd61",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8b027042e14afd61/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a09",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "aebed70d8feac8434096784bc38fd07369bfa3cae3d40132083b7e84ef280ece",
+    "created_at": "2026-12-14T09:16:41+00:00",
+    "python_files": [
+      "addresses.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1673,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:33:41+00:00",
+  "finished_at": "2026-12-14T10:33:46+00:00",
+  "elapsed_s": 4.542,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-367cb6eac339",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check before updating address",
+      "description": "",
+      "path": "addresses.py",
+      "start_line": 33,
+      "end_line": 45,
+      "evidence": [
+        {
+          "path": "addresses.py",
+          "start_line": 33,
+          "end_line": 45,
+          "quote": "@app.put(\"/api/addresses/<int:address_id>\")\n@jwt_required()\ndef update_address(address_id: int):\n    user_id = int(get_jwt_identity())\n    address = db.get_or_404(Address, address_id)\n    changes = AddressSchema(partial=True).load(request.get_json() or {})\n    for field, value in changes.items():\n        setattr(address, field, value)\n    db.session.commit()\n    if address.user_id != user_id:\n        app.logger.warning(\"address %s updated by user %s\", address_id, user_id)\n        return jsonify({\"error\": \"forbidden\"}), 403\n    return jsonify(AddressSchema().dump(address))",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An authenticated user can update any address record regardless of ownership, potentially modifying other users' data.",
+      "rationale": "The authorization check comparing address.user_id and user_id occurs only after the database commit, allowing unauthorized updates to be saved before the check and rejection.",
+      "recommendation": "Perform the ownership check before applying changes and committing to the database. If the user does not own the address, return a 403 error immediately without modifying the record.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "If authorization is enforced elsewhere (e.g., middleware or database triggers), this cannot be confirmed from the provided code snippet.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "addresses.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1166,
+    "completion_tokens": 379,
+    "total_tokens": 1545,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

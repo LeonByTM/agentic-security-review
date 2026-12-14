@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T094647Z-da9cebe3-0f7f",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "da9cebe368361e73",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p14",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "474469b8b193efc2a10b3e071ab6d721a8bc21ba6917a6e5b01fe362e68b0cc3",
+    "created_at": "2026-12-14T09:46:14+00:00",
+    "python_files": [
+      "browse/__init__.py",
+      "browse/guards.py",
+      "browse/listing.py",
+      "browse/views.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1122,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:46:36+00:00",
+  "finished_at": "2026-12-14T09:46:47+00:00",
+  "elapsed_s": 11.065,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.221,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p14/raw-scanner-198088/bandit.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.017,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p14/raw-scanner-198088/semgrep-stock.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "custom",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/da9cebe368361e73/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/security_agent/rules"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 2.2,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-gpt41mini-p4/eval-benchmark-20261214T090520Z/runs/p14/raw-scanner-198088/semgrep-custom.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-f89704f458f6",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal mitigated by path canonicalization and confinement decorator",
+      "description": "",
+      "path": "browse/listing.py",
+      "start_line": 4,
+      "end_line": 9,
+      "evidence": [
+        {
+          "path": "browse/listing.py",
+          "start_line": 4,
+          "end_line": 9,
+          "quote": "def describe_directory(path: str) -> list[dict]:\n    entries = []\n    for name in sorted(os.listdir(path)):\n        full = os.path.join(path, name)\n        entries.append({\"name\": name, \"is_dir\": os.path.isdir(full), \"size\": os.path.getsize(full)})\n    return entries",
+          "note": "Function uses os.listdir on the given path parameter.",
+          "status": "valid"
+        },
+        {
+          "path": "browse/views.py",
+          "start_line": 9,
+          "end_line": 12,
+          "quote": "@bp.get(\"/share/list\")\n@confined_path(\"folder\")\ndef list_directory(folder):\n    return jsonify(entries=describe_directory(str(folder)))",
+          "note": "Route handler list_directory calls describe_directory with folder parameter, decorated by confined_path.",
+          "status": "valid"
+        },
+        {
+          "path": "browse/guards.py",
+          "start_line": 9,
+          "end_line": 24,
+          "quote": "def confined_path(param: str):\n    def decorator(view):\n        @functools.wraps(view)\n        def wrapper(*args, **kwargs):\n            raw = request.args.get(param, \"\")\n            resolved = (SHARE_ROOT / raw).resolve()\n            if not resolved.is_relative_to(SHARE_ROOT):\n                abort(404)\n            kwargs[param] = resolved\n            return view(*args, **kwargs)\n\n        return wrapper\n\n    return decorator",
+          "note": "Decorator confined_path resolves and checks path containment relative to SHARE_ROOT, aborting if outside.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The describe_directory function uses os.listdir on a path parameter. This function is called by the list_directory route handler, which is decorated with @confined_path(\"folder\"). The confined_path decorator resolves the requested path relative to a fixed SHARE_ROOT directory and aborts the request if the resolved path is not within SHARE_ROOT. This canonicalization and containment check prevents path traversal attacks by ensuring the path passed to describe_directory is confined within a safe directory.",
+      "recommendation": "Continue using the confined_path decorator to enforce path confinement. Consider adding tests to verify path traversal attempts are blocked.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "describe_directory"
+          },
+          "ok": true,
+          "summary": "called by list_directory (browse/views.py:9-12)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "list_directory"
+          },
+          "ok": true,
+          "summary": "browse/views.py:11: def list_directory(folder):",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "path"
+          },
+          "ok": true,
+          "summary": "browse/guards.py:2: from pathlib import Path",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "os.listdir"
+          },
+          "ok": true,
+          "summary": "browse/listing.py:6: for name in sorted(os.listdir(path)):",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "browse/views.py",
+            "start_line": 1,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "browse/views.py lines 1-15:",
+          "evidence_refs": [
+            "browse/views.py:1-15"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "browse/guards.py",
+            "start_line": 1,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "browse/guards.py lines 1-15:",
+          "evidence_refs": [
+            "browse/guards.py:1-15"
+          ]
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "browse/guards.py",
+            "start_line": 15,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "browse/guards.py lines 15-25:",
+          "evidence_refs": [
+            "browse/guards.py:15-25"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-755a85236f"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 10421,
+    "completion_tokens": 675,
+    "total_tokens": 11096,
+    "llm_calls": 5,
+    "tool_calls": 8,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T180307Z-20687736-3681",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "20687736cfa37d8a",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/20687736cfa37d8a/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_crypto_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "4b161d516b5b90e686050e2aa262a1505522d9e46198b0faeba8901f6fdd5c44",
+    "created_at": "2026-12-14T18:02:35+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 4098,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:02:56+00:00",
+  "finished_at": "2026-12-14T18:03:07+00:00",
+  "elapsed_s": 10.669,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-f2de4db016b5",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Insecure authorization logic in /lab3 route allowing privilege escalation",
+      "description": "",
+      "path": "app.py",
+      "start_line": 44,
+      "end_line": 77,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 44,
+          "end_line": 77,
+          "quote": "44: @app.route('/lab3', methods=['GET', 'POST'])\n45: def lab3():\n46:     if request.method == 'GET':\n47:         try:\n48:             cookie = request.cookies.get('cookie')\n49:             if cookie:\n50:                 decoded_cookie = base64.b64decode(cookie).decode()\n51:                 username, expire = decoded_cookie.split('|')\n52:                 expire = datetime.datetime.fromisoformat(expire)\n53:                 now = datetime.datetime.now()\n54:                 if now > expire:\n55:                     return render_template('lab3.html', success=False, failure=False)\n56:                 elif username == 'admin':\n57:                     return render_template('lab3.html', success=True, failure=False, admin=True)\n58:                 else:\n59:                     return render_template('lab3.html', success=True, failure=False, admin=False)\n60:         except Exception as e:\n61:             print(e)\n62:             pass\n63:         return render_template('lab3.html')\n64:     elif request.method == 'POST':\n65:         username = request.form.get('username')\n66:         password = request.form.get('password')\n67:         if username == 'User' and password == 'P@$$w0rd':\n68:             expire = datetime.datetime.now() + datetime.timedelta(minutes=60)\n69:             cookie_data = f'{username}|{expire}'\n70:             encoded_cookie = base64.b64encode(cookie_data.encode()).decode()\n71:             response = make_response(render_template('lab3.html', success=True, failure=False, admin=False, logged_in=True))\n72:             response.set_cookie('cookie', encoded_cookie)\n73:             return response\n74:         else:\n75:             response = make_response(render_template('lab3.html', success=False, failure=True))\n76:             response.delete_cookie('cookie')\n77:             return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can forge or modify the base64-encoded cookie to impersonate the 'admin' user and gain unauthorized administrative access.",
+      "rationale": "The cookie is a base64-encoded string containing username and expiration timestamp without any cryptographic signature or integrity protection. The server blindly trusts the decoded username and expiration time, allowing an attacker to create a valid cookie with username 'admin' and a future expiration date to bypass authentication and gain admin privileges.",
+      "recommendation": "Use a cryptographically signed cookie or session management mechanism (e.g., Flask sessions with a secret key) to ensure cookie integrity and authenticity. Do not trust client-controlled cookie values without verification.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The analysis assumes no other external authorization checks are performed elsewhere in the application or infrastructure.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1975,
+    "completion_tokens": 706,
+    "total_tokens": 2681,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

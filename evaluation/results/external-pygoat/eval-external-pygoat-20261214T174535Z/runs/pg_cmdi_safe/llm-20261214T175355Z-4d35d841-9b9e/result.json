@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T175355Z-4d35d841-9b9e",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "4d35d8418c743969",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/4d35d8418c743969/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_cmdi_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2620da2701606d785293d23d5805d30c367dbc89e6ab7476cc462c1cb1efd894",
+    "created_at": "2026-12-14T17:52:54+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1691,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:53:44+00:00",
+  "finished_at": "2026-12-14T17:53:55+00:00",
+  "elapsed_s": 10.941,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-b17f66670d26",
+      "category": "other",
+      "cwe": null,
+      "title": "Command Injection Risk via Subprocess with User Input",
+      "description": "",
+      "path": "app.py",
+      "start_line": 14,
+      "end_line": 32,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 14,
+          "end_line": 32,
+          "quote": "    if request.method == 'POST':\n        domain = request.form.get('domain', '')\n        os_type = request.form.get('os', '')\n        if not DOMAIN_RE.match(domain) or domain.startswith('-'):\n            return render_template('lab1.html', output='invalid domain')\n        if os_type == 'win':\n            command = ['nslookup', domain]\n        else:\n            command = ['dig', domain]\n        try:\n            process = subprocess.Popen(command, shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n            stdout, stderr = process.communicate()\n            output = stdout.decode('utf-8') + stderr.decode('utf-8')\n        except Exception as e:\n            output = str(e)\n        return render_template('lab1.html', output=output)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker could craft a domain input that bypasses the regex and inject additional commands or arguments, potentially leading to command execution on the server.",
+      "rationale": "The domain input is only validated against a regex that allows alphanumeric, dot, and dash characters and checks that it does not start with a dash. However, this validation is insufficient to prevent injection of malicious input that could alter the command behavior. The subprocess.Popen is called with shell=False and a list, which mitigates classic shell injection, but if the domain contains unexpected characters or sequences, it might still cause unintended command execution or errors.",
+      "recommendation": "Use a stricter validation or sanitization of the domain input, such as verifying it is a valid domain name according to DNS rules or using a whitelist of allowed domains. Alternatively, avoid passing user input directly to subprocess commands or use specialized libraries for DNS queries.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The subprocess call uses shell=False and a list of arguments, which reduces injection risk compared to shell=True, but the domain validation is weak and may allow unexpected inputs.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-e1cd4170acc8",
+      "category": "other",
+      "cwe": null,
+      "title": "Potential Code Injection via ast.literal_eval with User Input",
+      "description": "",
+      "path": "app.py",
+      "start_line": 34,
+      "end_line": 43,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 34,
+          "end_line": 43,
+          "quote": "    if request.method == 'POST':\n        try:\n            expression = request.form.get('val', '')\n            output = ast.literal_eval(expression)\n            return render_template('lab2.html', output=str(output))\n        except Exception as e:\n            return render_template('lab2.html', output=str(e))",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "If an attacker can supply malicious input to ast.literal_eval, it could lead to denial of service or unexpected behavior if the input is crafted to cause resource exhaustion or errors.",
+      "rationale": "ast.literal_eval is safer than eval because it only evaluates literals and containers, but it can still raise exceptions or be abused to cause crashes or resource exhaustion. The code does not restrict input length or complexity.",
+      "recommendation": "Consider limiting the input size and complexity, or use safer parsing methods if the input is expected to be simple. Validate or sanitize input before evaluation.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "ast.literal_eval is generally safe against code execution, but the exact impact depends on the input and application context.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1173,
+    "completion_tokens": 811,
+    "total_tokens": 1984,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

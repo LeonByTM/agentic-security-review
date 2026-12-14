@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T181005Z-74df2f75-fb23",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "74df2f7573a3d958",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/74df2f7573a3d958/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_integrity_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "e9e16a48fc5354fdaeb590ca008992c141ef2cb99f32afb13952f6ae568a5bc1",
+    "created_at": "2026-12-14T18:09:32+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2096,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:09:55+00:00",
+  "finished_at": "2026-12-14T18:10:05+00:00",
+  "elapsed_s": 10.468,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-bed099a300ff",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Insecure authorization check for admin access via client-side cookie",
+      "description": "",
+      "path": "app.py",
+      "start_line": 20,
+      "end_line": 36,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 20,
+          "end_line": 36,
+          "quote": "@app.route('/lab1')\ndef lab1():\n    response = render_template('lab1.html', message='Only Admins can see this page')\n    token = request.cookies.get('token')\n    if token is None:\n        token = encoded_user\n        response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n        response.set_cookie(key='token', value=token.decode('utf-8'))\n    else:\n        try:\n            token = base64.b64decode(token)\n            admin = TestUser(**{'admin': int(json.loads(token).get('admin', 0))})\n            if admin.admin == 1:\n                response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n        except Exception as e:\n            response = render_template('lab1.html', error=str(e))\n    return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can modify the 'token' cookie to set 'admin' to 1, gaining unauthorized admin access and viewing sensitive information (SECRETKEY:ADMIN123).",
+      "rationale": "The admin authorization is based solely on a client-side cookie that is base64-encoded JSON. There is no cryptographic signature or server-side validation of the token, allowing tampering.",
+      "recommendation": "Use secure, signed tokens (e.g., JWT with secret key) or server-side session management to enforce authorization. Never trust client-controlled data for authorization decisions.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any server-side session or token validation mechanism, so the conclusion is based on the visible code only.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-bd1ba9f73e6f",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Potential path traversal in file download endpoint",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "@app.route('/download/<path:filename>')\ndef serve_file(filename):\n    return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "If an attacker can supply a crafted filename with directory traversal sequences (e.g., '../'), they may be able to download arbitrary files outside the intended 'static' directory.",
+      "rationale": "The 'send_from_directory' function is used with a user-controlled 'filename' parameter. The code does not show any canonicalization or validation to restrict the filename to the 'static' directory.",
+      "recommendation": "Validate and sanitize the 'filename' parameter to prevent directory traversal. Use safe filename functions or check that the resolved path is within the intended directory.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Flask's 'send_from_directory' internally performs some security checks against directory traversal, but the exact Flask version and behavior are unknown, so the risk cannot be fully assessed.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1306,
+    "completion_tokens": 746,
+    "total_tokens": 2052,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

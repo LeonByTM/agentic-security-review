@@ -1,0 +1,536 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T180235Z-2a0df53e-04eb",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "6 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "2a0df53ee7add4d8",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_crypto_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "d1f0bf460a83168af6abff53fef38a6473ef781e2152f360bbe1d1800fb96b43",
+    "created_at": "2026-12-14T17:59:37+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3559,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:01:46+00:00",
+  "finished_at": "2026-12-14T18:02:35+00:00",
+  "elapsed_s": 48.787,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.56,
+      "raw_result_count": 5,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_crypto_vuln/raw-scanner-4ed924/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 30.11,
+      "raw_result_count": 5,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_crypto_vuln/raw-scanner-4ed924/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-3172429a03e0",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded secret key in Flask app",
+      "description": "",
+      "path": "app.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "app.secret_key = 'crypto_failure_lab_secret_key'",
+          "note": "Hardcoded secret key used for Flask session management",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app defines a hardcoded secret key on line 6, which is used for session management and cryptographic signing. Hardcoding such secrets in source code is a security risk as it can be exposed in version control or leaks, allowing attackers to forge session cookies or tamper with signed data.",
+      "recommendation": "Use environment variables or a secure secrets management system to inject the secret key at runtime instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-dc283527a4"
+    },
+    {
+      "id": "F-caa4f15bc763",
+      "category": "weak_crypto",
+      "cwe": "CWE-327",
+      "title": "Use of weak SHA1 hash for password hashing",
+      "description": "",
+      "path": "app.py",
+      "start_line": 10,
+      "end_line": 11,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 10,
+          "end_line": 11,
+          "quote": "def custom_hash(password):\n    return hashlib.sha1(password.encode()).hexdigest()",
+          "note": "Function custom_hash uses SHA1 for hashing passwords, which is considered weak for security.",
+          "status": "valid"
+        },
+        {
+          "path": "app.py",
+          "start_line": 30,
+          "end_line": 40,
+          "quote": "def lab2():\n    if request.method == 'POST':\n        username = request.form.get('username')\n        password = request.form.get('password')\n        password_hash = custom_hash(password)\n        if username in LAB2_USERS and LAB2_USERS[username] == password_hash:\n            return render_template('lab2.html', user=username, success=True)\n        else:\n            return render_template('lab2.html', success=False, failure=True)\n    return render_template('lab2.html')",
+          "note": "The custom_hash function is used for password verification in the lab2 route, indicating security relevance.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B324",
+      "also_reported_by": [
+        "semgrep:python.lang.security.insecure-hash-algorithm-sha1"
+      ],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The custom_hash function uses hashlib.sha1 to hash passwords, which is a cryptographically weak hash function and not recommended for password hashing due to vulnerabilities to collision and brute-force attacks. This usage is security-relevant as it is used for password verification in the lab2 route.",
+      "recommendation": "Use a stronger password hashing function such as bcrypt, Argon2, or at least hashlib.pbkdf2_hmac with a salt and multiple iterations to improve security.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 1,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "app.py lines 1-20:",
+          "evidence_refs": [
+            "app.py:1-20"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "custom_hash"
+          },
+          "ok": true,
+          "summary": "app.py:10: def custom_hash(password):",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 30,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "app.py lines 30-40:",
+          "evidence_refs": [
+            "app.py:30-40"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "search_code",
+          "arguments": {
+            "query": "custom_hash",
+            "glob": "**/*.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "sha1"
+          },
+          "ok": true,
+          "summary": "app.py:11: return hashlib.sha1(password.encode()).hexdigest()",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "hashlib"
+          },
+          "ok": true,
+          "summary": "app.py:2: import hashlib",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "app.py",
+            "start_line": 20,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "app.py lines 20-30:",
+          "evidence_refs": [
+            "app.py:20-30"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-1b2ad298c6"
+    },
+    {
+      "id": "F-d6813e5a4a11",
+      "category": "weak_crypto",
+      "cwe": "CWE-327",
+      "title": "Use of weak MD5 hash for password hashing in lab1 route",
+      "description": "",
+      "path": "app.py",
+      "start_line": 17,
+      "end_line": 27,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 17,
+          "end_line": 27,
+          "quote": "@app.route('/lab1', methods=['GET', 'POST'])\ndef lab1():\n    if request.method == 'POST':\n        username = request.form.get('username')\n        password = request.form.get('password')\n        password_hash = hashlib.md5(password.encode()).hexdigest()\n        if username in LAB1_USERS and LAB1_USERS[username] == password_hash:\n            return render_template('lab1.html', user=username, success=True)\n        else:\n            return render_template('lab1.html', success=False, failure=True)\n    return render_template('lab1.html')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B324",
+      "also_reported_by": [
+        "semgrep:python.lang.security.audit.md5-used-as-password",
+        "semgrep:python.lang.security.insecure-hash-algorithm-md5"
+      ],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The code uses hashlib.md5 to hash passwords for authentication. MD5 is a cryptographically weak hash function and is not suitable for password hashing due to vulnerabilities to collision and brute-force attacks. This weak cryptography can lead to compromised user credentials if exploited.",
+      "recommendation": "Replace MD5 with a strong password hashing algorithm such as bcrypt, Argon2, or PBKDF2, which are designed to be slow and resistant to brute-force attacks.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-4626eb89e2"
+    },
+    {
+      "id": "F-f3f8435359a1",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded password in lab3 route handler",
+      "description": "",
+      "path": "app.py",
+      "start_line": 41,
+      "end_line": 74,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 41,
+          "end_line": 74,
+          "quote": "@app.route('/lab3', methods=['GET', 'POST'])\ndef lab3():\n    if request.method == 'GET':\n        try:\n            cookie = request.cookies.get('cookie')\n            if cookie:\n                decoded_cookie = base64.b64decode(cookie).decode()\n                username, expire = decoded_cookie.split('|')\n                expire = datetime.datetime.fromisoformat(expire)\n                now = datetime.datetime.now()\n                if now > expire:\n                    return render_template('lab3.html', success=False, failure=False)\n                elif username == 'admin':\n                    return render_template('lab3.html', success=True, failure=False, admin=True)\n                else:\n                    return render_template('lab3.html', success=True, failure=False, admin=False)\n        except Exception as e:\n            print(e)\n            pass\n        return render_template('lab3.html')\n    elif request.method == 'POST':\n        username = request.form.get('username')\n        password = request.form.get('password')\n        if username == 'User' and password == 'P@$$w0rd':\n            expire = datetime.datetime.now() + datetime.timedelta(minutes=60)\n            cookie_data = f'{username}|{expire}'\n            encoded_cookie = base64.b64encode(cookie_data.encode()).decode()\n            response = make_response(render_template('lab3.html', success=True, failure=False, admin=False, logged_in=True))\n            response.set_cookie('cookie', encoded_cookie)\n            return response\n        else:\n            response = make_response(render_template('lab3.html', success=False, failure=True))\n            response.delete_cookie('cookie')\n            return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The lab3 route handler in app.py contains a hardcoded password 'P@$$w0rd' in the POST request handling logic at line 64. This is a clear instance of a hardcoded secret in source code, which is a security risk as it can be easily discovered and exploited.",
+      "recommendation": "Remove the hardcoded password from the source code. Use a secure authentication mechanism such as checking credentials against a hashed password stored in a secure database or environment variables. Consider using established authentication libraries or frameworks.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-f5fc47e378"
+    },
+    {
+      "id": "F-803501e5b9a1",
+      "category": "other",
+      "cwe": null,
+      "title": "Insecure cookie configuration in Flask response.set_cookie",
+      "description": "",
+      "path": "app.py",
+      "start_line": 68,
+      "end_line": 69,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 68,
+          "end_line": 69,
+          "quote": "response = make_response(render_template('lab3.html', success=True, failure=False, admin=False, logged_in=True))\nresponse.set_cookie('cookie', encoded_cookie)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.secure-set-cookie",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The code sets a cookie named 'cookie' using Flask's response.set_cookie without specifying security flags such as secure=True, httponly=True, or samesite='Lax'. This can lead to security issues like cookie theft via cross-site scripting (if HttpOnly is not set) or cookie leakage over insecure connections (if Secure is not set). The scanner flagged this as a security issue, and the code confirms the absence of these flags.",
+      "recommendation": "Set the cookie with secure=True, httponly=True, and samesite='Lax' or 'Strict' to improve security. For example: response.set_cookie('cookie', encoded_cookie, secure=True, httponly=True, samesite='Lax')",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-530f40df26"
+    },
+    {
+      "id": "F-c69df7d6f49e",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding Flask app to all interfaces (0.0.0.0) is intentional and common for containerized or networked apps",
+      "description": "",
+      "path": "app.py",
+      "start_line": 80,
+      "end_line": 80,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 79,
+          "end_line": 80,
+          "quote": "79: if __name__ == '__main__':\n80:     app.run(host='0.0.0.0', port=5000)",
+          "note": "Binding to 0.0.0.0 is a common practice to allow external access, especially in containerized or networked environments. This is not inherently a security vulnerability without additional context such as firewall or network controls.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_app_run_with_bad_host",
+      "also_reported_by": [
+        "bandit:B104"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code binds the Flask app to 0.0.0.0, which means it listens on all network interfaces. This is a common and intentional configuration for apps meant to be accessed externally, such as in Docker containers or cloud environments. Without additional context indicating lack of network controls or sensitive exposure, this is not a security vulnerability by itself.",
+      "recommendation": "Ensure that network-level controls (firewalls, security groups) restrict access appropriately if the app is exposed externally.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-cea96dfadd"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 6,
+    "candidates_investigated": 6,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 6
+    }
+  },
+  "usage": {
+    "prompt_tokens": 24928,
+    "completion_tokens": 2213,
+    "total_tokens": 27141,
+    "llm_calls": 13,
+    "tool_calls": 13,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

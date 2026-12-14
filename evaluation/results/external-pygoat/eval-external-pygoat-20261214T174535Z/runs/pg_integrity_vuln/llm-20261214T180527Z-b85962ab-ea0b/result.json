@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T180527Z-b85962ab-ea0b",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "b85962ab46a0468b",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/b85962ab46a0468b/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_integrity_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0e9fd3516d4741abbbf4f598731fdc1f15b054b59cd1ceb0c90c2480b699ed02",
+    "created_at": "2026-12-14T18:04:35+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 2032,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:05:12+00:00",
+  "finished_at": "2026-12-14T18:05:27+00:00",
+  "elapsed_s": 15.088,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-bed099a300ff",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Insecure authorization logic in /lab1 route allowing privilege escalation via pickle token",
+      "description": "",
+      "path": "app.py",
+      "start_line": 20,
+      "end_line": 36,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 20,
+          "end_line": 36,
+          "quote": "@app.route('/lab1')\ndef lab1():\n    response = render_template('lab1.html', message='Only Admins can see this page')\n    token = request.cookies.get('token')\n    if token is None:\n        token = encoded_user\n        response = make_response(render_template('lab1.html', message='Only Admins can see this page'))\n        response.set_cookie(key='token', value=token.decode('utf-8'))\n    else:\n        try:\n            token = base64.b64decode(token)\n            admin = pickle.loads(token)\n            if admin.admin == 1:\n                response = render_template('lab1.html', message='Welcome Admin, SECRETKEY:ADMIN123')\n        except Exception as e:\n            response = render_template('lab1.html', error=str(e))\n    return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "critical",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can craft a malicious cookie containing a pickled object with admin set to 1, bypassing authorization and gaining admin access to sensitive information.",
+      "rationale": "The application uses pickle.loads on user-controlled cookie data without validation, allowing arbitrary object deserialization. The admin check relies solely on the deserialized object's admin attribute, which can be manipulated by an attacker.",
+      "recommendation": "Avoid using pickle for untrusted data. Use a secure, tamper-proof token mechanism such as signed JWTs or Flask sessions. Validate and verify user privileges on the server side without relying on client-controlled data.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The vulnerability depends on the ability to control the cookie value. If other layers of protection exist outside this code snippet, the risk might be mitigated, but none are visible here.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-bd1ba9f73e6f",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Potential path traversal in /download/<filename> route",
+      "description": "",
+      "path": "app.py",
+      "start_line": 45,
+      "end_line": 47,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 45,
+          "end_line": 47,
+          "quote": "@app.route('/download/<path:filename>')\ndef serve_file(filename):\n    return send_from_directory('static', filename, as_attachment=True, download_name=filename)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An attacker might be able to download arbitrary files from the server if path traversal is possible, potentially exposing sensitive files.",
+      "rationale": "The filename parameter is directly passed to send_from_directory without explicit sanitization or path normalization. Flask's send_from_directory does some protection, but without explicit checks or canonicalization, path traversal risks remain uncertain.",
+      "recommendation": "Implement strict validation or sanitization of the filename parameter. Use safe join methods or whitelist allowed filenames. Consider resolving the path and verifying it is within the intended directory.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Flask's send_from_directory has built-in protections against path traversal, but the exact Flask version and behavior are unknown, so the risk cannot be fully assessed.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1284,
+    "completion_tokens": 748,
+    "total_tokens": 2032,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

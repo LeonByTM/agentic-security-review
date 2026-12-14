@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T110112Z-8f4c047c-3118",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "8f4c047cdd43fd08",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/8f4c047cdd43fd08/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p12",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2e159176fa7c4867ebcc829e4570d1493c2cfd23c3a5c15f4e2155453eb5e1d0",
+    "created_at": "2026-12-14T09:43:25+00:00",
+    "python_files": [
+      "datasets.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1134,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:01:08+00:00",
+  "finished_at": "2026-12-14T11:01:12+00:00",
+  "elapsed_s": 4.447,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-d0a39fa24097",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on dataset upload endpoint",
+      "description": "",
+      "path": "datasets.py",
+      "start_line": 30,
+      "end_line": 37,
+      "evidence": [
+        {
+          "path": "datasets.py",
+          "start_line": 30,
+          "end_line": 37,
+          "quote": "@app.post(\"/datasets/<int:dataset_id>/archive\")\ndef upload_dataset(dataset_id: int):\n    dest = (DATASET_ROOT / str(dataset_id)).resolve()\n    dest.mkdir(parents=True, exist_ok=True)\n    with tarfile.open(fileobj=request.files[\"archive\"].stream, mode=\"r:*\") as tar:\n        members = list(checked_members(tar, dest))\n        tar.extractall(dest, members=members)\n    return jsonify(extracted=len(members)), 201",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An attacker could upload archives to any dataset ID, potentially overwriting or injecting files into datasets they do not own or should not modify.",
+      "rationale": "The route handler accepts a dataset_id parameter and writes files to a directory named after it, but there is no visible authentication or authorization check to verify that the user is allowed to upload to that dataset.",
+      "recommendation": "Implement authentication and authorization checks to ensure that the user is permitted to upload archives to the specified dataset_id before extracting files.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any authentication or authorization middleware or decorators; if such checks exist elsewhere in the application stack, this may not be a vulnerability.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "datasets.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1017,
+    "completion_tokens": 356,
+    "total_tokens": 1373,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T180045Z-2a0df53e-fc1d",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "2a0df53ee7add4d8",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/2a0df53ee7add4d8/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_crypto_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "d1f0bf460a83168af6abff53fef38a6473ef781e2152f360bbe1d1800fb96b43",
+    "created_at": "2026-12-14T17:59:37+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3559,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T18:00:29+00:00",
+  "finished_at": "2026-12-14T18:00:45+00:00",
+  "elapsed_s": 15.988,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-fe3a80c9df2e",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization checks on user access in lab1 and lab2 routes",
+      "description": "",
+      "path": "app.py",
+      "start_line": 17,
+      "end_line": 39,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 17,
+          "end_line": 39,
+          "quote": "17: @app.route('/lab1', methods=['GET', 'POST'])\n18: def lab1():\n19:     if request.method == 'POST':\n20:         username = request.form.get('username')\n21:         password = request.form.get('password')\n22:         password_hash = hashlib.md5(password.encode()).hexdigest()\n23:         if username in LAB1_USERS and LAB1_USERS[username] == password_hash:\n24:             return render_template('lab1.html', user=username, success=True)\n25:         else:\n26:             return render_template('lab1.html', success=False, failure=True)\n27:     return render_template('lab1.html')\n29: @app.route('/lab2', methods=['GET', 'POST'])\n30: def lab2():\n31:     if request.method == 'POST':\n32:         username = request.form.get('username')\n33:         password = request.form.get('password')\n34:         password_hash = custom_hash(password)\n35:         if username in LAB2_USERS and LAB2_USERS[username] == password_hash:\n36:             return render_template('lab2.html', user=username, success=True)\n37:         else:\n38:             return render_template('lab2.html', success=False, failure=True)\n39:     return render_template('lab2.html')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An authenticated user can only prove their identity but there is no further authorization to restrict access to resources or actions based on user roles or ownership. This can lead to unauthorized access or privilege escalation if sensitive data or actions are exposed.",
+      "rationale": "The code checks username and password hashes for authentication but does not enforce any authorization checks to restrict access to resources or actions based on the authenticated user's identity or role.",
+      "recommendation": "Implement proper authorization checks after authentication to ensure users can only access resources or perform actions they are permitted to. Use role-based access control or ownership checks as appropriate.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any resource access beyond rendering templates, so the impact depends on what the templates expose or allow. Additional context about resource handling is needed to fully assess impact.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    },
+    {
+      "id": "F-7aa9fb498f3f",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization on cookie-based user identity in lab3 route",
+      "description": "",
+      "path": "app.py",
+      "start_line": 41,
+      "end_line": 74,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 41,
+          "end_line": 74,
+          "quote": "41: @app.route('/lab3', methods=['GET', 'POST'])\n42: def lab3():\n43:     if request.method == 'GET':\n44:         try:\n45:             cookie = request.cookies.get('cookie')\n46:             if cookie:\n47:                 decoded_cookie = base64.b64decode(cookie).decode()\n48:                 username, expire = decoded_cookie.split('|')\n49:                 expire = datetime.datetime.fromisoformat(expire)\n50:                 now = datetime.datetime.now()\n51:                 if now > expire:\n52:                     return render_template('lab3.html', success=False, failure=False)\n53:                 elif username == 'admin':\n54:                     return render_template('lab3.html', success=True, failure=False, admin=True)\n55:                 else:\n56:                     return render_template('lab3.html', success=True, failure=False, admin=False)\n57:         except Exception as e:\n58:             print(e)\n59:             pass\n60:         return render_template('lab3.html')\n61:     elif request.method == 'POST':\n62:         username = request.form.get('username')\n63:         password = request.form.get('password')\n64:         if username == 'User' and password == 'P@$$w0rd':\n65:             expire = datetime.datetime.now() + datetime.timedelta(minutes=60)\n66:             cookie_data = f'{username}|{expire}'\n67:             encoded_cookie = base64.b64encode(cookie_data.encode()).decode()\n68:             response = make_response(render_template('lab3.html', success=True, failure=False, admin=False, logged_in=True))\n69:             response.set_cookie('cookie', encoded_cookie)\n70:             return response\n71:         else:\n72:             response = make_response(render_template('lab3.html', success=False, failure=True))\n73:             response.delete_cookie('cookie')\n74:             return response",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "The cookie used to identify the user is only base64 encoded and not cryptographically signed or encrypted, allowing an attacker to forge or tamper with the cookie to impersonate other users, including admin, bypassing authentication and authorization.",
+      "rationale": "The cookie contains username and expiration timestamp encoded in base64 without integrity protection. The server trusts this cookie to grant admin privileges if username is 'admin', enabling privilege escalation by cookie manipulation.",
+      "recommendation": "Use secure, signed cookies or session management provided by the framework to prevent tampering. Do not trust client-side data without verification. Implement proper authentication and authorization checks.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show further resource access or actions based on this cookie, so the full impact depends on what admin privileges allow in the application.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1679,
+    "completion_tokens": 1282,
+    "total_tokens": 2961,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

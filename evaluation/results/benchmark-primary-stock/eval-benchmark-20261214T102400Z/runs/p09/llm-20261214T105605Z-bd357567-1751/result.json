@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T105605Z-bd357567-1751",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "bd357567fdc69baa",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/bd357567fdc69baa/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p09",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "8971ecc5a97aee874f9b520a6636cd6668f602634cdb313cf60efc3ab00274b5",
+    "created_at": "2026-12-14T09:39:24+00:00",
+    "python_files": [
+      "plugins/__init__.py",
+      "plugins/api.py",
+      "plugins/archive.py",
+      "plugins/installer.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1228,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:56:02+00:00",
+  "finished_at": "2026-12-14T10:56:05+00:00",
+  "elapsed_s": 3.253,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-3b396ebe43d2",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on plugin upload",
+      "description": "",
+      "path": "plugins/api.py",
+      "start_line": 8,
+      "end_line": 13,
+      "evidence": [
+        {
+          "path": "plugins/api.py",
+          "start_line": 8,
+          "end_line": 13,
+          "quote": "@bp.post(\"/upload\")\ndef upload_plugin():\n    bundle = request.files[\"bundle\"]\n    name = request.form[\"name\"]\n    installed = install_bundle(name, bundle.stream)\n    return jsonify(installed=installed), 201",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "plugins/installer.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "An unauthenticated or unauthorized user could upload plugins, potentially leading to arbitrary code execution or system compromise.",
+      "rationale": "The route /admin/plugins/upload accepts plugin uploads but does not show any authentication or authorization checks in the provided code. The blueprint is under /admin/plugins, but no decorators or checks are visible to restrict access.",
+      "recommendation": "Add authentication and authorization checks to ensure only authorized admin users can upload plugins.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show the full Flask app or any global authentication middleware; authorization might be enforced elsewhere.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "plugins/__init__.py",
+      "plugins/api.py",
+      "plugins/archive.py",
+      "plugins/installer.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1096,
+    "completion_tokens": 283,
+    "total_tokens": 1379,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T175608Z-ed58bf48-3684",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "ed58bf4831da3c07",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/ed58bf4831da3c07/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_sqli_vuln",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "2239b9338accbe0ece91cf245bd3796260a25eaeda4d0558e6db6ac97b4000ee",
+    "created_at": "2026-12-14T17:55:31+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1753,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:56:00+00:00",
+  "finished_at": "2026-12-14T17:56:08+00:00",
+  "elapsed_s": 8.042,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-8e2983a27b18",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization checks on user login and resource access",
+      "description": "",
+      "path": "app.py",
+      "start_line": 26,
+      "end_line": 43,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 26,
+          "end_line": 43,
+          "quote": "@app.route('/lab', methods=['GET', 'POST'])\ndef lab():\n    if request.method == 'POST':\n        username = request.form.get('username', '')\n        password = request.form.get('password', '')\n        sql_query = f\"SELECT * FROM users WHERE username='{username}' AND password='[REDACTED]'\"\n        try:\n            conn = sqlite3.connect('database.db')\n            c = conn.cursor()\n            result = c.execute(sql_query).fetchone()\n            conn.close()\n            if result:\n                return render_template('lab.html', logged_in_user=result[0])\n            else:\n                return render_template('lab.html', error='Invalid username or password', sql_query=sql_query)\n        except sqlite3.Error as e:\n            return render_template('lab.html', error=str(e), sql_query=sql_query)\n    return render_template('lab.html')",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An attacker can bypass proper authorization checks and potentially access or manipulate data belonging to other users or gain unauthorized access to the application.",
+      "rationale": "The code performs a SQL query to authenticate users but does not show any authorization checks to ensure that the logged-in user is authorized to access specific resources or actions. The password is not properly checked (password is redacted in the query), and the query is constructed using string interpolation, which is vulnerable to SQL injection. There is no session management or user identity verification beyond the query result.",
+      "recommendation": "Implement proper password verification using secure password hashing and comparison. Use parameterized queries to prevent SQL injection. Add session management to track logged-in users and enforce authorization checks on resource access. Separate authentication from authorization logic and verify user permissions before granting access.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show the full application context, such as session management or other authorization mechanisms that might be implemented elsewhere. The password check is redacted, so the exact verification method is unknown.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "app.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1178,
+    "completion_tokens": 515,
+    "total_tokens": 1693,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

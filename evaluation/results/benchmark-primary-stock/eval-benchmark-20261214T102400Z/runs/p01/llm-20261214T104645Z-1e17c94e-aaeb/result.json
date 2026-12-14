@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T104645Z-1e17c94e-aaeb",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "1e17c94ee0c311ef",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/1e17c94ee0c311ef/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p01",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "df1884e0a510f0aea29889ace24491d0611dad90dc2f52e48eda82dfbc444c2d",
+    "created_at": "2026-12-14T09:29:57+00:00",
+    "python_files": [
+      "reports/__init__.py",
+      "reports/api.py",
+      "reports/catalog.py",
+      "reports/storage.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1773,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:46:40+00:00",
+  "finished_at": "2026-12-14T10:46:45+00:00",
+  "elapsed_s": 4.238,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-34f7a27c73ca",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check on report access",
+      "description": "",
+      "path": "reports/api.py",
+      "start_line": 16,
+      "end_line": 21,
+      "evidence": [
+        {
+          "path": "reports/api.py",
+          "start_line": 16,
+          "end_line": 21,
+          "quote": "@router.get(\"/{report_id}/download\")\ndef download_report(report_id: int):\n    entry = catalog.get(report_id)\n    if entry is None:\n        raise HTTPException(status_code=404)\n    return report_response(entry.stored_name, entry.title)",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "reports/catalog.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "Any authenticated user can download any report by guessing or enumerating report IDs, potentially exposing sensitive data.",
+      "rationale": "The download_report endpoint fetches a report by ID and returns its file without checking if the requesting user is authorized to access that specific report. There is no indication of user identity or ownership checks in the provided code.",
+      "recommendation": "Implement authorization checks to verify that the requesting user has permission to access the requested report. This may involve associating reports with user IDs and verifying ownership or access rights before returning the file.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The code snippet does not show any authentication or authorization framework or user context, so it is uncertain if such checks exist elsewhere in the application.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "reports/__init__.py",
+      "reports/api.py",
+      "reports/catalog.py",
+      "reports/storage.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1264,
+    "completion_tokens": 312,
+    "total_tokens": 1576,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

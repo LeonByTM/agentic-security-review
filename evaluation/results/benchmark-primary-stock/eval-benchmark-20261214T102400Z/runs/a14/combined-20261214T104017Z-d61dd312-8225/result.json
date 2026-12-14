@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T104017Z-d61dd312-8225",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "1 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "d61dd312a89a30da",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d61dd312a89a30da/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a14",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "e1eb71c140876d1ee9a3ea5d63d4020bbbf140eb03a93062c543df9fccd9d554",
+    "created_at": "2026-12-14T09:23:07+00:00",
+    "python_files": [
+      "media/__init__.py",
+      "media/deps.py",
+      "media/models.py",
+      "media/routes.py",
+      "media/schemas.py",
+      "media/service.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3300,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 6,
+    "python_file_count": 6,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:40:11+00:00",
+  "finished_at": "2026-12-14T10:40:17+00:00",
+  "elapsed_s": 6.095,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d61dd312a89a30da/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.275,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a14/raw-scanner-410210/bandit.json",
+      "scanned_paths": 6,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d61dd312a89a30da/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 28.303,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a14/raw-scanner-410210/semgrep-stock.json",
+      "scanned_paths": 6,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-35945e7a0c04",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Authorization check present for playlist ownership before calling replace_playlist",
+      "description": "",
+      "path": "media/routes.py",
+      "start_line": 12,
+      "end_line": 21,
+      "evidence": [
+        {
+          "path": "media/routes.py",
+          "start_line": 12,
+          "end_line": 21,
+          "quote": "@router.put(\"/{playlist_id}\", response_model=PlaylistOut)\ndef put_playlist(\n    playlist_id: int,\n    body: PlaylistIn,\n    listener: Listener = Depends(current_listener),\n    db: Session = Depends(get_db),\n):\n    if body.owner_id != listener.id:\n        raise HTTPException(status_code=403, detail=\"You can only edit your own playlists\")\n    return service.replace_playlist(db, playlist_id, body)",
+          "note": "Authorization check ensures the playlist owner matches the current listener before calling replace_playlist.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The route handler put_playlist in media/routes.py performs an explicit ownership check comparing body.owner_id with the current authenticated listener's id. If they do not match, it raises a 403 Forbidden error. Only after this check does it call replace_playlist, which accesses and modifies the playlist resource. This protects against unauthorized access or modification of playlists by users who do not own them.",
+      "recommendation": "Continue enforcing ownership checks in route handlers before calling service functions that modify resources.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_references",
+          "arguments": {
+            "name": "replace_playlist"
+          },
+          "ok": true,
+          "summary": "called by put_playlist (media/routes.py:12-21)",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "put_playlist"
+          },
+          "ok": true,
+          "summary": "media/routes.py:13: def put_playlist(",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "media/routes.py",
+            "start_line": 1,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "media/routes.py lines 1-40:",
+          "evidence_refs": [
+            "media/routes.py:1-40"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-c49f069459"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 6,
+    "files_scanned": 6,
+    "files_skipped": [],
+    "candidates_total": 1,
+    "candidates_investigated": 1,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 3603,
+    "completion_tokens": 375,
+    "total_tokens": 3978,
+    "llm_calls": 2,
+    "tool_calls": 4,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

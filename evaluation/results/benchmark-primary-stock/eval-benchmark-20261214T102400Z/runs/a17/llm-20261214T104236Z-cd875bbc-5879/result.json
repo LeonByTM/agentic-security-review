@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T104236Z-cd875bbc-5879",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "cd875bbc5bc36e08",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/cd875bbc5bc36e08/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a17",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0c8e3a82b61b9df2c71bcaea5310a69ac8a381a549036aa580cebf097cb48508",
+    "created_at": "2026-12-14T09:25:29+00:00",
+    "python_files": [
+      "projects/__init__.py",
+      "projects/models.py",
+      "projects/queries.py",
+      "projects/routes.py",
+      "projects/services.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1983,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:42:32+00:00",
+  "finished_at": "2026-12-14T10:42:36+00:00",
+  "elapsed_s": 3.611,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-dc7654ad04b0",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check for project archive operation",
+      "description": "",
+      "path": "projects/routes.py",
+      "start_line": 9,
+      "end_line": 13,
+      "evidence": [
+        {
+          "path": "projects/routes.py",
+          "start_line": 9,
+          "end_line": 13,
+          "quote": "@bp.post(\"/projects/<int:project_id>/archive\")\n@login_required\ndef archive(project_id: int):\n    project = services.archive_project(project_id)\n    return jsonify(id=project.id, archived_at=project.archived_at.isoformat())",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "projects/services.py",
+        "projects/queries.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An authenticated user could potentially archive projects they do not have permission to manage if the authorization check is missing or insufficient.",
+      "rationale": "The route handler calls services.archive_project(project_id), which uses manageable_projects(current_user) to filter projects the current user can manage. This indicates an authorization check is performed in services.py. The manageable_projects function filters projects by membership and role, or allows all if the user is admin. This is a proper authorization pattern.",
+      "recommendation": "Ensure that manageable_projects correctly enforces authorization and that no other routes or services bypass this check when modifying projects.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "The authorization check depends on manageable_projects and current_user being correctly set and reliable. If current_user is spoofed or manageable_projects is modified, authorization could be bypassed.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "projects/__init__.py",
+      "projects/models.py",
+      "projects/queries.py",
+      "projects/routes.py",
+      "projects/services.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1300,
+    "completion_tokens": 330,
+    "total_tokens": 1630,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

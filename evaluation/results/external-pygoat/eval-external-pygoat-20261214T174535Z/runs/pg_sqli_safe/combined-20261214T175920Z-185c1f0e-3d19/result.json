@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T175920Z-185c1f0e-3d19",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "4 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "185c1f0e5e7dd4cc",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/185c1f0e5e7dd4cc/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/external_pygoat/cases/pg_sqli_safe",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "18b602df82c7236c1c80ae78f167abe435276a2d5f696828a35260478831867d",
+    "created_at": "2026-12-14T17:57:30+00:00",
+    "python_files": [
+      "app.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1752,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 1,
+    "python_file_count": 1,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T17:59:04+00:00",
+  "finished_at": "2026-12-14T17:59:20+00:00",
+  "elapsed_s": 16.44,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/185c1f0e5e7dd4cc/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.372,
+      "raw_result_count": 3,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_sqli_safe/raw-scanner-8f35b2/bandit.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/185c1f0e5e7dd4cc/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 52.593,
+      "raw_result_count": 3,
+      "raw_output_file": "evaluation/results/external-pygoat/eval-external-pygoat-20261214T174535Z/runs/pg_sqli_safe/raw-scanner-8f35b2/semgrep-stock.json",
+      "scanned_paths": 1,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-c17f096a2b8c",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Hardcoded SECRET_KEY in Flask app configuration",
+      "description": "",
+      "path": "app.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.flask.security.audit.avoid_hardcoded_config_SECRET_KEY",
+      "also_reported_by": [],
+      "scanner_severity": "high",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask app sets the SECRET_KEY configuration directly in the source code with a hardcoded string. This is a security risk because the secret key is used for session signing and other cryptographic operations. Hardcoding it in source code can lead to accidental exposure, especially if the code is shared or published. Best practice is to load the SECRET_KEY from environment variables or secure configuration files.",
+      "recommendation": "Remove the hardcoded SECRET_KEY from the source code and instead load it from an environment variable or a secure configuration file. For example, use app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') and ensure the environment variable is set securely.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-86675cf8a0"
+    },
+    {
+      "id": "F-3172429a03e0",
+      "category": "hardcoded_secret",
+      "cwe": "CWE-798",
+      "title": "Hardcoded Flask SECRET_KEY in app.py",
+      "description": "",
+      "path": "app.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 6,
+          "end_line": 6,
+          "quote": "app.config['SECRET_KEY'] = 'your-secret-key-here'",
+          "note": "Hardcoded secret key in Flask app configuration",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B105",
+      "also_reported_by": [],
+      "scanner_severity": "low",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application sets the SECRET_KEY configuration to a hardcoded string 'your-secret-key-here'. This key is used by Flask for session signing and other cryptographic operations. Hardcoding such a secret in source code is insecure because it can be exposed if the code is shared or leaked, and it does not allow for easy rotation or environment-specific configuration.",
+      "recommendation": "Use environment variables or a secure secrets management system to provide the SECRET_KEY at runtime instead of hardcoding it in the source code.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-dc283527a4"
+    },
+    {
+      "id": "F-868b2068a4cd",
+      "category": "debug_mode",
+      "cwe": "CWE-489",
+      "title": "Flask app is run with debug=True, exposing Werkzeug debugger",
+      "description": "",
+      "path": "app.py",
+      "start_line": 46,
+      "end_line": 46,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 44,
+          "end_line": 46,
+          "quote": "if __name__ == '__main__':\n    init_db()\n    app.run(host='0.0.0.0', port=5012, debug=True)",
+          "note": "Flask app is run with debug=True, which enables the Werkzeug debugger and allows execution of arbitrary code.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B201",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.debug-enabled"
+      ],
+      "scanner_severity": "high",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "",
+      "rationale": "The Flask application is explicitly run with debug=True on line 46 in app.py. This enables the Werkzeug debugger, which can allow remote code execution if accessed by an attacker. Running a Flask app with debug=True in production is a serious security risk.",
+      "recommendation": "Set debug=False or remove the debug parameter when running the Flask app in production environments.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "confirmed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-e807127fe8"
+    },
+    {
+      "id": "F-6c0b5e2ad86b",
+      "category": "other",
+      "cwe": null,
+      "title": "Binding to all interfaces on development server is expected and not a security vulnerability",
+      "description": "",
+      "path": "app.py",
+      "start_line": 46,
+      "end_line": 46,
+      "evidence": [
+        {
+          "path": "app.py",
+          "start_line": 44,
+          "end_line": 46,
+          "quote": "44: if __name__ == '__main__':\n45:     init_db()\n46:     app.run(host='0.0.0.0', port=5012, debug=True)",
+          "note": "The app is run with host='0.0.0.0' and debug=True, which is typical for development but not recommended for production.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "bandit",
+      "rule_id": "B104",
+      "also_reported_by": [
+        "semgrep:python.flask.security.audit.avoid_app_run_with_bad_host"
+      ],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The code runs a Flask app with host='0.0.0.0' and debug=True, which is a common pattern for development to allow external access. This is not inherently a security vulnerability unless used in production. The scanner flagged this as a possible issue, but without additional context indicating production deployment, this is expected behavior for development.",
+      "recommendation": "Ensure this configuration is not used in production environments. Use environment variables or configuration files to control debug mode and host binding.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-eb24b63ce4"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 1,
+    "files_scanned": 1,
+    "files_skipped": [],
+    "candidates_total": 4,
+    "candidates_investigated": 4,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 4
+    }
+  },
+  "usage": {
+    "prompt_tokens": 6351,
+    "completion_tokens": 1006,
+    "total_tokens": 7357,
+    "llm_calls": 4,
+    "tool_calls": 4,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

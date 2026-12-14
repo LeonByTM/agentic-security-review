@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T102536Z-a803babf-3def",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "3 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "a803babf3a475372",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/a803babf3a475372/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a01",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "320cd86184ec499af76b5e1c97a3af35905e29d303d2a560d11736a05d3b4f63",
+    "created_at": "2026-12-14T09:05:20+00:00",
+    "python_files": [
+      "crm/__init__.py",
+      "crm/context.py",
+      "crm/models.py",
+      "crm/routes.py",
+      "crm/repositories/__init__.py",
+      "crm/repositories/base.py",
+      "crm/repositories/contracts.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 3532,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 7,
+    "python_file_count": 7,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T10:24:53+00:00",
+  "finished_at": "2026-12-14T10:25:36+00:00",
+  "elapsed_s": 42.817,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/a803babf3a475372/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.185,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a01/raw-scanner-16bd40/bandit.json",
+      "scanned_paths": 7,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/a803babf3a475372/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 16.976,
+      "raw_result_count": 1,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/a01/raw-scanner-16bd40/semgrep-stock.json",
+      "scanned_paths": 7,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-905c164cf281",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Object-level authorization enforced by tenant_id filtering in ContractRepository.get",
+      "description": "",
+      "path": "crm/routes.py",
+      "start_line": 19,
+      "end_line": 25,
+      "evidence": [
+        {
+          "path": "crm/routes.py",
+          "start_line": 19,
+          "end_line": 25,
+          "quote": "@bp.get(\"/<int:contract_id>\")\n@tenant_required\ndef show_contract(contract_id: int):\n    contract = ContractRepository(db_session(), g.tenant_id).get(contract_id)\n    if contract is None:\n        abort(404)\n    return jsonify(_serialize(contract))",
+          "note": "Route handler uses ContractRepository.get with tenant_id from tenant_required decorator.",
+          "status": "valid"
+        },
+        {
+          "path": "crm/context.py",
+          "start_line": 15,
+          "end_line": 28,
+          "quote": "def tenant_required(view):\n    @wraps(view)\n    def wrapper(*args, **kwargs):\n        account_id = session.get(\"account_id\")\n        if account_id is None:\n            abort(401)\n        account = db_session().get(Account, account_id)\n        if account is None or not account.is_active:\n            abort(401)\n        g.account_id = account.id\n        g.tenant_id = account.tenant_id\n        return view(*args, **kwargs)",
+          "note": "Decorator ensures user is authenticated and sets g.tenant_id.",
+          "status": "valid"
+        },
+        {
+          "path": "crm/repositories/base.py",
+          "start_line": 5,
+          "end_line": 20,
+          "quote": "class TenantRepository:\n    model = None\n\n    def __init__(self, session: Session, tenant_id: int):\n        self.session = session\n        self.tenant_id = tenant_id\n\n    def _query(self):\n        return select(self.model).where(self.model.tenant_id == self.tenant_id)\n\n    def get(self, record_id: int):\n        stmt = self._query().where(self.model.id == record_id)\n        return self.session.execute(stmt).scalar_one_or_none()",
+          "note": "TenantRepository.get filters by tenant_id, enforcing object-level authorization.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The show_contract route handler uses the tenant_required decorator which authenticates the user and sets g.tenant_id. The ContractRepository inherits from TenantRepository, which filters queries by tenant_id in _query(). The get method adds filtering by record_id. This ensures that only contracts belonging to the tenant of the authenticated user can be accessed, enforcing object-level authorization.",
+      "recommendation": "Continue using tenant_id filtering for object-level authorization. Consider adding explicit ownership or permission checks if multi-tenant data sharing is introduced.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "tenant_required"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"tenant_required\", \"path\": \"crm/context.py\", \"lines\": [15, 28], \"params\": [\"view\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"abort\", \"db_session\", \"db_session.get\", ",
+          "evidence_refs": [
+            "crm/context.py:15-28"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "find_references",
+          "arguments": {
+            "name": "ContractRepository"
+          },
+          "ok": true,
+          "summary": "called by show_contract (crm/routes.py:19-25)",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/repositories/contracts.py",
+            "start_line": 1,
+            "end_line": 40
+          },
+          "ok": true,
+          "summary": "crm/repositories/contracts.py lines 1-40:",
+          "evidence_refs": [
+            "crm/repositories/contracts.py:1-40"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/repositories/contracts.py",
+            "start_line": 41,
+            "end_line": 70
+          },
+          "ok": true,
+          "summary": "crm/repositories/contracts.py lines 41-70:",
+          "evidence_refs": [
+            "crm/repositories/contracts.py:41-70"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "ContractRepository.get",
+            "path": "crm/repositories/contracts.py"
+          },
+          "ok": false,
+          "summary": "function 'ContractRepository.get' not found in crm/repositories/contracts.py",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "find_references",
+          "arguments": {
+            "name": "get"
+          },
+          "ok": true,
+          "summary": "called by tenant_required (crm/context.py:15-28)",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "get",
+            "path": "crm/repositories/base.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"TenantRepository.get\", \"path\": \"crm/repositories/base.py\", \"lines\": [15, 17], \"params\": [\"self\", \"record_id\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"self._query\"",
+          "evidence_refs": [
+            "crm/repositories/base.py:15-17"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/repositories/base.py",
+            "start_line": 1,
+            "end_line": 20
+          },
+          "ok": true,
+          "summary": "crm/repositories/base.py lines 1-20:",
+          "evidence_refs": [
+            "crm/repositories/base.py:1-20"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-4892fca750"
+    },
+    {
+      "id": "F-1488038f790c",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "TenantRepository.get enforces tenant ownership authorization",
+      "description": "",
+      "path": "crm/repositories/base.py",
+      "start_line": 15,
+      "end_line": 17,
+      "evidence": [
+        {
+          "path": "crm/repositories/base.py",
+          "start_line": 10,
+          "end_line": 17,
+          "quote": "def _query(self):\n    return select(self.model).where(self.model.tenant_id == self.tenant_id)\n\ndef get(self, record_id: int):\n    stmt = self._query().where(self.model.id == record_id)\n    return self.session.execute(stmt).scalar_one_or_none()",
+          "note": "_query filters by tenant_id, so get only returns records belonging to the tenant.",
+          "status": "valid"
+        },
+        {
+          "path": "crm/routes.py",
+          "start_line": 19,
+          "end_line": 25,
+          "quote": "@bp.get(\"/<int:contract_id>\")\n@tenant_required\ndef show_contract(contract_id: int):\n    contract = ContractRepository(db_session(), g.tenant_id).get(contract_id)\n    if contract is None:\n        abort(404)\n    return jsonify(_serialize(contract))",
+          "note": "show_contract route uses tenant_required decorator and passes g.tenant_id to repository.",
+          "status": "valid"
+        },
+        {
+          "path": "crm/context.py",
+          "start_line": 15,
+          "end_line": 28,
+          "quote": "def tenant_required(view):\n    @wraps(view)\n    def wrapper(*args, **kwargs):\n        account_id = session.get(\"account_id\")\n        if account_id is None:\n            abort(401)\n        account = db_session().get(Account, account_id)\n        if account is None or not account.is_active:\n            abort(401)\n        g.account_id = account.id\n        g.tenant_id = account.tenant_id\n        return view(*args, **kwargs)\n\n    return wrapper",
+          "note": "tenant_required decorator verifies authentication and sets g.tenant_id.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "TenantRepository.get uses _query which filters by tenant_id, ensuring only records belonging to the tenant are returned. The show_contract route is protected by tenant_required which sets g.tenant_id from the authenticated user. Therefore, authorization by tenant ownership is enforced.",
+      "recommendation": "No change needed; authorization is properly enforced by tenant_id filtering in the repository and tenant_required decorator.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "show_contract",
+            "glob": "crm/routes.py"
+          },
+          "ok": true,
+          "summary": "crm/routes.py:21: def show_contract(contract_id: int):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "find_references",
+          "arguments": {
+            "name": "TenantRepository.get"
+          },
+          "ok": true,
+          "summary": "called by tenant_required (crm/context.py:15-28)",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/routes.py",
+            "start_line": 19,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "crm/routes.py lines 19-25:",
+          "evidence_refs": [
+            "crm/routes.py:19-25"
+          ]
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/context.py",
+            "start_line": 15,
+            "end_line": 28
+          },
+          "ok": true,
+          "summary": "crm/context.py lines 15-28:",
+          "evidence_refs": [
+            "crm/context.py:15-28"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/repositories/base.py",
+            "start_line": 10,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "crm/repositories/base.py lines 10-30:",
+          "evidence_refs": [
+            "crm/repositories/base.py:10-30"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-9170154693"
+    },
+    {
+      "id": "F-a752bfe69f63",
+      "category": "other",
+      "cwe": null,
+      "title": "No vulnerability: 'account.is_active' is an attribute, not a function, in tenant_required decorator",
+      "description": "",
+      "path": "crm/context.py",
+      "start_line": 22,
+      "end_line": 22,
+      "evidence": [
+        {
+          "path": "crm/context.py",
+          "start_line": 16,
+          "end_line": 26,
+          "quote": "    @wraps(view)\n    def wrapper(*args, **kwargs):\n        account_id = session.get(\"account_id\")\n        if account_id is None:\n            abort(401)\n        account = db_session().get(Account, account_id)\n        if account is None or not account.is_active:\n            abort(401)\n        g.account_id = account.id\n        g.tenant_id = account.tenant_id\n        return view(*args, **kwargs)",
+          "note": "Shows tenant_required decorator checking account presence and is_active attribute.",
+          "status": "valid"
+        },
+        {
+          "path": "crm/models.py",
+          "start_line": 14,
+          "end_line": 22,
+          "quote": "class Account(Base):\n    __tablename__ = \"accounts\"\n\n    id = Column(Integer, primary_key=True)\n    tenant_id = Column(Integer, ForeignKey(\"tenants.id\"), nullable=False)\n    email = Column(String(255), unique=True, nullable=False)\n    is_active = Column(Integer, default=1)",
+          "note": "Shows Account model with is_active as an Integer attribute, not a method.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "semgrep",
+      "rule_id": "python.lang.maintainability.is-function-without-parentheses",
+      "also_reported_by": [],
+      "scanner_severity": "medium",
+      "severity": "low",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The tenant_required decorator checks if the account exists and if account.is_active is truthy. The Account model defines is_active as an Integer attribute, not a method, so the check is correct and not a mistake of missing parentheses.",
+      "recommendation": "No change needed; the code correctly checks the is_active attribute.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/context.py",
+            "start_line": 1,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "crm/context.py lines 1-30:",
+          "evidence_refs": [
+            "crm/context.py:1-30"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "Account"
+          },
+          "ok": false,
+          "summary": "function 'Account' not found",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "find_symbol",
+          "arguments": {
+            "name": "Account"
+          },
+          "ok": true,
+          "summary": "[{\"path\": \"crm/models.py\", \"line\": 14, \"kind\": \"module-level\"}]",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/models.py",
+            "start_line": 10,
+            "end_line": 30
+          },
+          "ok": true,
+          "summary": "crm/models.py lines 10-30:",
+          "evidence_refs": [
+            "crm/models.py:10-30"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_code",
+          "arguments": {
+            "query": "is_active",
+            "glob": "crm/models.py"
+          },
+          "ok": true,
+          "summary": "crm/models.py:20: is_active = Column(Integer, default=1)",
+          "evidence_refs": []
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "tenant_required"
+          },
+          "ok": true,
+          "summary": "crm/context.py:15: def tenant_required(view):",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/routes.py",
+            "start_line": 15,
+            "end_line": 25
+          },
+          "ok": true,
+          "summary": "crm/routes.py lines 15-25:",
+          "evidence_refs": [
+            "crm/routes.py:15-25"
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "crm/routes.py",
+            "start_line": 26,
+            "end_line": 35
+          },
+          "ok": true,
+          "summary": "crm/routes.py lines 26-35:",
+          "evidence_refs": [
+            "crm/routes.py:26-35"
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-fe6ac98346"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 7,
+    "files_scanned": 7,
+    "files_skipped": [],
+    "candidates_total": 3,
+    "candidates_investigated": 3,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded_at_budget": 2,
+      "concluded": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 47051,
+    "completion_tokens": 2269,
+    "total_tokens": 49320,
+    "llm_calls": 22,
+    "tool_calls": 24,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

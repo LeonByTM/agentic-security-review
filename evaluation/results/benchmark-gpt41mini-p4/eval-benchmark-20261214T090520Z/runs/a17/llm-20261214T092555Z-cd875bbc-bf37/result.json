@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "run_id": "llm-20261214T092555Z-cd875bbc-bf37",
+  "mode": "llm",
+  "status": "completed",
+  "status_detail": "fixed context fully included",
+  "snapshot": {
+    "snapshot_id": "cd875bbc5bc36e08",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/cd875bbc5bc36e08/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/a17",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "0c8e3a82b61b9df2c71bcaea5310a69ac8a381a549036aa580cebf097cb48508",
+    "created_at": "2026-12-14T09:25:29+00:00",
+    "python_files": [
+      "projects/__init__.py",
+      "projects/models.py",
+      "projects/queries.py",
+      "projects/routes.py",
+      "projects/services.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1983,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 5,
+    "python_file_count": 5,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T09:25:49+00:00",
+  "finished_at": "2026-12-14T09:25:55+00:00",
+  "elapsed_s": 5.657,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": true,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [],
+  "findings": [
+    {
+      "id": "F-dc7654ad04b0",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Missing authorization check for project archiving",
+      "description": "",
+      "path": "projects/routes.py",
+      "start_line": 9,
+      "end_line": 13,
+      "evidence": [
+        {
+          "path": "projects/routes.py",
+          "start_line": 9,
+          "end_line": 13,
+          "quote": "@bp.post(\"/projects/<int:project_id>/archive\")\n@login_required\ndef archive(project_id: int):\n    project = services.archive_project(project_id)\n    return jsonify(id=project.id, archived_at=project.archived_at.isoformat())",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "projects/services.py",
+          "start_line": 10,
+          "end_line": 16,
+          "quote": "def archive_project(project_id: int) -> Project:\n    project = manageable_projects(current_user).filter(Project.id == project_id).first()\n    if project is None:\n        abort(404)\n    project.archived_at = datetime.now(timezone.utc)\n    db.session.commit()\n    return project",
+          "note": "",
+          "status": "valid"
+        }
+      ],
+      "related_files": [
+        "projects/queries.py"
+      ],
+      "source": "llm_review",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "impact": "An authenticated user can only archive projects they manage (owner or maintainer) or if they are admin. The code uses manageable_projects(current_user) to filter projects the user can manage, preventing unauthorized archiving.",
+      "rationale": "The archive_project function queries manageable_projects(current_user) filtered by project_id, returning None and aborting if the project is not manageable by the current user. This enforces authorization on the project object before archiving.",
+      "recommendation": "No change needed; authorization is enforced by manageable_projects filtering in services.archive_project.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "Assumes manageable_projects correctly implements authorization logic and current_user is reliable.",
+      "evidence_status": "valid",
+      "trace": [],
+      "candidate_id": null
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 5,
+    "files_scanned": 5,
+    "files_skipped": [],
+    "candidates_total": 0,
+    "candidates_investigated": 0,
+    "candidates_skipped": 0,
+    "context_files": [
+      "projects/__init__.py",
+      "projects/models.py",
+      "projects/queries.py",
+      "projects/routes.py",
+      "projects/services.py"
+    ],
+    "context_truncated": false,
+    "stop_reasons": {}
+  },
+  "usage": {
+    "prompt_tokens": 1300,
+    "completion_tokens": 389,
+    "total_tokens": 1689,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

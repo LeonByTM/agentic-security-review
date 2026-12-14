@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "run_id": "combined-20261214T111315Z-d2ce0e48-99a4",
+  "mode": "combined",
+  "status": "completed",
+  "status_detail": "2 candidates investigated (scanner output reused from an earlier run on this snapshot)",
+  "snapshot": {
+    "snapshot_id": "d2ce0e488f3b5a2e",
+    "root": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d2ce0e488f3b5a2e/src",
+    "source_kind": "local",
+    "source": "/Users/kushtrimbytyqi/Desktop/agentic-security-project/evaluation/benchmark/cases/p18",
+    "ref": null,
+    "commit": null,
+    "dirty": null,
+    "content_hash": "d2be68505e10b3f6db9006d0c885ab9d894cf1e69e7744dcd65b04f3a512b87d",
+    "created_at": "2026-12-14T09:55:29+00:00",
+    "python_files": [
+      "courses/__init__.py",
+      "courses/api.py",
+      "courses/archive_guard.py",
+      "courses/importer.py"
+    ],
+    "skipped": [],
+    "changed_files": null,
+    "pr_number": null,
+    "total_bytes": 1381,
+    "head_sha": null,
+    "base_sha": null,
+    "pr_hunks": null,
+    "pr_scope_status": "n/a",
+    "pr_scope_detail": "",
+    "file_count": 4,
+    "python_file_count": 4,
+    "skipped_count": 0
+  },
+  "started_at": "2026-12-14T11:12:55+00:00",
+  "finished_at": "2026-12-14T11:13:15+00:00",
+  "elapsed_s": 20.539,
+  "config": {
+    "provider": "openai_compatible",
+    "base_url_host": "api.openai.com",
+    "model_name": "gpt-4.1-mini",
+    "allow_paid_api": true,
+    "endpoint_is_free": false,
+    "semgrep_configs": [],
+    "custom_semgrep_rules": false,
+    "temperature": 0.0,
+    "limits": {
+      "max_files": 400,
+      "max_file_bytes": 200000,
+      "max_total_bytes": 5000000,
+      "max_read_lines": 200,
+      "max_tool_output_chars": 6000,
+      "max_search_results": 40,
+      "scanner_timeout_s": 400,
+      "llm_timeout_s": 120,
+      "max_candidates": 12,
+      "max_tool_calls_per_candidate": 8,
+      "max_total_tool_calls": 80,
+      "max_llm_context_chars": 60000,
+      "max_total_tokens": 400000
+    },
+    "prompt_version": "2026-12-13.4"
+  },
+  "model": {
+    "provider": "openai_compatible",
+    "model": "gpt-4.1-mini",
+    "endpoint_host": "api.openai.com",
+    "endpoint_is_free": false,
+    "gate": "remote endpoint explicitly allowed",
+    "illustrative": false
+  },
+  "scanners": [
+    {
+      "tool": "bandit",
+      "label": "stock",
+      "version": "bandit 1.9.4",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/bandit",
+        "-r",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d2ce0e488f3b5a2e/src",
+        "-f",
+        "json",
+        "-q"
+      ],
+      "configs": [],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 0.236,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p18/raw-scanner-c3e60d/bandit.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    },
+    {
+      "tool": "semgrep",
+      "label": "stock",
+      "version": "1.182.1",
+      "command": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.venv/bin/semgrep",
+        "scan",
+        "--json",
+        "--metrics=off",
+        "--disable-version-check",
+        "--quiet",
+        "--timeout",
+        "30",
+        "--max-target-bytes",
+        "200000",
+        "--config",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python",
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.devstate/snapshots/d2ce0e488f3b5a2e/src"
+      ],
+      "configs": [
+        "/Users/kushtrimbytyqi/Desktop/agentic-security-project/.cache/semgrep-rules/python"
+      ],
+      "ok": true,
+      "error": null,
+      "elapsed_s": 21.037,
+      "raw_result_count": 0,
+      "raw_output_file": "evaluation/results/benchmark-primary-stock/eval-benchmark-20261214T102400Z/runs/p18/raw-scanner-c3e60d/semgrep-stock.json",
+      "scanned_paths": 4,
+      "parse_errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-620dca4f57d1",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "title": "Path traversal mitigated by canonicalization and containment check in member_target",
+      "description": "",
+      "path": "courses/importer.py",
+      "start_line": 14,
+      "end_line": 14,
+      "evidence": [
+        {
+          "path": "courses/importer.py",
+          "start_line": 14,
+          "end_line": 22,
+          "quote": "14: with zipfile.ZipFile(fileobj) as zf:\n15:     for info in zf.infolist():\n16:         if info.is_dir():\n17:             continue\n18:         target = member_target(dest, info.filename)\n19:         target.parent.mkdir(parents=True, exist_ok=True)\n20:         with zf.open(info) as src, open(target, \"wb\") as out:\n21:             shutil.copyfileobj(src, out)\n22:         written.append(info.filename)",
+          "note": "",
+          "status": "valid"
+        },
+        {
+          "path": "courses/archive_guard.py",
+          "start_line": 8,
+          "end_line": 13,
+          "quote": "8: def member_target(dest: Path, member_name: str) -> Path:\n9:     root = dest.resolve()\n10:     target = (root / member_name).resolve()\n11:     if target == root or not target.is_relative_to(root):\n12:         raise MemberRejected(member_name)\n13:     return target",
+          "note": "This function resolves the target path and checks it is within the destination directory, raising an exception if not.",
+          "status": "valid"
+        },
+        {
+          "path": "courses/api.py",
+          "start_line": 8,
+          "end_line": 11,
+          "quote": "8: @app.post(\"/courses/{course_id}/package\")\n9: async def upload_package(course_id: int, package: UploadFile = File(...)):\n10:     files = import_course_package(course_id, package.file)\n11:     return {\"course_id\": course_id, \"files\": files}",
+          "note": "The route handler calls import_course_package with the uploaded file.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "medium",
+      "confidence": "high",
+      "status": "dismissed",
+      "impact": "",
+      "rationale": "The import_course_package function extracts files from a zip archive uploaded via the upload_package route. The extraction path is determined by member_target, which canonicalizes the path and enforces that it is within the intended destination directory, preventing path traversal attacks.",
+      "recommendation": "Ensure member_target is thoroughly tested to handle edge cases of path traversal attempts, such as symlinks or unusual unicode characters.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "courses/importer.py",
+            "start_line": 1,
+            "end_line": 9
+          },
+          "ok": true,
+          "summary": "courses/importer.py lines 1-9:",
+          "evidence_refs": [
+            "courses/importer.py:1-9"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "find_references",
+          "arguments": {
+            "name": "member_target"
+          },
+          "ok": true,
+          "summary": "called by import_course_package (courses/importer.py:10-23)",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "upload_package",
+            "glob": "courses/api.py"
+          },
+          "ok": true,
+          "summary": "courses/api.py:9: async def upload_package(course_id: int, package: UploadFile = File(...)):",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "member_target",
+            "path": "courses/archive_guard.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"member_target\", \"path\": \"courses/archive_guard.py\", \"lines\": [8, 13], \"params\": [\"dest\", \"member_name\"], \"decorators\": [], \"is_route\": false, \"route\": null, \"calls\": [\"MemberRejected\", \"",
+          "evidence_refs": [
+            "courses/archive_guard.py:8-13"
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "inspect_function",
+          "arguments": {
+            "name": "upload_package",
+            "path": "courses/api.py"
+          },
+          "ok": true,
+          "summary": "{\"qualname\": \"upload_package\", \"path\": \"courses/api.py\", \"lines\": [8, 11], \"params\": [\"course_id\", \"package\"], \"decorators\": [\"app.post(\\\"/courses/{course_id}/package\\\")\"], \"is_route\": true, \"route\": ",
+          "evidence_refs": [
+            "courses/api.py:8-11"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "dismissed"
+          },
+          "ok": true,
+          "summary": "conclusion submitted",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-d1a86632e2"
+    },
+    {
+      "id": "F-8406b0ea4229",
+      "category": "missing_object_authorization",
+      "cwe": "CWE-639",
+      "title": "Uncertain if upload_package route properly authorizes access to course resource",
+      "description": "",
+      "path": "courses/importer.py",
+      "start_line": 10,
+      "end_line": 23,
+      "evidence": [
+        {
+          "path": "courses/importer.py",
+          "start_line": 10,
+          "end_line": 23,
+          "quote": "def import_course_package(course_id: int, fileobj) -> list[str]:\n    dest = CONTENT_ROOT / str(course_id)\n    dest.mkdir(parents=True, exist_ok=True)\n    written = []\n    with zipfile.ZipFile(fileobj) as zf:\n        for info in zf.infolist():\n            if info.is_dir():\n                continue\n            target = member_target(dest, info.filename)\n            target.parent.mkdir(parents=True, exist_ok=True)\n            with zf.open(info) as src, open(target, \"wb\") as out:\n                shutil.copyfileobj(src, out)\n            written.append(info.filename)\n    return written",
+          "note": "This function writes files to a directory named after course_id without any authorization checks here.",
+          "status": "valid"
+        },
+        {
+          "path": "courses/api.py",
+          "start_line": 8,
+          "end_line": 11,
+          "quote": "@app.post(\"/courses/{course_id}/package\")\nasync def upload_package(course_id: int, package: UploadFile = File(...)):\n    files = import_course_package(course_id, package.file)\n    return {\"course_id\": course_id, \"files\": files}",
+          "note": "The route handler calls import_course_package directly with course_id from the URL without any visible authorization checks.",
+          "status": "valid"
+        }
+      ],
+      "related_files": [],
+      "source": "agent_discovery",
+      "rule_id": null,
+      "also_reported_by": [],
+      "scanner_severity": null,
+      "severity": "high",
+      "confidence": "medium",
+      "status": "uncertain",
+      "impact": "",
+      "rationale": "The import_course_package function writes files to a course-specific directory based on course_id. The upload_package route handler calls this function directly with course_id from the URL path parameter. There are no visible authorization or ownership checks in the route handler or the import function. No authentication or authorization decorators or middleware are visible in the provided code. Without further context, it is uncertain whether access control is enforced elsewhere (e.g., middleware, dependencies, or external modules).",
+      "recommendation": "Ensure that the upload_package route enforces proper authorization to verify that the authenticated user has permission to upload packages for the specified course_id. This could be done via decorators, dependency injection, or explicit checks before calling import_course_package.",
+      "patch": null,
+      "verification_status": "not_applicable",
+      "limitations": "No evidence of authentication or authorization checks was found in the provided files. It is possible that such checks exist in middleware, dependencies, or other parts of the application not included in the snapshot.",
+      "evidence_status": "valid",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_code",
+          "arguments": {
+            "query": "upload_package",
+            "glob": "courses/api.py"
+          },
+          "ok": true,
+          "summary": "courses/api.py:9: async def upload_package(course_id: int, package: UploadFile = File(...)):",
+          "evidence_refs": []
+        },
+        {
+          "step": 2,
+          "tool": "search_code",
+          "arguments": {
+            "query": "import_course_package",
+            "glob": "courses/api.py"
+          },
+          "ok": true,
+          "summary": "courses/api.py:3: from .importer import import_course_package",
+          "evidence_refs": []
+        },
+        {
+          "step": 3,
+          "tool": "search_code",
+          "arguments": {
+            "query": "import_course_package"
+          },
+          "ok": true,
+          "summary": "courses/api.py:3: from .importer import import_course_package",
+          "evidence_refs": []
+        },
+        {
+          "step": 4,
+          "tool": "find_references",
+          "arguments": {
+            "name": "import_course_package"
+          },
+          "ok": true,
+          "summary": "called by upload_package (courses/api.py:8-11)",
+          "evidence_refs": []
+        },
+        {
+          "step": 5,
+          "tool": "read_file_range",
+          "arguments": {
+            "path": "courses/api.py",
+            "start_line": 5,
+            "end_line": 15
+          },
+          "ok": true,
+          "summary": "courses/api.py lines 5-15:",
+          "evidence_refs": [
+            "courses/api.py:5-15"
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "search_code",
+          "arguments": {
+            "query": "upload_package",
+            "glob": "courses/api.py"
+          },
+          "ok": true,
+          "summary": "courses/api.py:9: async def upload_package(course_id: int, package: UploadFile = File(...)):",
+          "evidence_refs": []
+        },
+        {
+          "step": 7,
+          "tool": "search_code",
+          "arguments": {
+            "query": "auth",
+            "glob": "courses/api.py"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 8,
+          "tool": "search_code",
+          "arguments": {
+            "query": "auth",
+            "glob": "courses/*"
+          },
+          "ok": true,
+          "summary": "no matches",
+          "evidence_refs": []
+        },
+        {
+          "step": 9,
+          "tool": "submit_conclusion",
+          "arguments": {
+            "status": "uncertain"
+          },
+          "ok": true,
+          "summary": "conclusion submitted at tool budget",
+          "evidence_refs": []
+        }
+      ],
+      "candidate_id": "C-9b2597f6ea"
+    }
+  ],
+  "rejected_findings": [],
+  "coverage": {
+    "files_in_scope": 4,
+    "files_scanned": 4,
+    "files_skipped": [],
+    "candidates_total": 2,
+    "candidates_investigated": 2,
+    "candidates_skipped": 0,
+    "context_files": [],
+    "context_truncated": false,
+    "stop_reasons": {
+      "concluded": 1,
+      "concluded_at_budget": 1
+    }
+  },
+  "usage": {
+    "prompt_tokens": 18486,
+    "completion_tokens": 1358,
+    "total_tokens": 19844,
+    "llm_calls": 9,
+    "tool_calls": 15,
+    "cost_usd": null,
+    "cost_kind": "unknown"
+  },
+  "errors": [],
+  "illustrative": false
+}

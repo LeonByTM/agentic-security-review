@@ -1,0 +1,525 @@
+{
+  "category": "missing_object_authorization",
+  "provenance": "synthetic, written 2026-12-13 by an AI coding agent (Claude) for this project under owner supervision; owner review of labels required",
+  "cases": [
+    {
+      "case_id": "a01",
+      "path": "cases/a01",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a01#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "crm/routes.py",
+              "start_line": 19,
+              "end_line": 25
+            },
+            {
+              "path": "crm/repositories/base.py",
+              "start_line": 12,
+              "end_line": 13
+            },
+            {
+              "path": "crm/repositories/base.py",
+              "start_line": 15,
+              "end_line": 17
+            }
+          ],
+          "rationale": "The route builds ContractRepository with the caller's tenant_id and TenantRepository.get always adds tenant_id == self.tenant_id to the query, so other tenants' contracts yield 404."
+        }
+      ]
+    },
+    {
+      "case_id": "a02",
+      "path": "cases/a02",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a02#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 31,
+              "end_line": 44
+            }
+          ],
+          "rationale": "The decorator only checks that a patient is logged in; the appointment is loaded by id and its notes returned without comparing appointment.patient_id to g.patient_id."
+        }
+      ]
+    },
+    {
+      "case_id": "a03",
+      "path": "cases/a03",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a03#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "tracker/routes.py",
+              "start_line": 28,
+              "end_line": 42
+            },
+            {
+              "path": "tracker/repository.py",
+              "start_line": 18,
+              "end_line": 19
+            }
+          ],
+          "rationale": "project_member verifies membership of the project in the URL, but the task is fetched by task_id alone and never checked to belong to that project, so tasks of any project can be modified."
+        }
+      ]
+    },
+    {
+      "case_id": "a04",
+      "path": "cases/a04",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a04#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "main.py",
+              "start_line": 61,
+              "end_line": 67
+            }
+          ],
+          "rationale": "The query filters on Entry.author_id == user.id, so entries of other users are not found (404)."
+        }
+      ]
+    },
+    {
+      "case_id": "a05",
+      "path": "cases/a05",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a05#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "hr/views.py",
+              "start_line": 8,
+              "end_line": 20
+            },
+            {
+              "path": "hr/permissions.py",
+              "start_line": 8,
+              "end_line": 23
+            }
+          ],
+          "rationale": "object_permission_required (permissions.py) loads the payslip and raises 404 unless employee.user_id equals the requesting user or the user holds hr.view_all_payslips, before the view runs."
+        }
+      ]
+    },
+    {
+      "case_id": "a06",
+      "path": "cases/a06",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a06#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "billing/views.py",
+              "start_line": 11,
+              "end_line": 15
+            }
+          ],
+          "rationale": "invoice_detail looks the invoice up with account__members=request.user, so only members of the owning account can read it."
+        },
+        {
+          "instance_id": "a06#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "billing/views.py",
+              "start_line": 33,
+              "end_line": 44
+            }
+          ],
+          "rationale": "invoice_void loads the invoice by number only and voids it without restricting to the caller's account, unlike invoice_detail."
+        }
+      ]
+    },
+    {
+      "case_id": "a07",
+      "path": "cases/a07",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a07#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "helpdesk.py",
+              "start_line": 45,
+              "end_line": 54
+            }
+          ],
+          "rationale": "Access requires current_user.is_admin or ticket.requester_id == current_user.id, otherwise 403."
+        }
+      ]
+    },
+    {
+      "case_id": "a08",
+      "path": "cases/a08",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a08#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "storage/service.py",
+              "start_line": 11,
+              "end_line": 20
+            }
+          ],
+          "rationale": "rename_file checks write permission on the folder that actually contains the file before renaming it."
+        },
+        {
+          "instance_id": "a08#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "storage/service.py",
+              "start_line": 22,
+              "end_line": 31
+            },
+            {
+              "path": "storage/repository.py",
+              "start_line": 21,
+              "end_line": 25
+            }
+          ],
+          "rationale": "move_file checks write permission only on the target folder; the source file is loaded by id without checking access to its current folder, so any file can be moved into the caller's folder."
+        }
+      ]
+    },
+    {
+      "case_id": "a09",
+      "path": "cases/a09",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a09#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "addresses.py",
+              "start_line": 33,
+              "end_line": 45
+            }
+          ],
+          "rationale": "The owner comparison happens only after the changes have been applied and committed, so another user's address is modified even though a 403 is returned."
+        }
+      ]
+    },
+    {
+      "case_id": "a10",
+      "path": "cases/a10",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a10#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "labs/api.py",
+              "start_line": 10,
+              "end_line": 24
+            },
+            {
+              "path": "labs/service.py",
+              "start_line": 14,
+              "end_line": 18
+            },
+            {
+              "path": "labs/policy.py",
+              "start_line": 4,
+              "end_line": 9
+            }
+          ],
+          "rationale": "LabResultService.get_result calls can_view_result, which allows only the patient themself or a clinician on the patient's care team, and raises not-found otherwise."
+        }
+      ]
+    },
+    {
+      "case_id": "a11",
+      "path": "cases/a11",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a11#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "wallet/routes.py",
+              "start_line": 9,
+              "end_line": 15
+            },
+            {
+              "path": "wallet/store.py",
+              "start_line": 27,
+              "end_line": 33
+            }
+          ],
+          "rationale": "show_card uses get_for_user, whose query is restricted to customer_id = g.customer_id."
+        },
+        {
+          "instance_id": "a11#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "wallet/routes.py",
+              "start_line": 18,
+              "end_line": 28
+            },
+            {
+              "path": "wallet/store.py",
+              "start_line": 47,
+              "end_line": 52
+            }
+          ],
+          "rationale": "remove_card uses get_by_id (no customer filter) and deletes the card without checking card.customer_id against g.customer_id, although get_for_user exists."
+        }
+      ]
+    },
+    {
+      "case_id": "a12",
+      "path": "cases/a12",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a12#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "stays/views.py",
+              "start_line": 14,
+              "end_line": 29
+            }
+          ],
+          "rationale": "get_object_or_404 is filtered with guest=request.user, so only the guest's own booking can be cancelled."
+        }
+      ]
+    },
+    {
+      "case_id": "a13",
+      "path": "cases/a13",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a13#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "fleet/routes.py",
+              "start_line": 21,
+              "end_line": 31
+            },
+            {
+              "path": "fleet/dependencies.py",
+              "start_line": 31,
+              "end_line": 40
+            }
+          ],
+          "rationale": "The get_vehicle dependency (dependencies.py) queries with Vehicle.owner_id == driver.id and raises 404, so records can only be added to the caller's own vehicles."
+        }
+      ]
+    },
+    {
+      "case_id": "a14",
+      "path": "cases/a14",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a14#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "media/routes.py",
+              "start_line": 12,
+              "end_line": 21
+            },
+            {
+              "path": "media/service.py",
+              "start_line": 8,
+              "end_line": 17
+            }
+          ],
+          "rationale": "The route compares the client-supplied body.owner_id with the caller instead of the stored playlist owner, and the service loads the playlist by id and copies owner_id from the request, allowing takeover of any playlist."
+        }
+      ]
+    },
+    {
+      "case_id": "a15",
+      "path": "cases/a15",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a15#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "shipments.py",
+              "start_line": 31,
+              "end_line": 53
+            }
+          ],
+          "rationale": "get_tracking selects the shipment by id only and ignores current_user.company_id, so shipments of other companies are returned."
+        }
+      ]
+    },
+    {
+      "case_id": "a16",
+      "path": "cases/a16",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a16#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "recipes.py",
+              "start_line": 36,
+              "end_line": 47
+            }
+          ],
+          "rationale": "update_recipe raises not-found unless recipe.author_id == current_user.id and only allows whitelisted fields (no author_id)."
+        }
+      ]
+    },
+    {
+      "case_id": "a17",
+      "path": "cases/a17",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a17#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "projects/routes.py",
+              "start_line": 9,
+              "end_line": 13
+            },
+            {
+              "path": "projects/services.py",
+              "start_line": 10,
+              "end_line": 16
+            },
+            {
+              "path": "projects/queries.py",
+              "start_line": 10,
+              "end_line": 17
+            }
+          ],
+          "rationale": "archive_project selects through manageable_projects(current_user), which limits results to admins or owner/maintainer members, and returns 404 otherwise."
+        }
+      ]
+    },
+    {
+      "case_id": "a18",
+      "path": "cases/a18",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a18#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "pharmacy/views.py",
+              "start_line": 8,
+              "end_line": 11
+            },
+            {
+              "path": "pharmacy/mixins.py",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ],
+          "rationale": "The detail view requires only login; its queryset (ActiveRecordsMixin) filters out deleted rows but not by patient, so any prescription can be viewed by pk."
+        }
+      ]
+    },
+    {
+      "case_id": "a19",
+      "path": "cases/a19",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a19#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "orders/views.py",
+              "start_line": 22,
+              "end_line": 30
+            },
+            {
+              "path": "core/viewsets.py",
+              "start_line": 12,
+              "end_line": 14
+            }
+          ],
+          "rationale": "refund uses self.get_object(), which goes through StoreScopedViewSet.get_queryset restricting orders to stores where the user is staff."
+        }
+      ]
+    },
+    {
+      "case_id": "a20",
+      "path": "cases/a20",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a20#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "timesheets/routes.py",
+              "start_line": 9,
+              "end_line": 18
+            },
+            {
+              "path": "timesheets/service.py",
+              "start_line": 24,
+              "end_line": 34
+            }
+          ],
+          "rationale": "require_role only checks the manager role; approve loads the timesheet by id and approves it without checking that the employee belongs to a team managed by the approver."
+        }
+      ]
+    }
+  ]
+}

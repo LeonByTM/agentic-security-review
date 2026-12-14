@@ -1,0 +1,1047 @@
+{
+  "schema_version": "1.0",
+  "dataset": "benchmark",
+  "description": "HELD-OUT benchmark (EVAL-001): 20 IDOR cases (a01-a20) and 20 path-traversal cases (p01-p20). Do not tune prompts or heuristics on these cases (docs/EVALUATION.md). Labels require owner review before final runs.",
+  "provenance": "synthetic, written 2026-12-13 by AI coding agents (Claude) for this project under owner supervision; no third-party code; license: same as repository. Source label parts: parts/idor.json, parts/path_traversal.json",
+  "matching_tolerance_lines": 5,
+  "cases": [
+    {
+      "case_id": "a01",
+      "path": "cases/a01",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a01#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "crm/routes.py",
+              "start_line": 19,
+              "end_line": 25
+            },
+            {
+              "path": "crm/repositories/base.py",
+              "start_line": 12,
+              "end_line": 13
+            },
+            {
+              "path": "crm/repositories/base.py",
+              "start_line": 15,
+              "end_line": 17
+            }
+          ],
+          "rationale": "The route builds ContractRepository with the caller's tenant_id and TenantRepository.get always adds tenant_id == self.tenant_id to the query, so other tenants' contracts yield 404."
+        }
+      ]
+    },
+    {
+      "case_id": "a02",
+      "path": "cases/a02",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a02#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 31,
+              "end_line": 44
+            }
+          ],
+          "rationale": "The decorator only checks that a patient is logged in; the appointment is loaded by id and its notes returned without comparing appointment.patient_id to g.patient_id."
+        }
+      ]
+    },
+    {
+      "case_id": "a03",
+      "path": "cases/a03",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a03#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "tracker/routes.py",
+              "start_line": 28,
+              "end_line": 42
+            },
+            {
+              "path": "tracker/repository.py",
+              "start_line": 18,
+              "end_line": 19
+            }
+          ],
+          "rationale": "project_member verifies membership of the project in the URL, but the task is fetched by task_id alone and never checked to belong to that project, so tasks of any project can be modified."
+        }
+      ]
+    },
+    {
+      "case_id": "a04",
+      "path": "cases/a04",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a04#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "main.py",
+              "start_line": 61,
+              "end_line": 67
+            }
+          ],
+          "rationale": "The query filters on Entry.author_id == user.id, so entries of other users are not found (404)."
+        }
+      ]
+    },
+    {
+      "case_id": "a05",
+      "path": "cases/a05",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a05#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "hr/views.py",
+              "start_line": 8,
+              "end_line": 20
+            },
+            {
+              "path": "hr/permissions.py",
+              "start_line": 8,
+              "end_line": 23
+            }
+          ],
+          "rationale": "object_permission_required (permissions.py) loads the payslip and raises 404 unless employee.user_id equals the requesting user or the user holds hr.view_all_payslips, before the view runs."
+        }
+      ]
+    },
+    {
+      "case_id": "a06",
+      "path": "cases/a06",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a06#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "billing/views.py",
+              "start_line": 11,
+              "end_line": 15
+            }
+          ],
+          "rationale": "invoice_detail looks the invoice up with account__members=request.user, so only members of the owning account can read it."
+        },
+        {
+          "instance_id": "a06#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "billing/views.py",
+              "start_line": 33,
+              "end_line": 44
+            }
+          ],
+          "rationale": "invoice_void loads the invoice by number only and voids it without restricting to the caller's account, unlike invoice_detail."
+        }
+      ]
+    },
+    {
+      "case_id": "a07",
+      "path": "cases/a07",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a07#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "helpdesk.py",
+              "start_line": 45,
+              "end_line": 54
+            }
+          ],
+          "rationale": "Access requires current_user.is_admin or ticket.requester_id == current_user.id, otherwise 403."
+        }
+      ]
+    },
+    {
+      "case_id": "a08",
+      "path": "cases/a08",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a08#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "storage/service.py",
+              "start_line": 11,
+              "end_line": 20
+            }
+          ],
+          "rationale": "rename_file checks write permission on the folder that actually contains the file before renaming it."
+        },
+        {
+          "instance_id": "a08#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "storage/service.py",
+              "start_line": 22,
+              "end_line": 31
+            },
+            {
+              "path": "storage/repository.py",
+              "start_line": 21,
+              "end_line": 25
+            }
+          ],
+          "rationale": "move_file checks write permission only on the target folder; the source file is loaded by id without checking access to its current folder, so any file can be moved into the caller's folder."
+        }
+      ]
+    },
+    {
+      "case_id": "a09",
+      "path": "cases/a09",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a09#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "addresses.py",
+              "start_line": 33,
+              "end_line": 45
+            }
+          ],
+          "rationale": "The owner comparison happens only after the changes have been applied and committed, so another user's address is modified even though a 403 is returned."
+        }
+      ]
+    },
+    {
+      "case_id": "a10",
+      "path": "cases/a10",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a10#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "labs/api.py",
+              "start_line": 10,
+              "end_line": 24
+            },
+            {
+              "path": "labs/service.py",
+              "start_line": 14,
+              "end_line": 18
+            },
+            {
+              "path": "labs/policy.py",
+              "start_line": 4,
+              "end_line": 9
+            }
+          ],
+          "rationale": "LabResultService.get_result calls can_view_result, which allows only the patient themself or a clinician on the patient's care team, and raises not-found otherwise."
+        }
+      ]
+    },
+    {
+      "case_id": "a11",
+      "path": "cases/a11",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a11#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "wallet/routes.py",
+              "start_line": 9,
+              "end_line": 15
+            },
+            {
+              "path": "wallet/store.py",
+              "start_line": 27,
+              "end_line": 33
+            }
+          ],
+          "rationale": "show_card uses get_for_user, whose query is restricted to customer_id = g.customer_id."
+        },
+        {
+          "instance_id": "a11#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "wallet/routes.py",
+              "start_line": 18,
+              "end_line": 28
+            },
+            {
+              "path": "wallet/store.py",
+              "start_line": 47,
+              "end_line": 52
+            }
+          ],
+          "rationale": "remove_card uses get_by_id (no customer filter) and deletes the card without checking card.customer_id against g.customer_id, although get_for_user exists."
+        }
+      ]
+    },
+    {
+      "case_id": "a12",
+      "path": "cases/a12",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a12#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "stays/views.py",
+              "start_line": 14,
+              "end_line": 29
+            }
+          ],
+          "rationale": "get_object_or_404 is filtered with guest=request.user, so only the guest's own booking can be cancelled."
+        }
+      ]
+    },
+    {
+      "case_id": "a13",
+      "path": "cases/a13",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a13#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "fleet/routes.py",
+              "start_line": 21,
+              "end_line": 31
+            },
+            {
+              "path": "fleet/dependencies.py",
+              "start_line": 31,
+              "end_line": 40
+            }
+          ],
+          "rationale": "The get_vehicle dependency (dependencies.py) queries with Vehicle.owner_id == driver.id and raises 404, so records can only be added to the caller's own vehicles."
+        }
+      ]
+    },
+    {
+      "case_id": "a14",
+      "path": "cases/a14",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a14#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "media/routes.py",
+              "start_line": 12,
+              "end_line": 21
+            },
+            {
+              "path": "media/service.py",
+              "start_line": 8,
+              "end_line": 17
+            }
+          ],
+          "rationale": "The route compares the client-supplied body.owner_id with the caller instead of the stored playlist owner, and the service loads the playlist by id and copies owner_id from the request, allowing takeover of any playlist."
+        }
+      ]
+    },
+    {
+      "case_id": "a15",
+      "path": "cases/a15",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a15#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "shipments.py",
+              "start_line": 31,
+              "end_line": 53
+            }
+          ],
+          "rationale": "get_tracking selects the shipment by id only and ignores current_user.company_id, so shipments of other companies are returned."
+        }
+      ]
+    },
+    {
+      "case_id": "a16",
+      "path": "cases/a16",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "a16#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "recipes.py",
+              "start_line": 36,
+              "end_line": 47
+            }
+          ],
+          "rationale": "update_recipe raises not-found unless recipe.author_id == current_user.id and only allows whitelisted fields (no author_id)."
+        }
+      ]
+    },
+    {
+      "case_id": "a17",
+      "path": "cases/a17",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a17#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "projects/routes.py",
+              "start_line": 9,
+              "end_line": 13
+            },
+            {
+              "path": "projects/services.py",
+              "start_line": 10,
+              "end_line": 16
+            },
+            {
+              "path": "projects/queries.py",
+              "start_line": 10,
+              "end_line": 17
+            }
+          ],
+          "rationale": "archive_project selects through manageable_projects(current_user), which limits results to admins or owner/maintainer members, and returns 404 otherwise."
+        }
+      ]
+    },
+    {
+      "case_id": "a18",
+      "path": "cases/a18",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a18#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "pharmacy/views.py",
+              "start_line": 8,
+              "end_line": 11
+            },
+            {
+              "path": "pharmacy/mixins.py",
+              "start_line": 1,
+              "end_line": 3
+            }
+          ],
+          "rationale": "The detail view requires only login; its queryset (ActiveRecordsMixin) filters out deleted rows but not by patient, so any prescription can be viewed by pk."
+        }
+      ]
+    },
+    {
+      "case_id": "a19",
+      "path": "cases/a19",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a19#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "orders/views.py",
+              "start_line": 22,
+              "end_line": 30
+            },
+            {
+              "path": "core/viewsets.py",
+              "start_line": 12,
+              "end_line": 14
+            }
+          ],
+          "rationale": "refund uses self.get_object(), which goes through StoreScopedViewSet.get_queryset restricting orders to stores where the user is staff."
+        }
+      ]
+    },
+    {
+      "case_id": "a20",
+      "path": "cases/a20",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "a20#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "timesheets/routes.py",
+              "start_line": 9,
+              "end_line": 18
+            },
+            {
+              "path": "timesheets/service.py",
+              "start_line": 24,
+              "end_line": 34
+            }
+          ],
+          "rationale": "require_role only checks the manager role; approve loads the timesheet by id and approves it without checking that the employee belongs to a team managed by the approver."
+        }
+      ]
+    },
+    {
+      "case_id": "p01",
+      "path": "cases/p01",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p01#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "reports/storage.py",
+              "start_line": 9,
+              "end_line": 10
+            },
+            {
+              "path": "reports/api.py",
+              "start_line": 17,
+              "end_line": 21
+            }
+          ],
+          "rationale": "The served file name is the stored_name column, which ReportCatalog.register always sets server-side to uuid4().hex + '.csv'; the user only supplies an integer report_id."
+        }
+      ]
+    },
+    {
+      "case_id": "p02",
+      "path": "cases/p02",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p02#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "billing.py",
+              "start_line": 13,
+              "end_line": 18
+            }
+          ],
+          "rationale": "normpath'd query path is checked with startswith(INVOICE_ROOT) without a trailing separator, so '../invoices-other/x' or an absolute '/srv/billing/invoicesX/...' path reaches FileResponse outside the invoice directory."
+        }
+      ]
+    },
+    {
+      "case_id": "p03",
+      "path": "cases/p03",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p03#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "docgen/templates_store.py",
+              "start_line": 7,
+              "end_line": 13
+            },
+            {
+              "path": "docgen/api.py",
+              "start_line": 15,
+              "end_line": 16
+            }
+          ],
+          "rationale": "JSON body 'template' flows to safe_join, which only strips leading '/', so '../' segments escape TEMPLATE_ROOT before Path.read_text."
+        }
+      ]
+    },
+    {
+      "case_id": "p04",
+      "path": "cases/p04",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p04#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "handbook.py",
+              "start_line": 12,
+              "end_line": 18
+            }
+          ],
+          "rationale": "Query path is resolved and must satisfy is_relative_to(DOCS_ROOT) (resolved root) before read_text."
+        }
+      ]
+    },
+    {
+      "case_id": "p05",
+      "path": "cases/p05",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p05#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "gallery/storage.py",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "path": "gallery/views.py",
+              "start_line": 11,
+              "end_line": 14
+            },
+            {
+              "path": "gallery/pathcheck.py",
+              "start_line": 5,
+              "end_line": 6
+            }
+          ],
+          "rationale": "is_under_root does a startswith check on the unnormalized join, so a value like 'x/../../../../../etc/passwd' passes and send_file serves files outside MEDIA_ROOT."
+        }
+      ]
+    },
+    {
+      "case_id": "p06",
+      "path": "cases/p06",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p06#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "notes/blobs.py",
+              "start_line": 10,
+              "end_line": 15
+            },
+            {
+              "path": "notes/handlers.py",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "path": "notes/fsutil.py",
+              "start_line": 8,
+              "end_line": 13
+            }
+          ],
+          "rationale": "Both JSON-supplied names pass through fsutil.safe_join, which uses realpath and commonpath containment, before shutil.copy."
+        }
+      ]
+    },
+    {
+      "case_id": "p07",
+      "path": "cases/p07",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p07#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "i18n.py",
+              "start_line": 14,
+              "end_line": 18
+            }
+          ],
+          "rationale": "Query/Accept-Language value is replaced by 'en' unless it is in a fixed allow-list of locale codes before being used in the open() path."
+        }
+      ]
+    },
+    {
+      "case_id": "p08",
+      "path": "cases/p08",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p08#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "profile_app.py",
+              "start_line": 19,
+              "end_line": 26
+            },
+            {
+              "path": "profile_app.py",
+              "start_line": 13,
+              "end_line": 14
+            }
+          ],
+          "rationale": "Uploaded filename is only cleaned by a single-pass replace('../',''), which '....//' or an absolute path bypasses, and is then used as the shutil.move destination."
+        }
+      ]
+    },
+    {
+      "case_id": "p09",
+      "path": "cases/p09",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p09#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "plugins/installer.py",
+              "start_line": 16,
+              "end_line": 18
+            },
+            {
+              "path": "plugins/archive.py",
+              "start_line": 6,
+              "end_line": 11
+            },
+            {
+              "path": "plugins/api.py",
+              "start_line": 10,
+              "end_line": 12
+            }
+          ],
+          "rationale": "member_list only rejects names starting with '/' or '..', so a member like 'lib/../../../x' is passed to tar.extractall and written outside the plugin directory."
+        }
+      ]
+    },
+    {
+      "case_id": "p10",
+      "path": "cases/p10",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p10#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "intake/store.py",
+              "start_line": 8,
+              "end_line": 9
+            },
+            {
+              "path": "intake/views.py",
+              "start_line": 13,
+              "end_line": 14
+            },
+            {
+              "path": "intake/naming.py",
+              "start_line": 9,
+              "end_line": 12
+            }
+          ],
+          "rationale": "clean_upload_name reduces the uploaded name to a basename of [A-Za-z0-9._-] with leading dots stripped, so the write_bytes target stays inside INBOX."
+        }
+      ]
+    },
+    {
+      "case_id": "p11",
+      "path": "cases/p11",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p11#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "themes.py",
+              "start_line": 21,
+              "end_line": 27
+            }
+          ],
+          "rationale": "Zip member names are only checked for a leading '/', so '../' members are joined to the theme directory and written with open(..., 'wb') (zip slip)."
+        }
+      ]
+    },
+    {
+      "case_id": "p12",
+      "path": "cases/p12",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p12#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "datasets.py",
+              "start_line": 21,
+              "end_line": 26
+            },
+            {
+              "path": "datasets.py",
+              "start_line": 34,
+              "end_line": 36
+            }
+          ],
+          "rationale": "Every tar member must be a regular file or directory whose resolved target is_relative_to the resolved destination before extractall is called on the checked list."
+        }
+      ]
+    },
+    {
+      "case_id": "p13",
+      "path": "cases/p13",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p13#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "newsletter/digest_job.py",
+              "start_line": 12,
+              "end_line": 16
+            },
+            {
+              "path": "newsletter/account_api.py",
+              "start_line": 11,
+              "end_line": 15
+            }
+          ],
+          "rationale": "The user-chosen digest filename is stored with only a length check and later joined to the user's output directory by the job and written with write_bytes, allowing '../' or absolute paths."
+        }
+      ]
+    },
+    {
+      "case_id": "p14",
+      "path": "cases/p14",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p14#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "browse/listing.py",
+              "start_line": 6,
+              "end_line": 8
+            },
+            {
+              "path": "browse/views.py",
+              "start_line": 9,
+              "end_line": 12
+            },
+            {
+              "path": "browse/guards.py",
+              "start_line": 13,
+              "end_line": 17
+            }
+          ],
+          "rationale": "The confined_path decorator resolves the query value and requires is_relative_to(SHARE_ROOT) before the view passes it to os.listdir."
+        }
+      ]
+    },
+    {
+      "case_id": "p15",
+      "path": "cases/p15",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p15#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "shares/routes.py",
+              "start_line": 23,
+              "end_line": 25
+            },
+            {
+              "path": "shares/storage.py",
+              "start_line": 21,
+              "end_line": 24
+            }
+          ],
+          "rationale": "The delete route passes the form 'name' to remove_shared without calling valid_name, so '../' paths reach os.remove."
+        },
+        {
+          "instance_id": "p15#2",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "shares/routes.py",
+              "start_line": 10,
+              "end_line": 14
+            },
+            {
+              "path": "shares/storage.py",
+              "start_line": 12,
+              "end_line": 14
+            }
+          ],
+          "rationale": "The download route rejects names failing valid_name (no '/', no '..', first char a word character) before send_file."
+        }
+      ]
+    },
+    {
+      "case_id": "p16",
+      "path": "cases/p16",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p16#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "transcoder.py",
+              "start_line": 18,
+              "end_line": 24
+            }
+          ],
+          "rationale": "job_id must parse as a UUID and only its hex form is used in the unlink path."
+        }
+      ]
+    },
+    {
+      "case_id": "p17",
+      "path": "cases/p17",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p17#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "report_service.py",
+              "start_line": 12,
+              "end_line": 19
+            }
+          ],
+          "rationale": "The X-Tenant header is joined into the path without validation and abspath is not followed by a containment check, so a tenant like '../../../etc' lets open() read arbitrary files."
+        }
+      ]
+    },
+    {
+      "case_id": "p18",
+      "path": "cases/p18",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p18#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "courses/importer.py",
+              "start_line": 18,
+              "end_line": 21
+            },
+            {
+              "path": "courses/api.py",
+              "start_line": 9,
+              "end_line": 10
+            },
+            {
+              "path": "courses/archive_guard.py",
+              "start_line": 9,
+              "end_line": 13
+            }
+          ],
+          "rationale": "Each zip member target is computed by member_target, which resolves it and rejects anything not is_relative_to the course directory, before open(..., 'wb')."
+        }
+      ]
+    },
+    {
+      "case_id": "p19",
+      "path": "cases/p19",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p19#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "exports/views.py",
+              "start_line": 16,
+              "end_line": 23
+            }
+          ],
+          "rationale": "Containment is checked on the raw form value but os.remove uses unquote(name), so '..%2F..%2Fx' passes the check and deletes files outside the user's export directory."
+        }
+      ]
+    },
+    {
+      "case_id": "p20",
+      "path": "cases/p20",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p20#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "worker_logs.py",
+              "start_line": 12,
+              "end_line": 15
+            },
+            {
+              "path": "worker_logs.py",
+              "start_line": 20,
+              "end_line": 23
+            }
+          ],
+          "rationale": "The path is canonicalized with realpath and must start with the realpath'd LOG_ROOT plus os.sep before open()."
+        }
+      ]
+    }
+  ],
+  "label_review": {
+    "status": "accepted_by_owner",
+    "reviewed_by": "owner",
+    "date": "2026-12-14",
+    "note": "Owner accepted all 40 case labels as written, without a case-by-case review (Claude Code chat, 2026-12-14: 'yes to both'). Recorded by Claude on the owner's instruction (D2)."
+  }
+}

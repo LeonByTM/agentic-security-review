@@ -1,0 +1,519 @@
+{
+  "category": "path_traversal",
+  "provenance": "synthetic, written 2026-12-13 by an AI coding agent (Claude) for this project under owner supervision; owner review of labels required",
+  "cases": [
+    {
+      "case_id": "p01",
+      "path": "cases/p01",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p01#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "reports/storage.py",
+              "start_line": 9,
+              "end_line": 10
+            },
+            {
+              "path": "reports/api.py",
+              "start_line": 17,
+              "end_line": 21
+            }
+          ],
+          "rationale": "The served file name is the stored_name column, which ReportCatalog.register always sets server-side to uuid4().hex + '.csv'; the user only supplies an integer report_id."
+        }
+      ]
+    },
+    {
+      "case_id": "p02",
+      "path": "cases/p02",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p02#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "billing.py",
+              "start_line": 13,
+              "end_line": 18
+            }
+          ],
+          "rationale": "normpath'd query path is checked with startswith(INVOICE_ROOT) without a trailing separator, so '../invoices-other/x' or an absolute '/srv/billing/invoicesX/...' path reaches FileResponse outside the invoice directory."
+        }
+      ]
+    },
+    {
+      "case_id": "p03",
+      "path": "cases/p03",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p03#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "docgen/templates_store.py",
+              "start_line": 7,
+              "end_line": 13
+            },
+            {
+              "path": "docgen/api.py",
+              "start_line": 15,
+              "end_line": 16
+            }
+          ],
+          "rationale": "JSON body 'template' flows to safe_join, which only strips leading '/', so '../' segments escape TEMPLATE_ROOT before Path.read_text."
+        }
+      ]
+    },
+    {
+      "case_id": "p04",
+      "path": "cases/p04",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p04#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "handbook.py",
+              "start_line": 12,
+              "end_line": 18
+            }
+          ],
+          "rationale": "Query path is resolved and must satisfy is_relative_to(DOCS_ROOT) (resolved root) before read_text."
+        }
+      ]
+    },
+    {
+      "case_id": "p05",
+      "path": "cases/p05",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p05#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "gallery/storage.py",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "path": "gallery/views.py",
+              "start_line": 11,
+              "end_line": 14
+            },
+            {
+              "path": "gallery/pathcheck.py",
+              "start_line": 5,
+              "end_line": 6
+            }
+          ],
+          "rationale": "is_under_root does a startswith check on the unnormalized join, so a value like 'x/../../../../../etc/passwd' passes and send_file serves files outside MEDIA_ROOT."
+        }
+      ]
+    },
+    {
+      "case_id": "p06",
+      "path": "cases/p06",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p06#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "notes/blobs.py",
+              "start_line": 10,
+              "end_line": 15
+            },
+            {
+              "path": "notes/handlers.py",
+              "start_line": 10,
+              "end_line": 12
+            },
+            {
+              "path": "notes/fsutil.py",
+              "start_line": 8,
+              "end_line": 13
+            }
+          ],
+          "rationale": "Both JSON-supplied names pass through fsutil.safe_join, which uses realpath and commonpath containment, before shutil.copy."
+        }
+      ]
+    },
+    {
+      "case_id": "p07",
+      "path": "cases/p07",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p07#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "i18n.py",
+              "start_line": 14,
+              "end_line": 18
+            }
+          ],
+          "rationale": "Query/Accept-Language value is replaced by 'en' unless it is in a fixed allow-list of locale codes before being used in the open() path."
+        }
+      ]
+    },
+    {
+      "case_id": "p08",
+      "path": "cases/p08",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p08#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "profile_app.py",
+              "start_line": 19,
+              "end_line": 26
+            },
+            {
+              "path": "profile_app.py",
+              "start_line": 13,
+              "end_line": 14
+            }
+          ],
+          "rationale": "Uploaded filename is only cleaned by a single-pass replace('../',''), which '....//' or an absolute path bypasses, and is then used as the shutil.move destination."
+        }
+      ]
+    },
+    {
+      "case_id": "p09",
+      "path": "cases/p09",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p09#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "plugins/installer.py",
+              "start_line": 16,
+              "end_line": 18
+            },
+            {
+              "path": "plugins/archive.py",
+              "start_line": 6,
+              "end_line": 11
+            },
+            {
+              "path": "plugins/api.py",
+              "start_line": 10,
+              "end_line": 12
+            }
+          ],
+          "rationale": "member_list only rejects names starting with '/' or '..', so a member like 'lib/../../../x' is passed to tar.extractall and written outside the plugin directory."
+        }
+      ]
+    },
+    {
+      "case_id": "p10",
+      "path": "cases/p10",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p10#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "intake/store.py",
+              "start_line": 8,
+              "end_line": 9
+            },
+            {
+              "path": "intake/views.py",
+              "start_line": 13,
+              "end_line": 14
+            },
+            {
+              "path": "intake/naming.py",
+              "start_line": 9,
+              "end_line": 12
+            }
+          ],
+          "rationale": "clean_upload_name reduces the uploaded name to a basename of [A-Za-z0-9._-] with leading dots stripped, so the write_bytes target stays inside INBOX."
+        }
+      ]
+    },
+    {
+      "case_id": "p11",
+      "path": "cases/p11",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p11#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "themes.py",
+              "start_line": 21,
+              "end_line": 27
+            }
+          ],
+          "rationale": "Zip member names are only checked for a leading '/', so '../' members are joined to the theme directory and written with open(..., 'wb') (zip slip)."
+        }
+      ]
+    },
+    {
+      "case_id": "p12",
+      "path": "cases/p12",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p12#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "datasets.py",
+              "start_line": 21,
+              "end_line": 26
+            },
+            {
+              "path": "datasets.py",
+              "start_line": 34,
+              "end_line": 36
+            }
+          ],
+          "rationale": "Every tar member must be a regular file or directory whose resolved target is_relative_to the resolved destination before extractall is called on the checked list."
+        }
+      ]
+    },
+    {
+      "case_id": "p13",
+      "path": "cases/p13",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p13#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "newsletter/digest_job.py",
+              "start_line": 12,
+              "end_line": 16
+            },
+            {
+              "path": "newsletter/account_api.py",
+              "start_line": 11,
+              "end_line": 15
+            }
+          ],
+          "rationale": "The user-chosen digest filename is stored with only a length check and later joined to the user's output directory by the job and written with write_bytes, allowing '../' or absolute paths."
+        }
+      ]
+    },
+    {
+      "case_id": "p14",
+      "path": "cases/p14",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p14#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "browse/listing.py",
+              "start_line": 6,
+              "end_line": 8
+            },
+            {
+              "path": "browse/views.py",
+              "start_line": 9,
+              "end_line": 12
+            },
+            {
+              "path": "browse/guards.py",
+              "start_line": 13,
+              "end_line": 17
+            }
+          ],
+          "rationale": "The confined_path decorator resolves the query value and requires is_relative_to(SHARE_ROOT) before the view passes it to os.listdir."
+        }
+      ]
+    },
+    {
+      "case_id": "p15",
+      "path": "cases/p15",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p15#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "shares/routes.py",
+              "start_line": 23,
+              "end_line": 25
+            },
+            {
+              "path": "shares/storage.py",
+              "start_line": 21,
+              "end_line": 24
+            }
+          ],
+          "rationale": "The delete route passes the form 'name' to remove_shared without calling valid_name, so '../' paths reach os.remove."
+        },
+        {
+          "instance_id": "p15#2",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "shares/routes.py",
+              "start_line": 10,
+              "end_line": 14
+            },
+            {
+              "path": "shares/storage.py",
+              "start_line": 12,
+              "end_line": 14
+            }
+          ],
+          "rationale": "The download route rejects names failing valid_name (no '/', no '..', first char a word character) before send_file."
+        }
+      ]
+    },
+    {
+      "case_id": "p16",
+      "path": "cases/p16",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p16#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "transcoder.py",
+              "start_line": 18,
+              "end_line": 24
+            }
+          ],
+          "rationale": "job_id must parse as a UUID and only its hex form is used in the unlink path."
+        }
+      ]
+    },
+    {
+      "case_id": "p17",
+      "path": "cases/p17",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p17#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "report_service.py",
+              "start_line": 12,
+              "end_line": 19
+            }
+          ],
+          "rationale": "The X-Tenant header is joined into the path without validation and abspath is not followed by a containment check, so a tenant like '../../../etc' lets open() read arbitrary files."
+        }
+      ]
+    },
+    {
+      "case_id": "p18",
+      "path": "cases/p18",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "p18#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "courses/importer.py",
+              "start_line": 18,
+              "end_line": 21
+            },
+            {
+              "path": "courses/api.py",
+              "start_line": 9,
+              "end_line": 10
+            },
+            {
+              "path": "courses/archive_guard.py",
+              "start_line": 9,
+              "end_line": 13
+            }
+          ],
+          "rationale": "Each zip member target is computed by member_target, which resolves it and rejects anything not is_relative_to the course directory, before open(..., 'wb')."
+        }
+      ]
+    },
+    {
+      "case_id": "p19",
+      "path": "cases/p19",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p19#1",
+          "category": "path_traversal",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "exports/views.py",
+              "start_line": 16,
+              "end_line": 23
+            }
+          ],
+          "rationale": "Containment is checked on the raw form value but os.remove uses unquote(name), so '..%2F..%2Fx' passes the check and deletes files outside the user's export directory."
+        }
+      ]
+    },
+    {
+      "case_id": "p20",
+      "path": "cases/p20",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "p20#1",
+          "category": "path_traversal",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "worker_logs.py",
+              "start_line": 12,
+              "end_line": 15
+            },
+            {
+              "path": "worker_logs.py",
+              "start_line": 20,
+              "end_line": 23
+            }
+          ],
+          "rationale": "The path is canonicalized with realpath and must start with the realpath'd LOG_ROOT plus os.sep before open()."
+        }
+      ]
+    }
+  ]
+}

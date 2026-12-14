@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "dataset": "demo",
+  "description": "Instance labels for examples/demo_invoice_app (presentation demo). Development data, not held-out.",
+  "matching_tolerance_lines": 5,
+  "cases": [
+    {"case_id": "demo_invoice_app", "path": "../examples/demo_invoice_app", "single_or_cross_file": "cross",
+     "instances": [
+       {"instance_id": "demo#idor-view", "category": "missing_object_authorization", "vulnerable": true,
+        "locations": [{"path": "app/routes_invoices.py", "start_line": 13, "end_line": 19}],
+        "rationale": "view_invoice: login_required authenticates, but get_invoice_by_id returns any invoice."},
+       {"instance_id": "demo#idor-v2", "category": "missing_object_authorization", "vulnerable": false,
+        "locations": [{"path": "app/routes_invoices.py", "start_line": 22, "end_line": 28}],
+        "rationale": "get_invoice_for_user filters by owner."},
+       {"instance_id": "demo#idor-summary", "category": "missing_object_authorization", "vulnerable": false,
+        "locations": [{"path": "app/routes_invoices.py", "start_line": 31, "end_line": 36}],
+        "rationale": "require_invoice_owner (auth.py) enforces ownership."},
+       {"instance_id": "demo#pt-attachment", "category": "path_traversal", "vulnerable": true,
+        "locations": [{"path": "app/storage.py", "start_line": 10, "end_line": 13}, {"path": "app/routes_files.py", "start_line": 8, "end_line": 13}],
+        "rationale": "normpath(join(ATTACHMENT_DIR, name)) has no containment check; ../ escapes."},
+       {"instance_id": "demo#pt-report", "category": "path_traversal", "vulnerable": false,
+        "locations": [{"path": "app/storage.py", "start_line": 16, "end_line": 21}],
+        "rationale": "resolve + is_relative_to."},
+       {"instance_id": "demo#pt-template", "category": "path_traversal", "vulnerable": false,
+        "locations": [{"path": "app/storage.py", "start_line": 24, "end_line": 28}],
+        "rationale": "allow-list of template names."},
+       {"instance_id": "demo#rand-reset", "category": "insecure_randomness", "vulnerable": true,
+        "locations": [{"path": "app/tokens.py", "start_line": 8, "end_line": 10}],
+        "rationale": "reset token from random.choice."},
+       {"instance_id": "demo#rand-forecast", "category": "insecure_randomness", "vulnerable": false,
+        "locations": [{"path": "app/forecast.py", "start_line": 6, "end_line": 18}],
+        "rationale": "simulation / QA sampling."}
+     ]}
+  ]
+}

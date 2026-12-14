@@ -1,0 +1,11 @@
+# Same pins as environment.yaml (for venv users). Conda (environment.yaml) is the course standard.
+openai==3.68.0
+pydantic==2.14.4
+jsonschema==4.25.1
+python-dotenv==1.2.4
+bandit==1.9.4
+semgrep==1.189.0
+pip-audit==2.10.1  # optional dependency audit: python -m security_agent.deps
+streamlit==1.68.0
+pandas==3.1.2
+pytest==9.2.0

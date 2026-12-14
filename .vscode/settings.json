@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${env:CONDA_PREFIX}/bin/python",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+  "python.testing.unittestEnabled": false,
+  "files.exclude": {"**/__pycache__": true, ".pytest_cache": true},
+  "search.exclude": {".cache": true, ".devstate": true},
+  "editor.rulers": [120]
+}

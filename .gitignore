@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# local state / results
+.devstate/
+.cache/
+evaluation/results/*
+!evaluation/results/README.md
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.venv
+venv/
+# editors / OS
+.DS_Store
+.idea/
+# Claude Code / local tool state (may contain local paths and session data)
+.claude/
+# Streamlit secrets (config.toml is safe and kept)
+.streamlit/secrets.toml
+# CI/demo output and logs
+review-output/
+*.log
+.coverage
+htmlcov/

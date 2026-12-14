@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label": "Tests (unit, no network)", "type": "shell", "command": "python -m pytest", "group": {"kind": "test", "isDefault": true}},
+    {"label": "Tests (integration: real scanners)", "type": "shell", "command": "python -m pytest -m integration"},
+    {"label": "Environment check", "type": "shell", "command": "python -m security_agent check"},
+    {"label": "Fetch pinned Semgrep rules", "type": "shell", "command": "python scripts/fetch_semgrep_rules.py"},
+    {"label": "Scan demo (mode A)", "type": "shell", "command": "python -m security_agent examples/demo_invoice_app --mode scanner"},
+    {"label": "Compare demo (A+B+C)", "type": "shell", "command": "python -m security_agent examples/demo_invoice_app --mode all"},
+    {"label": "Evaluate development set", "type": "shell", "command": "python -m security_agent.evaluation evaluation/development/ground_truth.json --modes scanner,llm,combined"},
+    {"label": "Security dashboard", "type": "shell", "command": "streamlit run security_ui/app.py --server.address localhost", "isBackground": true, "problemMatcher": []},
+    {"label": "Validate tickets", "type": "shell", "command": "python -m devtools validate"},
+    {"label": "Development dashboard", "type": "shell", "command": "python -m devtools dashboard"}
+  ]
+}

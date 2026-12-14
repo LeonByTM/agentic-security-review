@@ -1,0 +1,17 @@
+[project]
+name = "agentic-security-review"
+version = "0.2.0"
+description = "LLM-powered security agent for Python repositories (HSLU DLM03 project)"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+include = ["security_agent*", "security_ui*", "devtools*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["examples", "evaluation/development/cases", "evaluation/benchmark/cases", ".cache"]
+
+[tool.bandit]
+exclude_dirs = ["examples", "evaluation", "tests", ".cache"]

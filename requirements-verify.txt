@@ -1,0 +1,4 @@
+# Optional: only for SEC-017 real-model patch verification runs against the Flask-based development/demo cases
+# (generated regression tests import the case's Flask app). Not needed for the offline test suite.
+#   pip install -r requirements-verify.txt
+flask==3.1.3

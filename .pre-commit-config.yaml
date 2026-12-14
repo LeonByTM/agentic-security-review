@@ -1,0 +1,13 @@
+# Optional pre-commit hook (lecturer's suggestion): only the fast scanner check on staged Python files.
+# Install:  pip install pre-commit && pre-commit install      (or, without the pre-commit package:
+#           bash scripts/install_pre_commit_hook.sh)
+# Deliberately vulnerable code (benchmark cases, demos, fixtures) is excluded.
+repos:
+  - repo: local
+    hooks:
+      - id: security-bandit-fast
+        name: security check (Bandit, staged files, blocks HIGH)
+        entry: python -m security_agent.precommit
+        language: system
+        types: [python]
+        exclude: ^(evaluation/|examples/|tests/fixtures/)

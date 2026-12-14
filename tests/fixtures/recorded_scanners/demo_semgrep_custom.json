@@ -1,0 +1,47 @@
+{
+ "_provenance": "Recorded Semgrep 1.182.1 JSON (custom rules) on examples/demo_invoice_app (2026-12-13), absolute snapshot path replaced by {ROOT}, filesystem rule-id prefix replaced, timing data trimmed. Test fixture only.",
+ "version": "1.182.1",
+ "results": [
+  {
+   "check_id": "project.security_agent.rules.random-used-for-token",
+   "path": "{ROOT}/app/tokens.py",
+   "start": {
+    "line": 9,
+    "col": 5,
+    "offset": 153
+   },
+   "end": {
+    "line": 9,
+    "col": 74,
+    "offset": 222
+   },
+   "extra": {
+    "message": "The `random` module is used to build a value whose name suggests a security token. `random` is not cryptographically secure; use `secrets`.",
+    "metadata": {
+     "cwe": [
+      "CWE-330: Use of Insufficiently Random Values"
+     ],
+     "confidence": "MEDIUM"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   "{ROOT}/app/__init__.py",
+   "{ROOT}/app/auth.py",
+   "{ROOT}/app/db.py",
+   "{ROOT}/app/forecast.py",
+   "{ROOT}/app/routes_files.py",
+   "{ROOT}/app/routes_invoices.py",
+   "{ROOT}/app/storage.py",
+   "{ROOT}/app/tokens.py"
+  ]
+ }
+}

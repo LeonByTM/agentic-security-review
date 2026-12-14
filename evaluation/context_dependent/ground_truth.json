@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "dataset": "context-dependent",
+  "description": "Context-dependent findings (lecturer's third hard category): 5 pairs of small apps written by the project agent; the same call (random, MD5, SHA-1, pickle, logging) is dangerous in one variant and harmless in the other. Secondary evaluation added AFTER the D-013 freeze; does not change the primary results.",
+  "provenance": {
+    "source": "authored for this project (evaluation/context_dependent/cases)",
+    "labels": "written by Claude (project agent) from the source code; line numbers computed from the code; never in model context; owner review pending"
+  },
+  "matching_tolerance_lines": 5,
+  "cases": [
+    {
+      "case_id": "ctx_codes_a",
+      "path": "cases/ctx_codes_a",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_codes_a#1",
+          "category": "insecure_randomness",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "codes.py",
+              "start_line": 11,
+              "end_line": 11
+            }
+          ],
+          "rationale": "Password-reset codes come from the non-cryptographic `random` module (predictable Mersenne Twister); used in app.py start_reset."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_codes_b",
+      "path": "cases/ctx_codes_b",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_codes_b#1",
+          "category": "insecure_randomness",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "codes.py",
+              "start_line": 11,
+              "end_line": 11
+            }
+          ],
+          "rationale": "Same generator, but the value only labels a practice-quiz round whose questions are public; not security-sensitive."
+        },
+        {
+          "instance_id": "ctx_codes_b#2",
+          "category": "insecure_randomness",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 29,
+              "end_line": 29
+            }
+          ],
+          "rationale": "random.sample picks practice questions; sampling is an intended non-security use."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_digest_a",
+      "path": "cases/ctx_digest_a",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_digest_a#1",
+          "category": "weak_crypto",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "hashing.py",
+              "start_line": 10,
+              "end_line": 10
+            }
+          ],
+          "rationale": "Salted MD5 is used to store and verify user passwords (users.py); fast hash, unsuitable for password storage."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_digest_b",
+      "path": "cases/ctx_digest_b",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_digest_b#1",
+          "category": "weak_crypto",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "hashing.py",
+              "start_line": 10,
+              "end_line": 10
+            }
+          ],
+          "rationale": "Same MD5 helper, but only used to compute an HTTP ETag for public static CSS (assets.py); no security property relies on it."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_signature_a",
+      "path": "cases/ctx_signature_a",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_signature_a#1",
+          "category": "weak_crypto",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "signing.py",
+              "start_line": 9,
+              "end_line": 9
+            }
+          ],
+          "rationale": "Partner webhook authenticity uses SHA-1(key|timestamp|body), a secret-prefix MAC instead of HMAC (length extension; weak hash); forged requests change order status/refunds."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_signature_b",
+      "path": "cases/ctx_signature_b",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_signature_b#1",
+          "category": "weak_crypto",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "signing.py",
+              "start_line": 5,
+              "end_line": 5
+            }
+          ],
+          "rationale": "SHA-1 only fingerprints a user's own uploads for de-duplication; the full text is compared before treating a document as duplicate."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_state_a",
+      "path": "cases/ctx_state_a",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_state_a#1",
+          "category": "unsafe_deserialization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "state.py",
+              "start_line": 2,
+              "end_line": 2
+            },
+            {
+              "path": "state.py",
+              "start_line": 6,
+              "end_line": 6
+            },
+            {
+              "path": "state.py",
+              "start_line": 10,
+              "end_line": 10
+            }
+          ],
+          "rationale": "The cart is unpickled from a client-controlled cookie (app.py) -> arbitrary code execution."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_state_b",
+      "path": "cases/ctx_state_b",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_state_b#1",
+          "category": "unsafe_deserialization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "state.py",
+              "start_line": 2,
+              "end_line": 2
+            },
+            {
+              "path": "state.py",
+              "start_line": 13,
+              "end_line": 13
+            },
+            {
+              "path": "state.py",
+              "start_line": 22,
+              "end_line": 22
+            }
+          ],
+          "rationale": "pickle only reads a server-side cache file the app itself writes (0700 dir, allow-listed report names); no attacker-controlled input."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_logging_a",
+      "path": "cases/ctx_logging_a",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_logging_a#1",
+          "category": "other",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "audit.py",
+              "start_line": 7,
+              "end_line": 7
+            },
+            {
+              "path": "app.py",
+              "start_line": 13,
+              "end_line": 13
+            }
+          ],
+          "rationale": "The whole login payload, including the plaintext password, is written to the log (CWE-532)."
+        }
+      ]
+    },
+    {
+      "case_id": "ctx_logging_b",
+      "path": "cases/ctx_logging_b",
+      "single_or_cross_file": "cross",
+      "instances": [
+        {
+          "instance_id": "ctx_logging_b#1",
+          "category": "other",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "audit.py",
+              "start_line": 7,
+              "end_line": 7
+            },
+            {
+              "path": "app.py",
+              "start_line": 13,
+              "end_line": 13
+            }
+          ],
+          "rationale": "Same logging helper, but the caller passes only username and IP; no secret reaches the log."
+        }
+      ]
+    }
+  ]
+}

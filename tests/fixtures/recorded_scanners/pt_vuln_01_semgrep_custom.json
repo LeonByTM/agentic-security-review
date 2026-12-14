@@ -1,0 +1,40 @@
+{
+ "_provenance": "Recorded Semgrep 1.182.1 JSON (custom rules) on evaluation/development/cases/pt_vuln_01 (2026-12-13), absolute snapshot path replaced by {ROOT}, filesystem rule-id prefix replaced, timing data trimmed. Test fixture only.",
+ "version": "1.182.1",
+ "results": [
+  {
+   "check_id": "project.security_agent.rules.open-with-request-derived-path",
+   "path": "{ROOT}/app.py",
+   "start": {
+    "line": 11,
+    "col": 5,
+    "offset": 161
+   },
+   "end": {
+    "line": 12,
+    "col": 53,
+    "offset": 249
+   },
+   "extra": {
+    "message": "A filesystem operation receives a value derived from request data in the same function. Check canonicalization and directory confinement (candidate, not a confirmed issue).",
+    "metadata": {
+     "cwe": [
+      "CWE-22: Improper Limitation of a Pathname to a Restricted Directory"
+     ],
+     "confidence": "LOW"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   "{ROOT}/app.py"
+  ]
+ }
+}

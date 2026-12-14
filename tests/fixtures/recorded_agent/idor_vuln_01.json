@@ -1,0 +1,89 @@
+{
+ "_provenance": "recorded from real gpt-4.1-mini run combined-20261213T223910Z-bd2910b5-85c4 (prompt 2026-12-13.4), evaluation/development only; replayed offline by tests",
+ "case": "idor_vuln_01",
+ "investigations": [
+  {
+   "candidate": {
+    "path": "app.py",
+    "start_line": 14,
+    "category": "missing_object_authorization"
+   },
+   "candidate_id": "C-03c0dfef60",
+   "steps": [
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "logged_in_user_id"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "ORDERS.get"
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "logged_in_user_id",
+      "path": "app.py"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "ORDERS",
+      "glob": "app.py"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "owner",
+      "glob": "app.py"
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "get_order",
+      "path": "app.py"
+     }
+    }
+   ],
+   "conclusion": {
+    "status": "confirmed",
+    "category": "missing_object_authorization",
+    "title": "Missing object-level authorization check in get_order route",
+    "path": "app.py",
+    "start_line": 14,
+    "end_line": 20,
+    "severity": "high",
+    "confidence": "high",
+    "rationale": "The get_order route authenticates the user but does not check if the logged-in user is the owner of the requested order. The ORDERS data includes an owner field, but no authorization check is performed before returning the order. This allows any authenticated user to access any order by ID, causing an IDOR vulnerability.",
+    "recommendation": "Add an authorization check in get_order to verify that the logged-in user is the owner of the order before returning it. Return 403 Forbidden if the user is not authorized.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "app.py",
+      "start_line": 14,
+      "end_line": 20,
+      "quote": "@app.get(\"/orders/<int:order_id>\")\ndef get_order(order_id: int):\n    logged_in_user_id()\n    order = ORDERS.get(order_id)\n    if order is None:\n        abort(404)\n    return jsonify(order)"
+     },
+     {
+      "path": "app.py",
+      "start_line": 4,
+      "end_line": 4,
+      "quote": "ORDERS = {1: {\"id\": 1, \"owner\": 10, \"total\": 30}, 2: {\"id\": 2, \"owner\": 11, \"total\": 99}}"
+     },
+     {
+      "path": "app.py",
+      "start_line": 7,
+      "end_line": 11,
+      "quote": "def logged_in_user_id() -> int:\n    uid = session.get(\"uid\")\n    if uid is None:\n        abort(401)\n    return uid"
+     }
+    ]
+   }
+  }
+ ]
+}

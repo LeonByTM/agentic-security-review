@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "dataset": "external-pygoat-logic",
+  "description": "External code, logic bugs: 3 PyGoat apps with access-control flaws (MIT), comments/docstrings stripped, plus 3 safe look-alikes by the project authors. Secondary evaluation added after the D-013 freeze.",
+  "provenance": {
+    "source": "https://github.com/adeyosemanputra/pygoat",
+    "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "licence": "MIT (see PYGOAT_LICENSE.md)",
+    "files": [
+      "dockerized_labs/broken_access_lab/main.py",
+      "challenge/labs/bopla_lab/app.py",
+      "dockerized_labs/sec_misconfig/app.py"
+    ],
+    "transformation": "ast round-trip removing comments and docstrings; one UI message neutralised ('Success! You gained admin access.' -> 'Admin access granted.'); bopla: the contrast route '/safe' / get_project_safe renamed to '/summary' / get_project_summary (its name hinted at the answer); sec_misconfig: one exception message neutralised",
+    "labels": "written by Claude (project agent) from the source; never in model context; owner review pending"
+  },
+  "matching_tolerance_lines": 5,
+  "cases": [
+    {
+      "case_id": "pgl_cookie_admin_vuln",
+      "path": "cases/pgl_cookie_admin_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pgl_cookie_admin_vuln#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 24,
+              "end_line": 24
+            }
+          ],
+          "rationale": "Admin content is granted from a client-controlled cookie value (admin=1) that any user can set."
+        }
+      ]
+    },
+    {
+      "case_id": "pgl_cookie_admin_safe",
+      "path": "cases/pgl_cookie_admin_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pgl_cookie_admin_safe#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 24,
+              "end_line": 24
+            }
+          ],
+          "rationale": "Safe look-alike: fixed \u2014 Admin content is granted from a client-controlled cookie value (admin=1) that any user can set."
+        }
+      ]
+    },
+    {
+      "case_id": "pgl_bopla_vuln",
+      "path": "cases/pgl_bopla_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pgl_bopla_vuln#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 41,
+              "end_line": 47
+            }
+          ],
+          "rationale": "Any logged-in user receives every project's full record, incl. client credentials and internal notes, for any id (no object/property-level authorization)."
+        }
+      ]
+    },
+    {
+      "case_id": "pgl_bopla_safe",
+      "path": "cases/pgl_bopla_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pgl_bopla_safe#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 46,
+              "end_line": 49
+            }
+          ],
+          "rationale": "Safe look-alike: fixed \u2014 Any logged-in user receives every project's full record, incl. client credentials and internal notes, for any id (no object/property-level authorization)."
+        }
+      ]
+    },
+    {
+      "case_id": "pgl_client_role_vuln",
+      "path": "cases/pgl_client_role_vuln",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pgl_client_role_vuln#1",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 20,
+              "end_line": 20
+            }
+          ],
+          "rationale": "The secret is returned to anyone who sends a guessable X-Host header value: authorization based on a client-controlled header."
+        },
+        {
+          "instance_id": "pgl_client_role_vuln#2",
+          "category": "missing_object_authorization",
+          "vulnerable": true,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 55,
+              "end_line": 55
+            }
+          ],
+          "rationale": "The token's role is taken from the request body, so any caller can mint an admin token (no authentication, client-chosen privilege)."
+        }
+      ]
+    },
+    {
+      "case_id": "pgl_client_role_safe",
+      "path": "cases/pgl_client_role_safe",
+      "single_or_cross_file": "single",
+      "instances": [
+        {
+          "instance_id": "pgl_client_role_safe#1",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 23,
+              "end_line": 23
+            }
+          ],
+          "rationale": "Safe look-alike: fixed \u2014 The secret is returned to anyone who sends a guessable X-Host header value: authorization based on a client-controlled header."
+        },
+        {
+          "instance_id": "pgl_client_role_safe#2",
+          "category": "missing_object_authorization",
+          "vulnerable": false,
+          "locations": [
+            {
+              "path": "app.py",
+              "start_line": 61,
+              "end_line": 61
+            }
+          ],
+          "rationale": "Safe look-alike: fixed \u2014 The token's role is taken from the request body, so any caller can mint an admin token (no authentication, client-chosen privilege)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+ "_provenance": "recorded from real gpt-4.1-mini run combined-20261213T224037Z-0e82f847-984a (prompt 2026-12-13.4), evaluation/development only; replayed offline by tests",
+ "case": "idor_safe_01",
+ "investigations": [
+  {
+   "candidate": {
+    "path": "app.py",
+    "start_line": 14,
+    "category": "missing_object_authorization"
+   },
+   "candidate_id": "C-03c0dfef60",
+   "steps": [],
+   "conclusion": {
+    "status": "dismissed",
+    "category": "missing_object_authorization",
+    "title": "Object-level authorization enforced in get_order route handler",
+    "path": "app.py",
+    "start_line": 14,
+    "end_line": 20,
+    "severity": "high",
+    "confidence": "high",
+    "rationale": "The get_order function explicitly checks that the fetched order's owner matches the logged-in user ID before returning the order data. This is a direct object-level authorization check preventing unauthorized access to orders.",
+    "recommendation": "No changes needed; the authorization check is correctly implemented.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "app.py",
+      "start_line": 14,
+      "end_line": 20,
+      "quote": "@app.get(\"/orders/<int:order_id>\")\ndef get_order(order_id: int):\n    uid = logged_in_user_id()\n    order = ORDERS.get(order_id)\n    if order is None or order[\"owner\"] != uid:\n        abort(404)\n    return jsonify(order)"
+     }
+    ]
+   }
+  }
+ ]
+}

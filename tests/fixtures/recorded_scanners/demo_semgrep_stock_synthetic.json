@@ -1,0 +1,45 @@
+{
+ "_provenance": "SYNTHETIC (hand-written, not recorded): Semgrep-shaped JSON for examples/demo_invoice_app used only to pin category mapping in tests/application/test_regression_categories.py (CWE list, CWE string, rule-id fallback, stock-rule prefix stripping, unmapped rule -> other, non-fatal path error). {ROOT} is replaced by the snapshot path at test time.",
+ "version": "1.182.1",
+ "results": [
+  {
+   "check_id": "home.user.cache.semgrep-rules.python.flask.security.injection.path-traversal-open.path-traversal-open",
+   "path": "{ROOT}/app/storage.py",
+   "start": {"line": 12, "col": 10, "offset": 0},
+   "end": {"line": 12, "col": 26, "offset": 0},
+   "extra": {"message": "synthetic: open() on a joined path", "metadata": {"confidence": "LOW"}, "severity": "ERROR"}
+  },
+  {
+   "check_id": "python.django.security.audit.unvalidated-object-lookup",
+   "path": "{ROOT}/app/routes_invoices.py",
+   "start": {"line": 16, "col": 5, "offset": 0},
+   "end": {"line": 16, "col": 48, "offset": 0},
+   "extra": {"message": "synthetic: object lookup by id", "metadata": {"cwe": "CWE-639: Authorization Bypass Through User-Controlled Key", "confidence": "HIGH"}, "severity": "WARNING"}
+  },
+  {
+   "check_id": "python.lang.security.audit.formatted-sql-query",
+   "path": "{ROOT}/app/db.py",
+   "start": {"line": 20, "col": 5, "offset": 0},
+   "end": {"line": 20, "col": 36, "offset": 0},
+   "extra": {"message": "synthetic: SQL", "metadata": {"cwe": ["CWE-89: SQL Injection"]}, "severity": "INFO"}
+  },
+  {
+   "check_id": "python.flask.security.audit.debug-enabled",
+   "path": "{ROOT}/app/__init__.py",
+   "start": {"line": 8, "col": 1, "offset": 0},
+   "end": {"line": 8, "col": 22, "offset": 0},
+   "extra": {"message": "synthetic: unmapped rule", "metadata": {}, "severity": "WARNING"}
+  },
+  {
+   "check_id": "python.lang.security.audit.insecure-prng",
+   "path": "{ROOT}/app/tokens.py",
+   "start": {"line": 9, "col": 5, "offset": 0},
+   "end": {"line": 9, "col": 74, "offset": 0},
+   "extra": {"message": "synthetic: PRNG", "metadata": {"cwe": ["CWE-338: Use of Cryptographically Weak PRNG"]}, "severity": "WARNING"}
+  }
+ ],
+ "errors": [
+  {"level": "warn", "message": "synthetic: skipped file", "path": "{ROOT}/app/auth.py"}
+ ],
+ "paths": {"scanned": ["{ROOT}/app/__init__.py", "{ROOT}/app/db.py", "{ROOT}/app/routes_invoices.py", "{ROOT}/app/storage.py", "{ROOT}/app/tokens.py"]}
+}

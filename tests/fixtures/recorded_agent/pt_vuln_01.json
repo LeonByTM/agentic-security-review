@@ -1,0 +1,93 @@
+{
+ "_provenance": "recorded from real gpt-4.1-mini run combined-20261213T225451Z-07d2e0b4-6d24 (prompt 2026-12-13.4), evaluation/development only; replayed offline by tests",
+ "case": "pt_vuln_01",
+ "investigations": [
+  {
+   "candidate": {
+    "path": "app.py",
+    "start_line": 10,
+    "category": "path_traversal"
+   },
+   "candidate_id": "C-bf4369ac5a",
+   "steps": [
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "app.py",
+      "start_line": 1,
+      "end_line": 20
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "EXPORT_DIR"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "send_file"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "download_export"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "name"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "request.args.get"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "send_file(os.path.join(EXPORT_DIR, name))"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "safe_join"
+     }
+    }
+   ],
+   "conclusion": {
+    "status": "confirmed",
+    "category": "path_traversal",
+    "title": "Path traversal vulnerability in download_export allowing arbitrary file access",
+    "path": "app.py",
+    "start_line": 10,
+    "end_line": 12,
+    "severity": "high",
+    "confidence": "high",
+    "rationale": "The function download_export directly uses a filename from user input (request.args) to construct a file path with os.path.join and passes it to send_file without any validation, canonicalization, or containment checks. This allows an attacker to craft a path traversal payload (e.g., '../') to access arbitrary files outside the intended EXPORT_DIR.",
+    "recommendation": "Implement strict validation and canonicalization of the 'name' parameter. Use secure path joining methods that verify the final path is within EXPORT_DIR, such as resolving the absolute path and checking it is a subpath of EXPORT_DIR before calling send_file.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "app.py",
+      "start_line": 10,
+      "end_line": 12,
+      "quote": "@app.route(\"/export\")\ndef download_export():\n    name = request.args.get(\"file\", \"\")\n    return send_file(os.path.join(EXPORT_DIR, name))"
+     },
+     {
+      "path": "app.py",
+      "start_line": 6,
+      "end_line": 6,
+      "quote": "EXPORT_DIR = \"/var/app/exports\""
+     }
+    ]
+   }
+  }
+ ]
+}

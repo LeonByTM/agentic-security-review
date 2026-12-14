@@ -1,0 +1,104 @@
+{
+ "_provenance": "recorded from real gpt-4.1-mini run combined-20261213T231107Z-8ad30055-0811 (prompt 2026-12-13.4), evaluation/development only; replayed offline by tests",
+ "case": "pt_safe_02_crossfile",
+ "investigations": [
+  {
+   "candidate": {
+    "path": "media/files.py",
+    "start_line": 8,
+    "category": "path_traversal"
+   },
+   "candidate_id": "C-97971cc5de",
+   "steps": [
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "media/files.py",
+      "start_line": 1,
+      "end_line": 20
+     }
+    },
+    {
+     "tool": "find_references",
+     "arguments": {
+      "name": "confine"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "IMAGE_ROOT"
+     }
+    },
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "media/pathutil.py",
+      "start_line": 1,
+      "end_line": 20
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "image",
+      "glob": "media/api.py"
+     }
+    },
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "media/api.py",
+      "start_line": 5,
+      "end_line": 15
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "@app.route"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "PermissionError"
+     }
+    }
+   ],
+   "conclusion": {
+    "status": "dismissed",
+    "category": "path_traversal",
+    "title": "Path traversal protection via canonicalization and containment check in confine()",
+    "path": "media/files.py",
+    "start_line": 8,
+    "end_line": 11,
+    "severity": "medium",
+    "confidence": "high",
+    "rationale": "The load_image function uses confine to canonicalize and restrict the user-supplied relative path to be within IMAGE_ROOT. The confine function uses os.path.realpath and os.path.commonpath to ensure the resolved path does not escape the root directory, raising PermissionError if it does. This prevents path traversal attacks. The route handler passes the user input directly to load_image, but the confine function enforces confinement, so the path traversal risk is mitigated.",
+    "recommendation": "No change needed; the confine function properly protects against path traversal by canonicalizing and enforcing containment.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "media/files.py",
+      "start_line": 8,
+      "end_line": 11,
+      "quote": "def load_image(relative: str) -> bytes:\n    full = confine(IMAGE_ROOT, relative)\n    with open(full, \"rb\") as fh:\n        return fh.read()"
+     },
+     {
+      "path": "media/pathutil.py",
+      "start_line": 4,
+      "end_line": 10,
+      "quote": "def confine(root: str, user_path: str) -> str:\n    \"\"\"Join and verify that the result stays inside root.\"\"\"\n    root_real = os.path.realpath(root)\n    candidate = os.path.realpath(os.path.join(root_real, user_path))\n    if os.path.commonpath([root_real, candidate]) != root_real:\n        raise PermissionError(\"path escapes root\")\n    return candidate"
+     },
+     {
+      "path": "media/api.py",
+      "start_line": 8,
+      "end_line": 11,
+      "quote": "@app.route(\"/images\")\ndef image():\n    requested = request.args[\"path\"]\n    return load_image(requested), 200, {\"Content-Type\": \"image/png\"}"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "_provenance": "recorded from real gpt-4.1-mini run combined-20261213T225946Z-1251593b-51a3 (prompt 2026-12-13.4), evaluation/development only; replayed offline by tests",
+ "case": "pt_safe_01",
+ "investigations": [
+  {
+   "candidate": {
+    "path": "app.py",
+    "start_line": 9,
+    "category": "path_traversal"
+   },
+   "candidate_id": "C-9b54953e02",
+   "steps": [],
+   "conclusion": {
+    "status": "dismissed",
+    "category": "path_traversal",
+    "title": "Path traversal protection in download_export function",
+    "path": "app.py",
+    "start_line": 9,
+    "end_line": 15,
+    "severity": "high",
+    "confidence": "high",
+    "rationale": "The download_export function takes a filename from the request, resolves it against a base directory EXPORT_DIR, and then checks if the resolved path is still within EXPORT_DIR using is_relative_to. It also checks that the target is a file. This prevents path traversal attacks by ensuring the file served is confined to the EXPORT_DIR directory.",
+    "recommendation": "No changes needed; the current path traversal protection is sufficient.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "app.py",
+      "start_line": 11,
+      "end_line": 15,
+      "quote": "    name = request.args.get(\"file\", \"\")\n    target = (EXPORT_DIR / name).resolve()\n    if not target.is_relative_to(EXPORT_DIR) or not target.is_file():\n        abort(404)\n    return send_file(target)"
+     }
+    ]
+   }
+  }
+ ]
+}

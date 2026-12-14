@@ -1,0 +1,194 @@
+{
+ "_provenance": "recorded from real gpt-4.1-mini run combined-20261213T224900Z-e9200a7f-0f7c (prompt 2026-12-13.4), evaluation/development only; replayed offline by tests",
+ "case": "idor_safe_02_crossfile",
+ "investigations": [
+  {
+   "candidate": {
+    "path": "shop/views.py",
+    "start_line": 9,
+    "category": "missing_object_authorization"
+   },
+   "candidate_id": "C-26174b9b7a",
+   "steps": [
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "owns_document",
+      "path": "shop/views.py"
+     }
+    },
+    {
+     "tool": "find_symbol",
+     "arguments": {
+      "name": "load_document"
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "load_document",
+      "path": "shop/services.py"
+     }
+    },
+    {
+     "tool": "find_references",
+     "arguments": {
+      "name": "owns_document"
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "owns_document",
+      "path": "shop/security.py"
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "repo.find_for_owner",
+      "path": "shop/services.py"
+     }
+    },
+    {
+     "tool": "find_symbol",
+     "arguments": {
+      "name": "repo"
+     }
+    },
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "shop/services.py",
+      "start_line": 1,
+      "end_line": 20
+     }
+    }
+   ],
+   "conclusion": {
+    "status": "dismissed",
+    "category": "missing_object_authorization",
+    "title": "Object-level authorization enforced by owns_document decorator",
+    "path": "shop/views.py",
+    "start_line": 9,
+    "end_line": 13,
+    "severity": "high",
+    "confidence": "high",
+    "rationale": "The show_document route handler is decorated with owns_document, which checks for user authentication and verifies ownership of the document by calling repo.find_for_owner(doc_id, g.user_id). If the document is not owned by the user, it aborts with 404. This enforces object-level authorization before loading and returning the document.",
+    "recommendation": "Ensure that repo.find_for_owner correctly implements ownership checks and that this decorator is applied to all routes accessing documents.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "shop/views.py",
+      "start_line": 9,
+      "end_line": 13,
+      "quote": "@bp.route(\"/documents/<int:doc_id>\")\n@owns_document\ndef show_document(doc_id: int):\n    document = load_document(doc_id)\n    return jsonify(document)"
+     },
+     {
+      "path": "shop/security.py",
+      "start_line": 8,
+      "end_line": 18,
+      "quote": "def owns_document(view):\n    @wraps(view)\n    def inner(doc_id: int, *args, **kwargs):\n        if \"user_id\" not in session:\n            abort(401)\n        g.user_id = session[\"user_id\"]\n        if repo.find_for_owner(doc_id, g.user_id) is None:\n            abort(404)\n        return view(doc_id, *args, **kwargs)\n\n    return inner"
+     }
+    ]
+   }
+  },
+  {
+   "candidate": {
+    "path": "shop/services.py",
+    "start_line": 6,
+    "category": "missing_object_authorization"
+   },
+   "candidate_id": "C-b335c1c032",
+   "steps": [
+    {
+     "tool": "find_references",
+     "arguments": {
+      "name": "load_document"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "repo.find_by_id"
+     }
+    },
+    {
+     "tool": "search_code",
+     "arguments": {
+      "query": "show_document"
+     }
+    },
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "shop/views.py",
+      "start_line": 9,
+      "end_line": 20
+     }
+    },
+    {
+     "tool": "find_references",
+     "arguments": {
+      "name": "owns_document"
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "owns_document",
+      "path": "shop/security.py"
+     }
+    },
+    {
+     "tool": "read_file_range",
+     "arguments": {
+      "path": "shop/security.py",
+      "start_line": 1,
+      "end_line": 7
+     }
+    },
+    {
+     "tool": "inspect_function",
+     "arguments": {
+      "name": "repo.find_for_owner",
+      "path": "shop/services.py"
+     }
+    }
+   ],
+   "conclusion": {
+    "status": "dismissed",
+    "category": "missing_object_authorization",
+    "title": "Authorization check present for document access in show_document route",
+    "path": "shop/services.py",
+    "start_line": 6,
+    "end_line": 10,
+    "severity": "high",
+    "confidence": "high",
+    "rationale": "The load_document function itself does not perform authorization checks, but it is only called by the show_document route, which is decorated with owns_document. This decorator verifies that the user is authenticated and that the user owns the document by calling repo.find_for_owner. If these checks fail, the request is aborted. Therefore, authorization is enforced before load_document is called, preventing unauthorized access.",
+    "recommendation": "Ensure that all routes accessing documents use the owns_document decorator or equivalent authorization checks to prevent unauthorized access.",
+    "related_files": [],
+    "evidence": [
+     {
+      "path": "shop/services.py",
+      "start_line": 6,
+      "end_line": 10,
+      "quote": "def load_document(doc_id: int) -> dict:\n    document = repo.find_by_id(doc_id)\n    if document is None:\n        raise LookupError(doc_id)\n    return document"
+     },
+     {
+      "path": "shop/views.py",
+      "start_line": 9,
+      "end_line": 13,
+      "quote": "@bp.route(\"/documents/<int:doc_id>\")\n@owns_document\ndef show_document(doc_id: int):\n    document = load_document(doc_id)\n    return jsonify(document)"
+     },
+     {
+      "path": "shop/security.py",
+      "start_line": 8,
+      "end_line": 18,
+      "quote": "def owns_document(view):\n    @wraps(view)\n    def inner(doc_id: int, *args, **kwargs):\n        if \"user_id\" not in session:\n            abort(401)\n        g.user_id = session[\"user_id\"]\n        if repo.find_for_owner(doc_id, g.user_id) is None:\n            abort(404)\n        return view(doc_id, *args, **kwargs)\n\n    return inner"
+     }
+    ]
+   }
+  }
+ ]
+}

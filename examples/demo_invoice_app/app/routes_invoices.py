@@ -34,3 +34,12 @@ def invoice_summary(invoice_id: int):
     invoice = db.get_invoice_by_id(invoice_id)
     require_invoice_owner(user, invoice)
     return jsonify({"id": invoice["id"], "amount": invoice["amount"]})
+
+
+@app.route("/invoices/<int:invoice_id>/download")
+@login_required
+def download_invoice(invoice_id: int):
+    invoice = db.get_invoice_by_id(invoice_id)
+    if invoice is None:
+        abort(404)
+    return jsonify(invoice)

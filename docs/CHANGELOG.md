@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- GitHub Action: the comment-posting job runs on macOS and verifies fixes (`--fix`), so it can post one-click
+  suggested changes itself (same-repository PRs only). This job now executes the PR head and the generated test
+  inside `sandbox-exec`; the earlier statement that it never executes PR code no longer holds. The sandbox was
+  checked on a GitHub macOS runner (35 verification tests passed).
 - Fix check: Bandit and Semgrep are re-run before and after a proposed patch; a remaining or new warning rejects it
   (lecturer's verification step). Applies to PR suggestions and to the new dashboard fix view. Earlier measured
   remediation results were produced without this rejection rule.

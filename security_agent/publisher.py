@@ -213,6 +213,9 @@ def _with_verified_fixes(res, root: str, settings: Settings):
             p, v = fix_and_verify(f, root, backend, scanner_check=scanner_rescan(settings))
             if v is not None:
                 f = with_verification(with_patch(f, p), v, p)
+            # CI log: why a finding has, or has no, suggested change (paths and verdicts only, scrubbed).
+            print(f"fix {f.path}:{f.start_line}: " + _scrub(f"{v.status}: {v.reason}" if v else f"{p.status}: {p.reason}"),
+                  file=sys.stderr)
         out.append(f)
     return res.model_copy(update={"findings": out})
 

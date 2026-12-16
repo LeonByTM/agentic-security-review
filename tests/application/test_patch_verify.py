@@ -441,3 +441,15 @@ def test_scanner_rescan_runs_the_real_scanners(tmp_path):
                                       "    subprocess.run(f'ping {host}', shell=True)\n")
     found = scanner_rescan(Settings.from_env({}))(tmp_path)
     assert "B602" in {x.rule_id for x in found}
+
+
+def test_test_writer_sees_what_the_target_imports(tmp_path):
+    from security_agent.patch_verify import _imported_files
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "__init__.py").write_text("app = object()\n")
+    (app / "auth.py").write_text("def current_user():\n    pass\n")
+    (app / "db.py").write_text("ITEMS = {}\n")
+    (app / "other.py").write_text("x = 1\n")
+    (app / "views.py").write_text("import os\nfrom . import app, db\nfrom .auth import current_user\n")
+    assert _imported_files(tmp_path, "app/views.py") == ["app/__init__.py", "app/db.py", "app/auth.py"]

@@ -506,3 +506,30 @@ def test_any_workflow_run_publisher_never_checks_out_pr_code():
                     ref = str((step.get("with") or {}).get("ref", ""))
                     assert "head" not in ref and "pull" not in ref, name
                 assert "pip install -r" not in step.get("run", ""), name
+
+
+def test_pr_changed_files_survive_the_snapshot_file_limit(monkeypatch, store, capsys):
+    """Real case (PR #4): files earlier in the walk filled max_files and the changed file was silently left out."""
+    import security_agent.snapshot as snapmod
+    from security_agent.config import Limits
+
+    base = _fake_git_factory(HEAD)
+
+    def fake_git(args, cwd, timeout=120):
+        if args[0] == "checkout":
+            (Path(cwd) / "aaa_results").mkdir(exist_ok=True)
+            for i in range(5):
+                (Path(cwd) / "aaa_results" / f"r{i}.py").write_text(f"x = {i}\n")
+        return base(args, cwd, timeout)
+
+    monkeypatch.setattr(snapmod, "_git", fake_git)
+    fetch = lambda o, r, n: fetch_pr_context(o, r, n, getter=FakeGitHub())  # noqa: E731
+    url = "https://github.com/owner/repo"
+    snap = snapmod.snapshot_github(url, store, pr_number=7, approved="owner/repo", pr_context_fetch=fetch,
+                                   limits=Limits(max_files=2))
+    assert "app/views.py" in snap.changed_files and "app/views.py" in snap.python_files
+    assert snapmod.changed_but_skipped(snap) == []
+    tiny = snapmod.snapshot_github(url, store, pr_number=7, approved="owner/repo", pr_context_fetch=fetch,
+                                   limits=Limits(max_files=0))
+    assert "app/views.py" in [s["path"] for s in snapmod.changed_but_skipped(tiny)]
+    assert "WARNING changed file not analysed: app/views.py" in capsys.readouterr().out

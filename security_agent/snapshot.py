@@ -113,7 +113,22 @@ def _git(args: list[str], cwd: Path, timeout: int = 120) -> subprocess.Completed
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout, check=False)
 
 
-def _inventory_and_copy(src: Path, dest: Path, limits: Limits) -> tuple[list[str], list[str], list[dict], int]:
+def analysis_roots(changed_py: list[str]) -> list[str]:
+    """Folders a change belongs to: the top two path levels of every changed file (the file itself at the root)."""
+    roots = set()
+    for f in changed_py:
+        parts = Path(f).parts
+        roots.add("/".join(parts[:2]) if len(parts) > 2 else (parts[0] if len(parts) == 2 else f))
+    return sorted(roots)
+
+
+def _inventory_and_copy(src: Path, dest: Path, limits: Limits,
+                        first: list[str] | None = None) -> tuple[list[str], list[str], list[dict], int]:
+    """Copy the analysable files within the limits. `first` (a PR's changed files) is copied before anything
+    else, then the rest of their project folders, so the limits can never push the change out."""
+    changed = set(first or [])
+    roots = tuple(f"{r}/" for r in analysis_roots(sorted(changed)))
+    eligible: list[tuple[str, Path, int]] = []
     files: list[str] = []
     py_files: list[str] = []
     skipped: list[dict] = []
@@ -151,19 +166,23 @@ def _inventory_and_copy(src: Path, dest: Path, limits: Limits) -> tuple[list[str
             if size > limits.max_file_bytes:
                 skipped.append({"path": rel, "reason": f"file too large ({size} bytes)"})
                 continue
-            if len(files) >= limits.max_files:
-                skipped.append({"path": rel, "reason": "max_files limit reached"})
-                continue
-            if total + size > limits.max_total_bytes:
-                skipped.append({"path": rel, "reason": "max_total_bytes limit reached"})
-                continue
-            target = dest / rel
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(full, target, follow_symlinks=False)
-            files.append(rel)
-            if full.suffix.lower() in (".py", ".pyi"):
-                py_files.append(rel)
-            total += size
+            eligible.append((rel, full, size))
+    if changed:  # stable sort: walk order is kept within each group
+        eligible.sort(key=lambda e: 0 if e[0] in changed else 1 if e[0].startswith(roots) else 2)
+    for rel, full, size in eligible:
+        if len(files) >= limits.max_files:
+            skipped.append({"path": rel, "reason": "max_files limit reached"})
+            continue
+        if total + size > limits.max_total_bytes:
+            skipped.append({"path": rel, "reason": "max_total_bytes limit reached"})
+            continue
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(full, target, follow_symlinks=False)
+        files.append(rel)
+        if full.suffix.lower() in (".py", ".pyi"):
+            py_files.append(rel)
+        total += size
     return files, py_files, skipped, total
 
 
@@ -199,12 +218,12 @@ def remove_snapshot_dir(path: Path) -> None:
     shutil.rmtree(path, ignore_errors=True)
 
 
-def _finalize(src_dir: Path, store: Path, limits: Limits, **meta) -> Snapshot:
+def _finalize(src_dir: Path, store: Path, limits: Limits, first: list[str] | None = None, **meta) -> Snapshot:
     store.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix="snap-", dir=store))
     src_copy = staging / "src"
     src_copy.mkdir()
-    files, py_files, skipped, total = _inventory_and_copy(src_dir, src_copy, limits)
+    files, py_files, skipped, total = _inventory_and_copy(src_dir, src_copy, limits, first)
     chash = _content_hash(src_copy, files)
     commit = meta.get("commit")
     ident = hashlib.sha256(f"{commit or ''}|{chash}".encode()).hexdigest()[:16]
@@ -235,6 +254,12 @@ def _finalize(src_dir: Path, store: Path, limits: Limits, **meta) -> Snapshot:
     snap.save(final / "snapshot.json")
     _make_read_only(final / "src")
     return snap
+
+
+def changed_but_skipped(snap: "Snapshot") -> list[dict]:
+    """Files the PR changes that were left out of the snapshot (limits, size, credential-like name, symlink)."""
+    changed = set(snap.changed_files or [])
+    return [s for s in snap.skipped if s["path"] in changed]
 
 
 PR_META_KEYS = ("source_kind", "ref", "changed_files", "pr_number", "head_sha", "base_sha", "pr_hunks",
@@ -371,11 +396,14 @@ def snapshot_github(
             pr_meta = pr_scope_metadata(owner, repo, pr_number, commit, fetch=pr_context_fetch)
             if pr_meta["pr_scope_status"] != "ok":
                 print(f"[intake] PR scope {pr_meta['pr_scope_status']}: {pr_meta['pr_scope_detail']}")
-        return _finalize(
-            work, store, limits,
+        snap = _finalize(
+            work, store, limits, first=pr_meta.get("changed_files"),
             source_kind="github_pr" if pr_number else "github",
             source=f"https://github.com/{owner}/{repo}",
             ref=target, commit=commit, dirty=False, **pr_meta,
         )
+        for item in changed_but_skipped(snap):
+            print(f"[intake] WARNING changed file not analysed: {item['path']} ({item['reason']})")
+        return snap
     finally:
         shutil.rmtree(work, ignore_errors=True)

@@ -45,7 +45,7 @@ from xml.etree import ElementTree
 from .findings import Category, Finding, VerificationStatus
 from .llm import LLMBackend, LLMError
 from .prompts import wrap_tool_output
-from .remediation import PatchError, PatchProposal, _apply_hunks, _safe_file, parse_unified_diff
+from .remediation import PatchError, PatchProposal, _apply_hunks, _safe_file, parse_unified_diff, propose_patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SANDBOX_EXEC = "/usr/bin/sandbox-exec"
@@ -63,6 +63,8 @@ REGRESSION_SYSTEM = """You write ONE self-contained pytest file that checks whet
 Rules:
 - Output a JSON object {"test_code": "<python source>"} and nothing else.
 - The test must FAIL while the vulnerability exists and PASS once it is fixed.
+- Test ONLY the code at the given Location: call only that function or route. Other code in the repository may
+  have its own unfixed bugs; a test that also exercises it fails even when this vulnerability is fixed.
 - Missing object-level authorization (IDOR): use two synthetic identities (an owner and a different user); the owner
   may access their object, the other user must be refused (e.g. 403/404 or an exception).
 - Path traversal: check that an allowed name works or is accepted and that a disallowed path (e.g. '../../etc/passwd')
@@ -218,7 +220,10 @@ def generate_regression_test(f: Finding, snapshot_root: str | Path, backend: LLM
             if f.category == Category.IDOR else
             "path traversal: one allowed and one disallowed path" if f.category == Category.PATH_TRAVERSAL else
             f.category.value)
+    lines = _safe_file(root, f.path).read_text(encoding="utf-8", errors="replace").splitlines()
+    target = "\n".join(lines[max(f.start_line - 1, 0):f.end_line])[:4000]
     parts = [f"Vulnerability: {kind}", f"Location: {f.path}:{f.start_line}-{f.end_line}",
+             wrap_tool_output("code at Location (test only this)", target),
              f"Repository files: {', '.join(sorted(p.relative_to(root).as_posix() for p in root.rglob('*.py')))}", ""]
     for p in files:
         parts.append(wrap_tool_output(f"file {p}", _safe_file(root, p).read_text(encoding="utf-8", errors="replace")))
@@ -472,3 +477,25 @@ def verify_with_generated_test(f: Finding, snapshot_root: str | Path, proposal: 
         feedback = (f"Result: {v.reason}\nPrevious test:\n{test[:4000]}\nOutput on the ORIGINAL (vulnerable) code:\n"
                     f"{redact(rt.get('original_tail', ''), 1200)}\nOutput on the PATCHED code:\n{redact(rt.get('patched_tail', ''), 1200)}")
     return v
+
+
+def fix_and_verify(f: Finding, snapshot_root: str | Path, backend: LLMBackend, *,
+                   rounds: int = 3) -> tuple[PatchProposal, PatchVerification | None]:
+    """Propose and verify a patch, retrying with the reason for rejection. The acceptance bar is unchanged:
+    only a patch whose regression test fails before and passes after is `verified`."""
+    feedback = None
+    proposal, result = None, None
+    for _ in range(max(rounds, 1)):
+        candidate = propose_patch(f, snapshot_root, backend, feedback)
+        if candidate.status != "proposed":
+            proposal = proposal or candidate
+            if candidate.status in ("not_eligible", "error"):
+                break
+            feedback = candidate.reason
+            continue
+        proposal = candidate
+        result = verify_with_generated_test(f, snapshot_root, candidate, backend)
+        if result.status == "verified" or not sandbox_available():
+            break
+        feedback = f"{result.reason}\nRejected patch:\n{candidate.diff}"
+    return proposal, result

@@ -202,17 +202,16 @@ def build_review(repo: str, number: int, *, expected_head: str | None, mode: str
 
 def _with_verified_fixes(res, root: str, settings: Settings):
     from .llm import make_backend
-    from .patch_verify import verify_with_generated_test, with_verification
-    from .remediation import propose_patch, with_patch
+    from .patch_verify import fix_and_verify, with_verification
+    from .remediation import with_patch
     if res.illustrative:
         return res
     backend = make_backend(settings)
     out = []
     for f in res.findings:
         if f.status.value == "confirmed":
-            p = propose_patch(f, root, backend)
-            if p.status == "proposed":
-                v = verify_with_generated_test(f, root, p, backend)
+            p, v = fix_and_verify(f, root, backend)
+            if v is not None:
                 f = with_verification(with_patch(f, p), v, p)
         out.append(f)
     return res.model_copy(update={"findings": out})

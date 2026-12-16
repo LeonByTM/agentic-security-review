@@ -378,3 +378,24 @@ def test_generated_test_is_asked_to_target_only_the_finding(snap):
     system, user = backend.messages[0]["content"], backend.messages[1]["content"]
     assert "Test ONLY the code at the given Location" in system
     assert "code at Location (test only this)" in user
+
+
+@pytest.mark.parametrize("statuses,expected_calls", [(["failed", "verified"], 2), (["failed"] * 5, 3)])
+def test_fix_and_verify_retries_with_the_reason_and_keeps_the_bar(monkeypatch, snap, statuses, expected_calls):
+    from security_agent import patch_verify as pv
+    from security_agent.remediation import PatchProposal
+
+    seen, results = [], list(statuses)
+
+    def fake_propose(f, root, backend, feedback=None):
+        seen.append(feedback)
+        return PatchProposal(f.id, "proposed", diff=f"diff {len(seen)}")
+
+    monkeypatch.setattr(pv, "propose_patch", fake_propose)
+    monkeypatch.setattr(pv, "sandbox_available", lambda: True)
+    monkeypatch.setattr(pv, "verify_with_generated_test",
+                        lambda f, root, p, backend: pv.PatchVerification(f.id, results.pop(0), "still open"))
+    proposal, result = pv.fix_and_verify(finding(), snap, object())
+    assert len(seen) == expected_calls and seen[0] is None and "still open" in seen[1] and "diff 1" in seen[1]
+    assert result.status == ("verified" if "verified" in statuses else "failed")
+    assert proposal.diff == f"diff {expected_calls}"

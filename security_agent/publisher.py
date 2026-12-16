@@ -36,6 +36,7 @@ from .config import Settings
 from .github.pr import API, _get, fetch_pr_context
 from .github.review import build_pr_review_preview, extract_markers, publish_preconditions
 from .github.scope import ChangedFileScope
+from .snapshot import analysis_roots
 
 MAX_TARBALL_BYTES = 50_000_000
 MAX_MEMBERS = 5000
@@ -105,16 +106,6 @@ def extract_tarball(blob: bytes, dest: Path, roots: list[str] | None = None,
             seen.add(posix.lower())
             written.append(posix)
     return written
-
-
-def analysis_roots(changed_py: list[str]) -> list[str]:
-    """Folders to analyse: the top two path levels of every changed Python file (the project the change
-    belongs to), so a PR to one example app is not reviewed against the whole repository."""
-    roots = set()
-    for f in changed_py:
-        parts = Path(f).parts
-        roots.add("/".join(parts[:2]) if len(parts) > 2 else (parts[0] if len(parts) == 2 else f))
-    return sorted(roots)
 
 
 def _bot_login(explicit: str | None) -> str:

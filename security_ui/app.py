@@ -23,6 +23,7 @@ import streamlit as st  # noqa: E402
 
 from security_agent.cli import _load_dotenv  # noqa: E402
 from security_agent.config import Settings  # noqa: E402
+from security_agent.snapshot import changed_but_skipped  # noqa: E402
 from security_ui.controller import (MODES, DashboardSession, EvaluationOutputError,  # noqa: E402
                                     find_evaluation_dirs, load_evaluation_output, metrics_table)
 
@@ -32,6 +33,12 @@ STATE_ICON = {"completed": "🟢", "partial": "🟠", "failed": "🔴", "blocked
 def esc(text) -> str:
     """Escape Markdown so untrusted text cannot create links, images or HTML."""
     return re.sub(r"([\\`*_{}\[\]()#+\-.!|<>~])", r"\\\1", str(text or ""))
+
+
+def source_label(source: str) -> str:
+    """A validated GitHub URL is shown as is (escaping it put backslashes into the link); anything else is escaped."""
+    ok = re.fullmatch(r"https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+", str(source or ""))
+    return str(source) if ok else esc(source)
 
 
 def get_session() -> DashboardSession:
@@ -90,9 +97,13 @@ def source_panel(sess: DashboardSession) -> None:
         cols[1].metric("Commit", (snap.commit or "n/a")[:12])
         cols[2].metric("Python files", len(snap.python_files))
         cols[3].metric("Skipped files", len(snap.skipped))
-        st.caption(f"Source: {esc(snap.source)} · ref {esc(snap.ref)} · fetched {sess.fetched_at} UTC"
+        st.caption(f"Source: {source_label(snap.source)} · ref {esc(snap.ref)} · fetched {sess.fetched_at} UTC"
                    + (" · ⚠️ worktree had uncommitted changes (snapshot = working tree)" if snap.dirty else "")
                    + (f" · PR scope: {len(snap.changed_files)} changed files" if snap.changed_files else ""))
+        left_out = changed_but_skipped(snap)
+        if left_out:
+            st.warning("Changed in this PR but NOT analysed: "
+                       + ", ".join(f"{esc(s['path'])} ({esc(s['reason'])})" for s in left_out[:10]))
 
 
 def controls(sess: DashboardSession) -> None:

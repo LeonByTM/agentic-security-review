@@ -5,7 +5,10 @@ import pytest
 from security_agent import pipeline
 from security_agent.config import Settings
 from security_agent.findings import ScannerRun
-from security_ui.controller import DashboardSession
+from security_agent.patch_verify import PatchVerification
+from security_agent.remediation import PatchProposal
+from security_ui import controller
+from security_ui.controller import DashboardSession, fix_checklist
 
 
 @pytest.fixture
@@ -96,3 +99,33 @@ def test_pr_preview_is_strict_and_never_publishable_for_mock(sess):
     reasons = " ".join(prev["blocking_reasons"])
     assert "mock" in reasons and "no PR changed-file scope" in reasons
     assert prev["payload"]["event"] == "COMMENT" and prev["payload"]["comments"] == []
+
+
+def test_fix_checklist_says_what_ran_and_what_did_not():
+    checks = {"applies_and_parses": True,
+              "rescan": {"reported_before": False, "still_reported": [], "new_warnings": []},
+              "regression_test": {"original_exit": 1, "patched_exit": 0}}
+    rows = {name: (icon, result) for icon, name, result in
+            fix_checklist(PatchVerification("x", "verified", "ok", checks))}
+    assert rows["Scanners re-run"][0] == "➖" and "never reported" in rows["Scanners re-run"][1]
+    assert rows["Existing tests"] == ("➖", "none found or not run")
+    assert rows["New test for this bug"][0] == "✅"
+    checks["rescan"] = {"reported_before": True, "still_reported": ["B602 in a.py"], "new_warnings": []}
+    rows = fix_checklist(PatchVerification("x", "failed", "after the patch", checks))
+    assert ("❌", "Scanners re-run", "still reported: B602 in a.py") in rows
+
+
+def test_fix_is_checked_with_a_scanner_rerun_and_cleared_with_new_results(sess, monkeypatch):
+    seen = {}
+
+    def fake(f, root, backend, scanner_check=None):
+        seen["check"] = scanner_check
+        return PatchProposal(f, "not_eligible", reason="no"), None
+
+    monkeypatch.setattr(controller, "fix_and_verify", fake)
+    sess.pull("demo")
+    monkeypatch.setattr(sess, "find", lambda mode, fid: fid)
+    sess.fix("combined", "f1")
+    assert callable(seen["check"]) and ("combined", "f1") in sess.fixes
+    sess.run("combined")
+    assert sess.fixes == {}

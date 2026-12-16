@@ -49,8 +49,14 @@ numbers are placeholders and the view says so.
    abstentions and failed runs. If the banner says ILLUSTRATIVE (mock), present it as a demo of the pipeline only.
 8. Optional: *Export* the JSON/Markdown report and show the (unpublished) GitHub review preview.
 
+## Fixes
+On a confirmed finding (modes B and C), **Propose and check a fix** asks the model for a patch and checks it on
+copies: it applies and parses, Bandit and Semgrep are re-run before and after (a warning that stays, or a new one
+above LOW severity, rejects the patch), the repository's tests must not get worse, and a generated test must fail
+before and pass after. The repository is never changed. Test execution needs macOS `sandbox-exec`.
+
 ## Not implemented
-Patch view (Chapter 08), publishing PR comments, background/async runs, authentication (local-only tool).
+Publishing PR comments from the dashboard, background/async runs, authentication (local-only tool).
 
 ## Verification so far
 `tests/ui/test_controller.py` (snapshot consistency, blocked/crash states, benchmark gating, export),

@@ -363,3 +363,18 @@ def test_test_importing_a_name_the_patch_renamed_stays_retryable(snap):
     assert p.status == "proposed", p.reason
     v = verify_patch(finding(), snap, p, regression_test=REGRESSION)
     assert v.status == "not_verified" and "fails on both" in v.reason, v.reason
+
+
+def test_generated_test_is_asked_to_target_only_the_finding(snap):
+    """Real case: a correct ownership check was rejected because the test also hit other, still-open endpoints."""
+    class Recording(FakeBackend):
+        def chat(self, messages, **kw):
+            self.messages = messages
+            return super().chat(messages, **kw)
+
+    backend = Recording(json.dumps({"test_code": REGRESSION}))
+    f = finding()
+    generate_regression_test(f, snap, backend)
+    system, user = backend.messages[0]["content"], backend.messages[1]["content"]
+    assert "Test ONLY the code at the given Location" in system
+    assert "code at Location (test only this)" in user

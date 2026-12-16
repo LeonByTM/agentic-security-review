@@ -63,6 +63,8 @@ REGRESSION_SYSTEM = """You write ONE self-contained pytest file that checks whet
 Rules:
 - Output a JSON object {"test_code": "<python source>"} and nothing else.
 - The test must FAIL while the vulnerability exists and PASS once it is fixed.
+- Test ONLY the code at the given Location: call only that function or route. Other code in the repository may
+  have its own unfixed bugs; a test that also exercises it fails even when this vulnerability is fixed.
 - Missing object-level authorization (IDOR): use two synthetic identities (an owner and a different user); the owner
   may access their object, the other user must be refused (e.g. 403/404 or an exception).
 - Path traversal: check that an allowed name works or is accepted and that a disallowed path (e.g. '../../etc/passwd')
@@ -218,7 +220,10 @@ def generate_regression_test(f: Finding, snapshot_root: str | Path, backend: LLM
             if f.category == Category.IDOR else
             "path traversal: one allowed and one disallowed path" if f.category == Category.PATH_TRAVERSAL else
             f.category.value)
+    lines = _safe_file(root, f.path).read_text(encoding="utf-8", errors="replace").splitlines()
+    target = "\n".join(lines[max(f.start_line - 1, 0):f.end_line])[:4000]
     parts = [f"Vulnerability: {kind}", f"Location: {f.path}:{f.start_line}-{f.end_line}",
+             wrap_tool_output("code at Location (test only this)", target),
              f"Repository files: {', '.join(sorted(p.relative_to(root).as_posix() for p in root.rglob('*.py')))}", ""]
     for p in files:
         parts.append(wrap_tool_output(f"file {p}", _safe_file(root, p).read_text(encoding="utf-8", errors="replace")))

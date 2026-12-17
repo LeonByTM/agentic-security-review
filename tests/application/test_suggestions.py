@@ -35,11 +35,11 @@ def _comment(prev):
     return c
 
 
-def test_verified_single_hunk_in_diff_becomes_multiline_suggestion():
+def test_verified_single_hunk_in_diff_becomes_a_suggestion_on_the_changed_lines():
     prev = build_pr_review_preview(result([fixed(ONE_HUNK)]), _scope())
     c = _comment(prev)
-    assert (c["start_line"], c["line"], c["start_side"], c["side"]) == (11, 13, "RIGHT", "RIGHT")
-    assert "```suggestion\nline11\nif not owner_ok(user, obj):\n    abort(403)\nline13\n```" in c["body"]
+    assert (c["line"], c["side"]) == (12, "RIGHT") and "start_line" not in c  # only the changed line
+    assert "```suggestion\nif not owner_ok(user, obj):\n    abort(403)\n```" in c["body"]
     assert "nothing is applied or merged automatically" in c["body"]
     assert prev["suggestions"] == [prev["inline"][0]] and prev["published"] is False
     assert validate_review_payload(prev["payload"], HEAD, _scope()) == []
@@ -88,3 +88,35 @@ def test_validation_of_multiline_ranges():
 def test_suggestion_never_published(no_network):  # noqa: F811
     prev = build_pr_review_preview(result([fixed(ONE_HUNK)]), _scope())
     assert prev["published"] is False and no_network == []
+
+
+DECORATOR_CONTEXT = """--- a/app/views.py
++++ b/app/views.py
+@@ -10,5 +10,5 @@
+ @app.route("/x")
+ @login_required
+ def view(i):
+-    obj = get(i)
++    obj = get_for_user(i, g.user.id)
+     return obj
+"""
+
+INSERT_ONLY = """--- a/app/views.py
++++ b/app/views.py
+@@ -11,2 +11,4 @@
+ line11
++if not owner_ok(user, obj):
++    abort(403)
+ line12
+"""
+
+
+def test_context_the_sanitiser_would_alter_does_not_stop_the_suggestion():
+    c = patch_for_comment(fixed(DECORATOR_CONTEXT, line=13), {n: 1 for n in range(10, 16)}.keys())
+    assert c == {"kind": "suggestion", "start_line": 13, "line": 13, "text": "    obj = get_for_user(i, g.user.id)"}
+
+
+def test_pure_insertion_keeps_one_line_as_anchor():
+    c = patch_for_comment(fixed(INSERT_ONLY), set(range(10, 14)))
+    assert c == {"kind": "suggestion", "start_line": 11, "line": 11,
+                 "text": "line11\nif not owner_ok(user, obj):\n    abort(403)"}

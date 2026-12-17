@@ -148,13 +148,27 @@ def patch_for_comment(f: Finding, diff_lines: set[int]) -> dict | None:
     if len(patches) != 1 or patches[0].path != f.path or len(patches[0].hunks) != 1:
         return diff_text
     h = patches[0].hunks[0]
-    old_lines = [ln for ln in h.lines if ln[0] in " -"]
+    # Only the changed lines go into the suggestion (a pure insertion keeps one neighbouring line as its anchor):
+    # unchanged context would have to match the sanitiser byte for byte, and a decorator line starting with
+    # "@" never does.
+    changed = [i for i, ln in enumerate(h.lines) if ln[0] in "+-"]
+    if not changed:
+        return diff_text
+    lo, hi = changed[0], changed[-1]
+    if not any(h.lines[i][0] == "-" for i in range(lo, hi + 1)):
+        if lo > 0:
+            lo -= 1
+        elif hi + 1 < len(h.lines):
+            hi += 1
+    lines = h.lines[lo:hi + 1]
+    old_lines = [ln for ln in lines if ln[0] in " -"]
     if not old_lines:
         return diff_text
-    start, end = h.old_start, h.old_start + len(old_lines) - 1
+    start = h.old_start + sum(1 for ln in h.lines[:lo] if ln[0] in " -")
+    end = start + len(old_lines) - 1
     if not all(n in diff_lines for n in range(start, end + 1)):
         return diff_text
-    replacement = "\n".join(ln[1:] for ln in h.lines if ln[0] in " +")
+    replacement = "\n".join(ln[1:] for ln in lines if ln[0] in " +")
     if sanitize_code(replacement, 1500) != replacement:  # would be altered: a suggestion must be exact
         return diff_text
     return {"kind": "suggestion", "start_line": start, "line": end, "text": replacement}

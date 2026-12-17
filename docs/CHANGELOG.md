@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+- GitHub Action: the comment-posting job runs on macOS and verifies fixes (`--fix`), so it can post one-click
+  suggested changes itself (same-repository PRs only). This job now executes the PR head and the generated test
+  inside `sandbox-exec`; the earlier statement that it never executes PR code no longer holds. The sandbox was
+  checked on a GitHub macOS runner (35 verification tests passed).
+- Fix check: Bandit and Semgrep are re-run before and after a proposed patch; a remaining or new warning rejects it
+  (lecturer's verification step). Applies to PR suggestions and to the new dashboard fix view. Earlier measured
+  remediation results were produced without this rejection rule.
+- Test generator: also sees the files the target imports and must sign users in the way the application does; on
+  the demo app its ownership tests had failed with 401 (never signed in). Developed against the demo app only.
+
 ## 0.3.0 — 2026-12-13 (owner machine, real model, held-out benchmark)
 - Environment: Python 3.12 venv on the owner's Intel Mac; Semgrep 1.182.1 (1.189.0 has no macOS x86_64 wheel, D-012).
 - Model: OpenAI API approved (D-011); `gpt-4.1-mini` probe succeeded; first real development-set run of modes A/B/C.

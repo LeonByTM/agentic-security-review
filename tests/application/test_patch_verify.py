@@ -9,11 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from security_agent.findings import (Category, Evidence, EvidenceStatus, Finding, FindingSource, InvestigationStatus,
-                                     VerificationStatus)
+from security_agent.config import Settings
+from security_agent.findings import (Category, Evidence, EvidenceStatus, Finding, FindingSource,
+                                     InvestigationStatus, Severity, VerificationStatus)
 from security_agent.llm import ChatResponse
-from security_agent.patch_verify import (generate_regression_test, run_sandboxed, sandbox_available, verify_patch,
-                                         with_verification)
+from security_agent.patch_verify import (RescanError, compare_scans, generate_regression_test, run_sandboxed,
+                                         sandbox_available, scanner_rescan, verify_patch, with_verification)
 from security_agent.remediation import PatchError, PatchProposal, propose_patch
 
 needs_sandbox = pytest.mark.skipif(not sandbox_available(), reason="macOS sandbox-exec required and usable (nested sandboxes are refused, e.g. under devtools verification)")
@@ -399,3 +400,56 @@ def test_fix_and_verify_retries_with_the_reason_and_keeps_the_bar(monkeypatch, s
     assert len(seen) == expected_calls and seen[0] is None and "still open" in seen[1] and "diff 1" in seen[1]
     assert result.status == ("verified" if "verified" in statuses else "failed")
     assert proposal.diff == f"diff {expected_calls}"
+
+
+def _warning(rule, severity=Severity.HIGH, line=5, category=Category.IDOR, path="store.py"):
+    return Finding(category=category, title=rule, path=path, start_line=line, end_line=line,
+                   source=FindingSource.BANDIT, rule_id=rule, severity=severity)
+
+
+def test_compare_scans_counts_by_rule_not_line_and_ignores_new_low_notes():
+    f = finding()
+    gone = compare_scans(f, [_warning("B602")], [_warning("B603", Severity.LOW, line=9)])
+    assert gone == {"reported_before": True, "still_reported": [], "new_warnings": []}
+    moved = compare_scans(f, [_warning("B602")], [_warning("B602", line=40)])
+    assert moved["still_reported"] == ["B602 in store.py"] and moved["new_warnings"] == []
+    added = compare_scans(f, [], [_warning("B307")])
+    assert added["reported_before"] is False and added["new_warnings"] == ["B307 in store.py"]
+
+
+@pytest.mark.parametrize("after,needle", [([_warning("B602")], "still report"),
+                                          ([_warning("B307", line=30)], "adds a scanner warning")])
+def test_rescan_rejects_a_patch_without_running_anything(snap, monkeypatch, after, needle):
+    import security_agent.patch_verify as pv
+    monkeypatch.setattr(pv, "run_sandboxed", lambda *a, **k: pytest.fail("must not execute"))
+    scans = [[_warning("B602")], after]
+    v = verify_patch(finding(), snap, proposal(snap), regression_test=REGRESSION,
+                     scanner_check=lambda d: scans.pop(0))
+    assert v.status == "failed" and needle in v.reason and v.checks["rescan"]
+
+
+def test_a_scanner_that_does_not_run_is_not_read_as_quiet(snap):
+    def broken(_):
+        raise RescanError("semgrep: executable not found")
+
+    v = verify_patch(finding(), snap, proposal(snap), regression_test=REGRESSION, scanner_check=broken)
+    assert v.status == "not_verified" and "could not be re-run" in v.reason
+
+
+def test_scanner_rescan_runs_the_real_scanners(tmp_path):
+    (tmp_path / "ping.py").write_text("import subprocess\n\n\ndef ping(host):\n"
+                                      "    subprocess.run(f'ping {host}', shell=True)\n")
+    found = scanner_rescan(Settings.from_env({}))(tmp_path)
+    assert "B602" in {x.rule_id for x in found}
+
+
+def test_test_writer_sees_what_the_target_imports(tmp_path):
+    from security_agent.patch_verify import _imported_files
+    app = tmp_path / "app"
+    app.mkdir()
+    (app / "__init__.py").write_text("app = object()\n")
+    (app / "auth.py").write_text("def current_user():\n    pass\n")
+    (app / "db.py").write_text("ITEMS = {}\n")
+    (app / "other.py").write_text("x = 1\n")
+    (app / "views.py").write_text("import os\nfrom . import app, db\nfrom .auth import current_user\n")
+    assert _imported_files(tmp_path, "app/views.py") == ["app/__init__.py", "app/db.py", "app/auth.py"]

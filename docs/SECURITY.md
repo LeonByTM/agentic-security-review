@@ -14,7 +14,7 @@
 | Budgets | candidates, tool calls per candidate and per run, tokens per run, timeouts | `config.Limits`, `pipeline.py` |
 | Evidence | quotes verified against the snapshot; unsupported confirmations downgraded | `evidence.py` |
 | Results hygiene | settings serialized without key or full endpoint URL | `config.public_dict` |
-| GitHub publishing | not implemented; preview only; CI analysis job has `contents: read`, no secrets, `persist-credentials: false` | `github/pr.py`, `.github/workflows/` |
+| GitHub publishing | analysis job (runs PR code): `contents: read`, no secrets, `persist-credentials: false`. Publish job (default-branch definition): comments only. For same-repository PRs it verifies fixes, which executes the PR head and a model-written test inside `sandbox-exec` (no network, no fork, scrubbed environment) in a job that holds the model key and comment token; acceptable only because those authors already have write access. Forks never get `--fix` or the key | `publisher.py`, `patch_verify.py`, `.github/workflows/` |
 | Dashboard | binds localhost (`.streamlit/config.toml`); untrusted text escaped, never `unsafe_allow_html`; secrets stay server-side | `security_ui/app.py` |
 
 Residual risks: permission-based read-only snapshots do not stop a root process; redaction is best-effort;

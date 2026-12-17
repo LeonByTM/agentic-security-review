@@ -21,7 +21,10 @@ from security_agent.evaluation import aggregate, score_case
 from security_agent.findings import Finding, RunResult
 from security_agent.github.review import build_pr_review_preview
 from security_agent.github.scope import ChangedFileScope
+from security_agent.llm import make_backend
+from security_agent.patch_verify import PatchVerification, fix_and_verify, scanner_rescan
 from security_agent.pipeline import run_mode
+from security_agent.remediation import PatchProposal
 from security_agent.report import render_comparison_markdown, render_run_markdown
 from security_agent.snapshot import Snapshot, snapshot_github, snapshot_local
 
@@ -31,6 +34,39 @@ LABEL_FILES = [PROJECT_ROOT / "evaluation" / "demo_labels.json",
                PROJECT_ROOT / "evaluation" / "development" / "ground_truth.json",
                PROJECT_ROOT / "evaluation" / "benchmark" / "ground_truth.json"]
 MODES = ("scanner", "llm", "combined")
+
+
+def fix_checklist(v: PatchVerification) -> list[tuple[str, str, str]]:
+    """(icon, check, result) for each check a proposed fix went through; a check that did not run says so."""
+    c = v.checks
+    applied = c.get("applies_and_parses")
+    rows = [("✅" if applied else "❌" if v.status == "failed" else "➖", "Patch applies to a copy and parses",
+             "yes" if applied else "no" if v.status == "failed" else "not checked")]
+    scan = c.get("rescan")
+    if scan is None:
+        rows.append(("➖", "Scanners re-run", "not run"))
+    elif scan["still_reported"]:
+        rows.append(("❌", "Scanners re-run", "still reported: " + ", ".join(scan["still_reported"])))
+    elif scan["new_warnings"]:
+        rows.append(("❌", "Scanners re-run", "new warning: " + ", ".join(scan["new_warnings"])))
+    elif scan["reported_before"]:
+        rows.append(("✅", "Scanners re-run", "the warning is gone and no new one appeared"))
+    else:
+        rows.append(("➖", "Scanners re-run", "no new warning; they never reported this bug, so this says nothing about it"))
+    tests = c.get("repo_tests")
+    if tests is None:
+        rows.append(("➖", "Existing tests", "none found or not run"))
+    else:
+        worse = "tests worse" in v.reason
+        rows.append(("❌" if worse else "✅", "Existing tests", "worse after the patch" if worse else "not worse"))
+    test = c.get("regression_test")
+    if test is None:
+        rows.append(("➖", "New test for this bug", "not run"))
+    else:
+        good = test["original_exit"] == 1 and test["patched_exit"] == 0
+        rows.append(("✅" if good else "❌", "New test for this bug",
+                     "fails before the patch and passes after" if good else "did not show that the patch fixes it"))
+    return rows
 
 
 @dataclass
@@ -43,6 +79,7 @@ class DashboardSession:
     results: dict[str, RunResult] = field(default_factory=dict)
     log: list[str] = field(default_factory=list)
     errors: dict[str, str] = field(default_factory=dict)
+    fixes: dict[tuple[str, str], tuple[PatchProposal, PatchVerification | None]] = field(default_factory=dict)
 
     # ------------------------------------------------------------------ intake
     def pull(self, kind: str, value: str = "", ref: str | None = None, pr: int | None = None) -> Snapshot:
@@ -62,6 +99,7 @@ class DashboardSession:
         if self.snapshot is None or snap.snapshot_id != self.snapshot.snapshot_id:
             self.results.clear()
             self.errors.clear()
+            self.fixes.clear()
         self.snapshot = snap
         self.fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         self.log.append(f"snapshot {snap.snapshot_id} pinned ({len(snap.python_files)} Python files)")
@@ -88,6 +126,7 @@ class DashboardSession:
             raise
         self.errors.pop(mode, None)
         self.results[mode] = res
+        self.fixes = {k: v for k, v in self.fixes.items() if k[0] != mode}
         return res
 
     def run_all(self, progress: Callable[[str], None] | None = None) -> dict[str, RunResult]:
@@ -136,6 +175,18 @@ class DashboardSession:
         if not res:
             return None
         return next((f for f in res.findings if f.id == finding_id), None)
+
+    # ------------------------------------------------------------------ fixes
+    def fix(self, mode: str, finding_id: str) -> tuple[PatchProposal, PatchVerification | None]:
+        """Propose a patch for a finding and check it on copies. The repository itself is never changed."""
+        f = self.find(mode, finding_id)
+        if f is None:
+            raise ValueError("unknown finding")
+        out = fix_and_verify(f, self.snapshot.root, make_backend(self.settings),
+                             scanner_check=scanner_rescan(self.settings))
+        self.fixes[mode, finding_id] = out
+        self.log.append(f"fix for {finding_id}: {out[1].status if out[1] else out[0].status}")
+        return out
 
     # ------------------------------------------------------------------ benchmark
     def labeled_case(self) -> tuple[dict, int, str] | None:

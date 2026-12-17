@@ -25,7 +25,7 @@ from security_agent.cli import _load_dotenv  # noqa: E402
 from security_agent.config import Settings  # noqa: E402
 from security_agent.snapshot import changed_but_skipped  # noqa: E402
 from security_ui.controller import (MODES, DashboardSession, EvaluationOutputError,  # noqa: E402
-                                    find_evaluation_dirs, load_evaluation_output, metrics_table)
+                                    find_evaluation_dirs, fix_checklist, load_evaluation_output, metrics_table)
 
 STATE_ICON = {"completed": "🟢", "partial": "🟠", "failed": "🔴", "blocked": "⛔", "error": "🔴", "not_run": "⚪"}
 
@@ -239,7 +239,39 @@ def findings_view(sess: DashboardSession) -> None:
             st.dataframe(pd.DataFrame([{"step": t.step, "tool": t.tool, "arguments": json.dumps(t.arguments),
                                         "ok": t.ok, "evidence": ", ".join(t.evidence_refs), "summary": t.summary}
                                        for t in f.trace]), width="stretch", hide_index=True)
-        st.caption("Patch proposals and verification are not implemented (optional Chapter 08).")
+        fix_view(sess, mode, f)
+
+
+def fix_view(sess: DashboardSession, mode: str, f) -> None:
+    st.markdown("**Fix**")
+    if f.status.value != "confirmed":
+        st.caption("Fixes are offered for confirmed findings only (modes B and C).")
+        return
+    st.caption("Asks the model for a patch, applies it to a copy, re-runs the scanners and tests. Uses model calls; "
+               "your repository is not changed.")
+    if st.button("🔧 Propose and check a fix", key=f"fix-{mode}-{f.id}"):
+        try:
+            with st.spinner("Writing and checking a fix… this can take a few minutes"):
+                sess.fix(mode, f.id)
+        except Exception as exc:
+            st.error(f"Fix failed: {esc(exc)}")
+    done = sess.fixes.get((mode, f.id))
+    if not done:
+        return
+    proposal, v = done
+    if proposal.illustrative:
+        st.warning("MOCK model: this fix is a placeholder.", icon="🧪")
+    if v is None:
+        st.info(f"No patch: {esc(proposal.reason)}")
+        return
+    if v.status == "verified":
+        st.success("Verified: all checks that apply passed. Review it before using it.", icon="✅")
+    else:
+        st.warning(f"Not verified, do not apply as it is: {esc(v.reason)}", icon="⚠️")
+    st.code(proposal.diff, language="diff")
+    for icon, name, result in fix_checklist(v):
+        st.markdown(f"{icon} **{name}:** {esc(result)}")
+    st.caption(esc(v.caveat))
 
 
 def benchmark_view(sess: DashboardSession) -> None:

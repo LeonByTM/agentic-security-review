@@ -202,7 +202,7 @@ def build_review(repo: str, number: int, *, expected_head: str | None, mode: str
 
 def _with_verified_fixes(res, root: str, settings: Settings):
     from .llm import make_backend
-    from .patch_verify import fix_and_verify, with_verification
+    from .patch_verify import fix_and_verify, scanner_rescan, with_verification
     from .remediation import with_patch
     if res.illustrative:
         return res
@@ -210,9 +210,12 @@ def _with_verified_fixes(res, root: str, settings: Settings):
     out = []
     for f in res.findings:
         if f.status.value == "confirmed":
-            p, v = fix_and_verify(f, root, backend)
+            p, v = fix_and_verify(f, root, backend, scanner_check=scanner_rescan(settings))
             if v is not None:
                 f = with_verification(with_patch(f, p), v, p)
+            # CI log: why a finding has, or has no, suggested change (paths and verdicts only, scrubbed).
+            print(f"fix {f.path}:{f.start_line}: " + _scrub(f"{v.status}: {v.reason}" if v else f"{p.status}: {p.reason}"),
+                  file=sys.stderr)
         out.append(f)
     return res.model_copy(update={"findings": out})
 

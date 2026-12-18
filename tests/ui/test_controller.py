@@ -129,3 +129,47 @@ def test_fix_is_checked_with_a_scanner_rerun_and_cleared_with_new_results(sess, 
     assert callable(seen["check"]) and ("combined", "f1") in sess.fixes
     sess.run("combined")
     assert sess.fixes == {}
+
+
+def test_findings_view_has_no_duplicate_ids(sess):
+    from types import SimpleNamespace as NS
+
+    def fnd(fid, status, title):
+        return NS(id=fid, status=NS(value=status), title=title)
+
+    results = {"combined": NS(findings=[fnd("F-1", "dismissed", "a"), fnd("F-1", "confirmed", "b"), fnd("F-2", "confirmed", "c")]),
+               "llm": NS(findings=[fnd("F-1", "confirmed", "d")])}
+    sess.current_results = lambda: results
+    got = sess.all_findings()
+    assert [(m, f.id) for m, f in got] == [("combined", "F-1"), ("combined", "F-2"), ("llm", "F-1")]
+    assert next(f for m, f in got if m == "combined" and f.id == "F-1").title == "b"  # the confirmed one is kept
+    assert sess.find("combined", "F-1").title == "b"
+
+
+def test_slide_summary_matches_the_saved_evaluation_results():
+    found, alarms = controller.slide_summary()
+    mine = next(r for r in found if r["Test set"] == "My benchmark")
+    assert (mine["A · Scanners"], mine["B · LLM alone"], mine["C · Agent"]) == ("0 of 20", "12 of 20", "6 of 20")
+    mine_fa = next(r for r in alarms if r["Test set"] == "My benchmark")
+    assert (mine_fa["A · Scanners"], mine_fa["B · LLM alone"], mine_fa["C · Agent"]) == ("1 of 24", "4 of 24", "0 of 24")
+
+
+def test_pygoat_set_scores_like_the_evaluation(tmp_path):
+    """A whole set pinned under neutral names is scored with the labels (scanner mode is deterministic)."""
+    import hashlib
+    import shutil
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2] / "evaluation" / "external_pygoat"
+    dest, names = tmp_path / "set", {}
+    for case in sorted(d for d in (root / "cases").iterdir() if d.is_dir()):
+        neutral = "c_" + hashlib.sha256(case.name.encode()).hexdigest()[:6]
+        shutil.copytree(case, dest / neutral, ignore=shutil.ignore_patterns("__pycache__"))
+        names[neutral] = case.name
+    pipeline.clear_scan_cache()  # real scanners here: the shared `sess` fixture stubs them out
+    sess = DashboardSession(settings=Settings.from_env(env={}), store=tmp_path / "store", out_dir=tmp_path / "out")
+    sess.register_labeled_set(dest, root, names)
+    sess.pull("local", str(dest))
+    sess.run("scanner")
+    assert controller.bug_counts(sess.benchmark(), "scanner") == {"found": 7, "bugs": 8, "false_alarms": 2, "safe": 8}
+    assert controller.bug_counts(None, "scanner") is None

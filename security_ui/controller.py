@@ -80,6 +80,26 @@ class DashboardSession:
     log: list[str] = field(default_factory=list)
     errors: dict[str, str] = field(default_factory=dict)
     fixes: dict[tuple[str, str], tuple[PatchProposal, PatchVerification | None]] = field(default_factory=dict)
+    extra_labeled: dict[str, tuple[dict, int, str]] = field(default_factory=dict)  # resolved path -> labeled case
+
+    def register_labeled_set(self, folder: str | Path, dataset_dir: Path, neutral_names: dict[str, str]) -> None:
+        """Register a folder that holds every case of an evaluation set, copied under neutral names
+        (neutral name -> case folder name), so the pinned snapshot can be scored like the evaluation does.
+        The labels stay in this process; they are never part of the snapshot the model reads."""
+        ds = json.loads((dataset_dir / "ground_truth.json").read_text())
+        to_neutral = {folder_name: neutral for neutral, folder_name in neutral_names.items()}
+        instances = []
+        for case in ds["cases"]:
+            neutral = to_neutral.get(Path(case["path"]).name)
+            if neutral is None:
+                continue
+            for inst in case["instances"]:
+                inst = dict(inst)
+                inst["locations"] = [{**loc, "path": f"{neutral}/{loc['path']}"} for loc in inst["locations"]]
+                instances.append(inst)
+        merged = {"case_id": ds.get("dataset", dataset_dir.name), "instances": instances}
+        self.extra_labeled[str(Path(folder).resolve())] = (
+            merged, int(ds.get("matching_tolerance_lines", 5)), ds.get("dataset", dataset_dir.name))
 
     # ------------------------------------------------------------------ intake
     def pull(self, kind: str, value: str = "", ref: str | None = None, pr: int | None = None) -> Snapshot:
@@ -159,22 +179,46 @@ class DashboardSession:
         return {m: r for m, r in self.results.items() if r.snapshot.get("snapshot_id") == self.snapshot.snapshot_id}
 
     def all_findings(self) -> list[tuple[str, Finding]]:
-        return [(m, f) for m, r in self.current_results().items() for f in r.findings]
+        """Findings of the current results, one per (mode, id). The id is a hash of source, category, file, line and
+        rule, so two findings with the same id are the same issue reported twice: keep one, preferring a confirmed
+        one. This only changes what the dashboard shows; stored results and evaluation counts are untouched."""
+        kept: dict[tuple[str, str], Finding] = {}
+        for m, r in self.current_results().items():
+            for f in r.findings:
+                old = kept.get((m, f.id))
+                if old is None or (f.status.value == "confirmed" and old.status.value != "confirmed"):
+                    kept[m, f.id] = f
+        return [(m, f) for (m, _), f in kept.items()]
+
+    def scored_as(self) -> dict[tuple[str, str], str]:
+        """(mode, finding id) -> 'found' | 'false alarm' for findings that matched a labelled case; empty if unlabelled."""
+        out: dict[tuple[str, str], str] = {}
+        bench = self.benchmark()
+        for m, info in ((bench or {}).get("modes") or {}).items():
+            for inst in info.get("instances") or []:
+                label = {"TP": "found", "FP": "false alarm"}.get(inst["outcome"])
+                if label:
+                    for fid in inst["matched_findings"]:
+                        out[m, fid] = label
+            for fid in info.get("unmatched_positive") or []:
+                out.setdefault((m, fid), "false alarm")
+        return out
 
     def findings_rows(self) -> list[dict]:
         rows = []
+        scored = self.scored_as()
+        labelled = self.labeled_case() is not None
         for m, f in self.all_findings():
-            rows.append({"mode": m, "id": f.id, "status": f.status.value, "category": f.category.value,
+            rows.append({"mode": m, "id": f.id, "status": f.status.value,
+                         **({"scored as": scored.get((m, f.id), "not scored")} if labelled else {}),
+                         "category": f.category.value,
                          "severity": f.severity.value, "confidence": f.confidence.value, "path": f.path,
                          "line": f.start_line, "source": f.source.value, "rule": f.rule_id or "",
                          "evidence": f.evidence_status.value, "title": f.title})
         return rows
 
     def find(self, mode: str, finding_id: str) -> Finding | None:
-        res = self.current_results().get(mode)
-        if not res:
-            return None
-        return next((f for f in res.findings if f.id == finding_id), None)
+        return next((f for m, f in self.all_findings() if m == mode and f.id == finding_id), None)
 
     # ------------------------------------------------------------------ fixes
     def fix(self, mode: str, finding_id: str) -> tuple[PatchProposal, PatchVerification | None]:
@@ -194,6 +238,8 @@ class DashboardSession:
         if self.snapshot is None or self.snapshot.source_kind != "local":
             return None
         src = Path(self.snapshot.source).resolve()
+        if str(src) in self.extra_labeled:
+            return self.extra_labeled[str(src)]
         for lf in LABEL_FILES:
             if not lf.is_file():
                 continue
@@ -405,3 +451,39 @@ def _evaluation_view(out_dir: Path, summary: dict, records: dict) -> dict:
 def metrics_table(view: dict, repeat: int = 0, include_all: bool = True) -> list[dict]:
     """Per-mode, per-category rows of one repeat (the first by default), ready for a table."""
     return [r for r in view["category_rows"] if r["repeat"] == repeat and (include_all or r["category"] != "ALL")]
+
+
+# The saved evaluation runs behind the slides' "Bugs found on each test set" table (first run of each).
+SLIDE_SETS = [
+    ("My benchmark", "benchmark-primary-stock/eval-benchmark-20261214T102400Z"),
+    ("PyGoat, patterns", "external-pygoat/eval-external-pygoat-20261214T174535Z"),
+    ("PyGoat, access control", "external-pygoat-logic/eval-external-pygoat-logic-20261214T182941Z"),
+    ("Context pairs", "context-dependent/eval-context-dependent-20261214T185553Z"),
+]
+_MODE_COLS = (("scanner", "A · Scanners"), ("llm", "B · LLM alone"), ("combined", "C · Agent"))
+
+
+def slide_summary(results_dir: Path | None = None) -> tuple[list[dict], list[dict]]:
+    """(bugs_found_rows, false_alarm_rows) read from saved evaluation outputs; nothing is recomputed or re-run.
+    Bugs found = true positives of the real bugs; false alarms = false positives on the safe cases (first run)."""
+    root = Path(results_dir) if results_dir else PROJECT_ROOT / "evaluation" / "results"
+    found_rows, fa_rows = [], []
+    for label, rel in SLIDE_SETS:
+        out = load_evaluation_output(str(root / rel))
+        by_mode = {r["mode"]: r for r in metrics_table(out) if r["category"] == "ALL" and r["repeat"] == 0}
+        any_row = next(iter(by_mode.values()))
+        bugs, safe = any_row["TP"] + any_row["FN"], any_row["FP"] + any_row["TN"]
+        found_rows.append({"Test set": label, "Real bugs": bugs,
+                           **{name: (f"{by_mode[m]['TP']} of {bugs}" if m in by_mode else "–") for m, name in _MODE_COLS}})
+        fa_rows.append({"Test set": label, "Safe cases": safe,
+                        **{name: (f"{by_mode[m]['FP']} of {safe}" if m in by_mode else "–") for m, name in _MODE_COLS}})
+    return found_rows, fa_rows
+
+
+def bug_counts(bench: dict | None, mode: str) -> dict | None:
+    """Plain counts for one mode from sess.benchmark(): real bugs found of N, false alarms on M safe cases."""
+    m = ((bench or {}).get("modes") or {}).get(mode)
+    if not m or not m.get("metrics"):
+        return None
+    a = m["metrics"]["ALL"]
+    return {"found": a["TP"], "bugs": a["TP"] + a["FN"], "false_alarms": a["FP"], "safe": a["FP"] + a["TN"]}

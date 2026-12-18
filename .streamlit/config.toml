@@ -8,3 +8,21 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "minimal"
+
+[theme]
+base = "light"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EAF0FA"
+primaryColor = "#0B3D91"
+textColor = "#0A1F44"
+linkColor = "#0B3D91"
+borderColor = "#B8C7E0"
+chartCategoricalColors = ["#0B3D91", "#3A6EC4", "#8FB0E3", "#051C45"]
+
+[theme.sidebar]
+backgroundColor = "#0A1F44"
+secondaryBackgroundColor = "#14316B"
+primaryColor = "#8FB0E3"
+textColor = "#FFFFFF"
+linkColor = "#8FB0E3"
+borderColor = "#2A4A85"

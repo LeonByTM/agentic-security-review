@@ -93,3 +93,20 @@ Owner deadline: Tuesday 15 Dec evening (course deadline 18 Dec). Progress is mir
   reason (redacted), #5 publisher passes PR scope to the pipeline.
 - Bot result on #4: COMMENT review with 2 inline comments on export.py:5 (near-duplicates; TECHNICAL_DEBT).
 - SEC-015 verification passed → status review. Owner: accept SEC-015 and DOC-001.
+
+## 2026-12-17/18 — dashboard redesign for the demo (branch feat/dashboard-demo)
+- Dashboard (`security_ui/`): hero banner, step bar, pinned-snapshot bar and mismatch warning, one-number result cards
+  ("Labelled vulnerabilities found X of N", other counts in Details), live scoring against the answer files for the
+  Invoice example and the PyGoat sets (whole set pinned under neutral case names so folder names cannot leak labels;
+  labels stay out of the snapshot), findings table is the row picker with a "Scored as" column, evidence block at the
+  bug in light red, fix button "Propose and verify a fix", "Combined agent" shown as "AI agent" (mode key unchanged).
+- Removed from the screen (code kept): Comparison, Export / PR preview, Bugs found, Evaluation metrics tabs. Deleted the
+  UI-only test `test_app_metrics_view_headless` with its tab; loader tests remain.
+- `security_agent/config.py`: `AGENT_MAX_TOTAL_TOOL_CALLS` env var (default unchanged, 80). Demo runs used
+  `AGENT_MAX_CANDIDATES=30 AGENT_MAX_TOTAL_TOOL_CALLS=250`; these are NOT the settings behind the reported numbers.
+- Display rule: one finding per (mode, id) in the dashboard only; stored results and evaluation counts unchanged.
+- Checked: UI tests 28 pass; full suite passed once before the last UI-only edits.
+- Open: one live scanner run on PyGoat patterns showed 6 of 8 where reruns gave 7 of 8 (cause not found; do not call the
+  scanner strictly deterministic). Live whole-set agent/LLM runs are weaker than the per-case evaluation (shared budget).
+- Next (owner): review and merge this PR; record the demo video (Invoice example, plus a short PR 14 clip with the agent
+  only); rehearse once, timed.

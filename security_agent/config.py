@@ -78,6 +78,7 @@ class Settings:
             max_tool_calls_per_candidate=_int(
                 env.get("AGENT_MAX_TOOL_CALLS_PER_CANDIDATE"), Limits.max_tool_calls_per_candidate
             ),
+            max_total_tool_calls=_int(env.get("AGENT_MAX_TOTAL_TOOL_CALLS"), Limits.max_total_tool_calls),
             max_total_tokens=_int(env.get("AGENT_MAX_TOTAL_TOKENS"), Limits.max_total_tokens),
             llm_timeout_s=_int(env.get("LLM_TIMEOUT_S"), Limits.llm_timeout_s),
             scanner_timeout_s=_int(env.get("SCANNER_TIMEOUT_S"), Limits.scanner_timeout_s),

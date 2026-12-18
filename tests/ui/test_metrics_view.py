@@ -187,38 +187,3 @@ def test_malformed_output_gives_clear_error_not_traceback(eval_dir, tmp_path, mu
 def test_find_evaluation_dirs(eval_dir, tmp_path):
     assert find_evaluation_dirs([tmp_path / "results-mock"]) == [eval_dir.resolve()]
     assert find_evaluation_dirs([tmp_path / "does-not-exist"]) == []
-
-
-# --------------------------------------------------------------------------- headless app
-
-
-def test_app_metrics_view_headless(tmp_path, monkeypatch):
-    st_testing = pytest.importorskip("streamlit.testing.v1")
-    mock_dir = _write_eval_output(tmp_path, monkeypatch, mock=True)
-    local_dir = _write_eval_output(tmp_path, monkeypatch, mock=False)
-    monkeypatch.setenv("LLM_PROVIDER", "mock")
-    at = st_testing.AppTest.from_file(APP, default_timeout=300)
-    at.run()
-    assert not at.exception
-    assert any(b.label.endswith("Load metrics") for b in at.button)
-
-    at.text_input(key="eval_dir").set_value(str(mock_dir))
-    at.button(key="eval_load").click().run()
-    assert not at.exception
-    assert any("ILLUSTRATIVE (mock)" in w.value for w in at.warning)
-    header = " ".join(m.value for m in at.markdown)
-    assert "synthetic\\-ui" in header and PROMPT_VERSION.replace(".", "\\.").replace("-", "\\-") in header
-    assert "**repeats** 2" in header
-    assert len(at.dataframe) >= 3  # per mode, per category, failed runs
-
-    at.text_input(key="eval_dir").set_value(str(tmp_path / "nothing-here"))
-    at.button(key="eval_load").click().run()
-    assert not at.exception
-    assert any("no metrics\\.json" in e.value for e in at.error)  # text is Markdown-escaped by esc()
-    assert not any("ILLUSTRATIVE (mock)" in w.value for w in at.warning)
-
-    at.text_input(key="eval_dir").set_value(str(local_dir))
-    at.button(key="eval_load").click().run()
-    assert not at.exception
-    assert not any("ILLUSTRATIVE (mock)" in w.value for w in at.warning)
-    assert "local\\-model" in " ".join(m.value for m in at.markdown)

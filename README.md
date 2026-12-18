@@ -105,12 +105,28 @@ security_ui/      Streamlit Security Analysis Dashboard (controller.py is UI-ind
 devtools/         ticket validation, development dashboard, read-only developer CLI
 project/          37 ticket JSON files (34 original + 3 proposed UI), schema, chapters, dashboard.html
 examples/         synthetic demo invoice app (vulnerable + safe look-alikes)
-evaluation/       development cases + labels, demo labels, held-out benchmark, results/
+evaluation/       test data and answer files (details below), results/
 scripts/          fetch_semgrep_rules.py (pinned stock rules)
 tests/            application/, integration/, ui/, development/
 docs/             project memory and specifications (start with CURRENT_STATE.md)
 references/       supplied project brief (PDF) and labeled summaries
 ```
+
+### Where the test data lives
+
+Each set has its own folder with the code (`cases/`) and the answer file (`ground_truth.json`). The answer files are never shown to the model.
+
+| What | Folder | Size |
+|---|---|---|
+| My own benchmark (frozen before the run; all headline results) | `evaluation/benchmark/` | 40 cases, 44 instances (20 vulnerable, 24 safe) |
+| PyGoat, pattern bugs (public app I did not write; added after the freeze) | `evaluation/external_pygoat/` | 16 instances (8 + 8 safe) |
+| PyGoat, access control (added after the freeze) | `evaluation/external_pygoat_logic/` | 8 instances (4 + 4 safe) |
+| Context pairs (same call, dangerous or harmless; added after the freeze) | `evaluation/context_dependent/` | 11 instances (5 + 6 harmless) |
+| Fix verification demo (illustrative, not a benchmark) | `evaluation/remediation_demo/` | 6 small apps, 14 planted bugs |
+| Debugging data only | `evaluation/development/` | not used for results |
+| Saved runs | `evaluation/results/` | |
+
+The invoice app in `examples/demo_invoice_app/` (answers in `evaluation/demo_labels.json`) is only for the dashboard demo. It is not part of any reported number.
 
 Development tooling: `python -m devtools validate`, `python -m devtools dashboard` (writes
 `project/dashboard.html`; `--serve` serves it on 127.0.0.1:8765). Step-by-step setup: [START_HERE.md](START_HERE.md).

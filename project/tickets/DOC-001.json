@@ -34,7 +34,7 @@
   "security_considerations": [
     "no secrets in docs"
   ],
-  "workflow_status": "review",
+  "workflow_status": "accepted",
   "verification": {
     "status": "passed",
     "evidence": [

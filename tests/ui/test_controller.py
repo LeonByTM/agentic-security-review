@@ -147,7 +147,10 @@ def test_findings_view_has_no_duplicate_ids(sess):
 
 
 def test_slide_summary_matches_the_saved_evaluation_results():
-    found, alarms = controller.slide_summary()
+    try:
+        found, alarms = controller.slide_summary()
+    except controller.EvaluationOutputError:  # the saved runs' metrics.json files are git-ignored: absent in CI
+        pytest.skip("saved evaluation runs are not in the repository (evaluation/results/* is git-ignored)")
     mine = next(r for r in found if r["Test set"] == "My benchmark")
     assert (mine["A · Scanners"], mine["B · LLM alone"], mine["C · Agent"]) == ("0 of 20", "12 of 20", "6 of 20")
     mine_fa = next(r for r in alarms if r["Test set"] == "My benchmark")
